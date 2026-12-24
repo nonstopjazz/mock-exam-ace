@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, CheckCircle2, Loader2, Lock, PlayCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2, Lock, Maximize, Minimize, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -11,6 +11,7 @@ import { reportLessonProgress } from "@/hooks/learn/useCourses";
 import { setLessonDuration } from "@/hooks/learn/useCourseAdmin";
 import { useAdmin } from "@/hooks/useAdmin";
 import type { LessonPlayback } from "@/lib/learn/course/types";
+import { VideoWatermark } from "./VideoWatermark";
 
 /**
  * 真的會播影片的播放器，而且會自己記錄看了多久。
@@ -47,6 +48,12 @@ export function LessonPlayer({
   const refreshRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const completedRef = useRef(false);
   const durationSentRef = useRef<string | null>(null);
+  const frameWrapRef = useRef<HTMLDivElement>(null);
+  /** 原生全螢幕（整個外框連同浮水印） */
+  const [nativeFull, setNativeFull] = useState(false);
+  /** 不支援元素全螢幕的瀏覽器（iPhone Safari）退而用 CSS 撐滿視窗 */
+  const [cssFull, setCssFull] = useState(false);
+  const isFull = nativeFull || cssFull;
 
   const isDone = completed || serverCompleted;
 
@@ -102,6 +109,40 @@ export function LessonPlayer({
     return () => { if (refreshRef.current) clearTimeout(refreshRef.current); };
   }, [playback?.expires_at, onRefresh]);
 
+  useEffect(() => {
+    const onChange = () => setNativeFull(document.fullscreenElement === frameWrapRef.current);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  // CSS 全螢幕沒有瀏覽器內建的 Esc，要自己接；同時鎖住背景捲動
+  useEffect(() => {
+    if (!cssFull) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setCssFull(false); };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [cssFull]);
+
+  /**
+   * 🛑 全螢幕的是【外框】，不是 iframe。iframe 自己全螢幕時，疊在它上面的
+   *    浮水印不在全螢幕的範圍內，畫面上就沒有浮水印了。
+   */
+  const toggleFullscreen = () => {
+    if (cssFull) { setCssFull(false); return; }
+    if (document.fullscreenElement) { void document.exitFullscreen(); return; }
+    const el = frameWrapRef.current;
+    if (el?.requestFullscreen) {
+      el.requestFullscreen().catch(() => setCssFull(true));
+    } else {
+      setCssFull(true);
+    }
+  };
+
   const markComplete = async () => {
     if (!playback) return;
     setMarking(true);
@@ -146,7 +187,14 @@ export function LessonPlayer({
 
   return (
     <div className="space-y-4">
-      <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
+      <div
+        ref={frameWrapRef}
+        className={cssFull
+          ? "fixed inset-0 z-50 bg-black"
+          : nativeFull
+            ? "relative bg-black"
+            : "relative aspect-video overflow-hidden rounded-lg bg-muted"}
+      >
         {!frameLoaded && (
           <div className="absolute inset-0 flex items-center justify-center">
             <Loader2 className="h-10 w-10 animate-spin text-primary" />
@@ -164,9 +212,22 @@ export function LessonPlayer({
           title={playback.title}
           className="absolute inset-0 h-full w-full border-0"
           onLoad={() => setFrameLoaded(true)}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
+          // 🛑 刻意【不給】allowFullScreen 與 picture-in-picture：
+          //    這兩個都會把影片帶離頁面，浮水印就不見了。全螢幕改用下面那顆按鈕。
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
         />
+        <VideoWatermark />
+        <Button
+          type="button"
+          size="icon"
+          variant="secondary"
+          onClick={toggleFullscreen}
+          aria-label={isFull ? "離開全螢幕" : "全螢幕"}
+          title={isFull ? "離開全螢幕" : "全螢幕"}
+          className="absolute right-2 top-2 z-20 h-8 w-8 opacity-80 hover:opacity-100"
+        >
+          {isFull ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+        </Button>
       </div>
 
       <div className="flex flex-wrap items-start justify-between gap-3">
