@@ -12,7 +12,7 @@ Branch：`claude/eloquent-franklin-tl13n6`（未合併、未開 PR）
 | 6 | Task C 老師審核／學生頁面原型、Task D 表達筆記／運用分析原型、LINE 草稿 | P0 | ✅ | 9a397b7 |
 | 7 | Task E Concierge 資料契約、審核狀態機、審核佇列原型 | P1 | ✅ | de914aa |
 | 8 | 文件 03、04 | P0/P1 | ✅ | de914aa |
-| 9 | 文件 05、06、PROGRESS、FINAL_REPORT | P1/P2 | ✅ | 本次 commit |
+| 9 | 文件 05、06、PROGRESS、FINAL_REPORT | P1/P2 | ✅ | 7a30ab6 |
 
 ## 遇到的設計不確定性（已記錄，未阻擋其他工作）
 
