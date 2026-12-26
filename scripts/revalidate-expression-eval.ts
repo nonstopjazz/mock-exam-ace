@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { isExprOk, minItemsForEssay, validateExpressionUpgrade } from "../api/_lib/expressionContract";
 import { EVAL_ESSAYS } from "./eval/expression-essays";
+import { HOLDOUT_ESSAYS } from "./eval/expression-essays-holdout";
 
 const file = process.argv[2];
 if (!file) { console.error("用法：npx tsx scripts/revalidate-expression-eval.ts <results.json>"); process.exit(1); }
@@ -47,7 +48,7 @@ function counts(o: Output | undefined) {
 
 const rows = [];
 for (const r of official.results) {
-  const essay = EVAL_ESSAYS.find((e) => e.id === r.id);
+  const essay = [...EVAL_ESSAYS, ...HOLDOUT_ESSAYS].find((e) => e.id === r.id);
   if (!essay) throw new Error(`找不到作文 ${r.id}`);
   const minItems = minItemsForEssay(essay.content);
   const attempts = r.attempts.filter((a) => a.raw !== undefined).map((a) => {
@@ -116,7 +117,7 @@ const summary = {
   }),
 };
 
-const out = join(dirname(file), "revalidated-m1.1-severity.json");
+const out = join(dirname(file), process.argv[3] ?? "revalidated-m1.1-severity.json");
 writeFileSync(out, JSON.stringify({ summary, results: rows }, null, 2) + "\n");
 console.log(JSON.stringify(summary, null, 2));
 console.log(`\n寫入 ${out}`);
