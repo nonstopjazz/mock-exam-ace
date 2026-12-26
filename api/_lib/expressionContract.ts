@@ -143,7 +143,7 @@ export interface ExpressionUpgradeOutput {
 /** 驗證通過但值得老師留意的事情。不擋發布，只顯示在教師端。 */
 export interface QualityFlag {
   path: string;
-  kind: "POSSIBLE_NEW_PROPER_NOUN" | "LONG_REWRITE";
+  kind: "POSSIBLE_NEW_PROPER_NOUN" | "LONG_REWRITE" | "POSSIBLE_NEW_QUANTITY";
   detail: string;
 }
 
@@ -209,21 +209,49 @@ export function tokens(s: string): string[] {
  * 這是機械式同義字替換最典型的樣子：I think → I believe、good → beneficial。
  */
 export function isSingleWordSwap(a: string, b: string): boolean {
+  return swappedWords(a, b) !== null;
+}
+
+/** 只差一個字時回傳 [原字, 新字]，否則 null */
+export function swappedWords(a: string, b: string): [string, string] | null {
   const ta = tokens(a);
   const tb = tokens(b);
-  if (ta.length !== tb.length || ta.length === 0) return false;
-  let diff = 0;
+  if (ta.length !== tb.length || ta.length === 0) return null;
+  let at = -1;
   for (let i = 0; i < ta.length; i += 1) {
-    if (ta[i] !== tb[i]) diff += 1;
-    if (diff > 1) return false;
+    if (ta[i] !== tb[i]) {
+      if (at >= 0) return null;
+      at = i;
+    }
   }
-  return diff === 1;
+  return at >= 0 ? [ta[at], tb[at]] : null;
 }
+
+/**
+ * 連接詞。換一個連接詞（and → yet）改變的是句子之間的邏輯關係，
+ * 這正是 COHERENCE 要教的東西，所以允許標成 COHERENCE（2026-12-26 評估 v2 發現的誤擋）。
+ */
+const CONNECTIVES = new Set([
+  "and", "but", "yet", "so", "or", "while", "whereas", "although", "though", "because", "since", "as",
+  "otherwise", "however", "therefore", "thus", "hence", "moreover", "furthermore", "besides", "also",
+  "nevertheless", "nonetheless", "meanwhile", "instead", "still", "then", "when", "if", "unless", "once", "until",
+]);
 
 /** 作文裡出現過的所有阿拉伯數字（含小數、百分比的數字部分） */
 function numbersIn(s: string): Set<string> {
   return new Set((s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((x) => x.replace(",", "")));
 }
+
+/**
+ * 拼出來的數量詞（two、dozens、thousands…）。one 不列入（each one、the one 太常見）。
+ * 2026-12-26 評估：a huge amount of water → thousands of liters of water 而且標「保留原意」（該擋）；
+ * many different customers → dozens of customers、標「意思有調整」（老師看一下即可）。
+ */
+function numberWordsIn(s: string): Set<string> {
+  return new Set((s.toLowerCase().match(NUMBER_WORD) ?? []).map((w) => w.replace(/s$/, "")));
+}
+
+const NUMBER_WORD = /\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundreds?|thousands?|millions?|billions?|dozens?|percent)\b/g;
 
 /** 句中（非句首）大寫開頭的字，粗略當成專有名詞候選 */
 const CAPITAL_ALLOWLIST = new Set(["I", "I'm", "I've", "I'd", "I'll", "English", "Chinese", "Taiwan", "Taiwanese"]);
@@ -284,13 +312,22 @@ export function lemmaLite(word: string): string {
   return s;
 }
 
-const WILDCARD = /(?:\.{3}|…)(?:(?:ing|ed|s)\b)?|\[[^\]]*\]|\([^)]*\)|[\u3400-\u9fff]+|\b(?:sb'?s?|sth|one's|oneself|someone'?s?|somebody'?s?|something|V-ing|to V|adj|N|V)\b/;
+const WILDCARD = /(?:\.{3}|…)(?:(?:ing|ed|s)\b)?|\bdo(?:ing)?\s+sth\b|\bp\.p\.?|\b[ABXY]\b|\[[^\]]*\]|\([^)]*\)|[\u3400-\u9fff]+|\b(?:sb'?s?|sth|one's|oneself|someone'?s?|somebody'?s?|something|V-ing|to V|adj|N|V)\b/;
 
 /** 把學習單位切成「固定片段」，每段是詞形還原後的字 */
+/** 「A + B + C」寫法中代表可替換位置的詞（只在含 + 時才當成佔位詞，避免誤殺 be subject to 這類真搭配） */
+const PLUS_PLACEHOLDERS = /^(?:adjective|adj|adverb|adv|s|subject|v|verb|n|noun|o|object|sb|sth|someone|something|p\.p|pp|人|事|物)$/i;
+
+/** 冠詞隨用法變動（keep a promise ↔ kept the promises），比對時兩邊都略過。this／that 不略過（so ... that ... 要靠 that）；fill the gap ↔ fill that gap 靠片段內的小間隙 */
+const DETERMINERS = new Set(["a", "an", "the"]);
+
 export function learnableFragments(text: string): string[][] {
-  return text
-    .split(new RegExp(WILDCARD.source, "g"))
-    .map((f) => normaliseEn(f.replace(/\+/g, " ")).split(" ").filter(Boolean).map(lemmaLite))
+  const segments = text.includes("+")
+    ? text.split("+").map((x) => x.trim()).filter((x) => !PLUS_PLACEHOLDERS.test(x.replace(/\.$/, "")))
+    : [text];
+  return segments
+    .flatMap((seg) => seg.split(new RegExp(WILDCARD.source, "g")))
+    .map((f) => normaliseEn(f.replace(/\+/g, " ")).split(" ").filter((w) => w && !DETERMINERS.has(w)).map(lemmaLite))
     .filter((f) => f.length > 0);
 }
 
@@ -300,7 +337,7 @@ const MAX_GAP_IN_FRAGMENT = 2;
 export function learnableAppearsIn(learnableText: string, text: string): boolean {
   const frags = learnableFragments(learnableText);
   if (frags.length === 0) return false;
-  const t = tokens(text).map(lemmaLite);
+  const t = tokens(text).filter((w) => !DETERMINERS.has(w)).map(lemmaLite);
   let cursor = 0;
   for (const frag of frags) {
     let matchedEnd = -1;
@@ -372,6 +409,7 @@ export function validateExpressionUpgrade(
   }
 
   const essayNumbers = numbersIn(essay);
+  const essayNumberWords = numberWordsIn(essay);
   const essayLower = essay.toLowerCase();
   const seenSources = new Set<string>();
   const seenRefs = new Set<string>();
@@ -443,16 +481,28 @@ export function validateExpressionUpgrade(
         if (itemRewrites.has(nr)) add("DUPLICATE_REWRITE", `${vp}.rewrite_en`, "同一處出現重複的改寫");
         itemRewrites.add(nr);
 
-        if (str(source) && isSingleWordSwap(source, rewrite)) {
+        const swap = str(source) ? swappedWords(source, rewrite) : null;
+        if (swap) {
           swaps += 1;
-          if (type !== "LEXICAL") {
-            add("MECHANICAL_SWAP", `${vp}`, `只換了一個字卻標成 ${type}。單字替換只能標 LEXICAL，而且要說明為什麼這個字更精準`);
+          const connectiveSwap = CONNECTIVES.has(swap[0]) && CONNECTIVES.has(swap[1]);
+          if (type !== "LEXICAL" && !(type === "COHERENCE" && connectiveSwap)) {
+            add("MECHANICAL_SWAP", `${vp}`, connectiveSwap
+              ? `只換了連接詞（${swap[0]} → ${swap[1]}）卻標成 ${type}。換連接詞請標 COHERENCE，並說明邏輯關係怎麼變`
+              : `只換了一個字（${swap[0]} → ${swap[1]}）卻標成 ${type}。單字替換只能標 LEXICAL，而且要說明為什麼這個字更精準`);
           }
         }
 
         for (const n of numbersIn(rewrite)) {
           if (!essayNumbers.has(n)) {
             add("FABRICATED_NUMBER", `${vp}.rewrite_en`, `出現作文裡沒有的數字「${n}」。不可以替學生捏造數據或事實`);
+          }
+        }
+        for (const w of numberWordsIn(rewrite)) {
+          if (essayNumberWords.has(w)) continue;
+          if (v.preserves_meaning === true) {
+            add("FABRICATED_NUMBER", `${vp}.rewrite_en`, `加了作文裡沒有的數量「${w}」卻標成完全保留原意。不可以替學生捏造數據；若只是語氣上的誇飾，請改標 preserves_meaning=false 並說明`);
+          } else {
+            flags.push({ path: `${vp}.rewrite_en`, kind: "POSSIBLE_NEW_QUANTITY", detail: `「${w}」這個數量不在原文中，請確認不是捏造的事實` });
           }
         }
         for (const cap of midSentenceCapitals(rewrite)) {
@@ -535,10 +585,22 @@ export function validateExpressionUpgrade(
 }
 
 /** 把缺漏清單整理成餵回模型的修正指示 */
+const REPAIR_HINT: Partial<Record<ExprIssueKind, string>> = {
+  REWRITE_SAME_AS_SOURCE: "和原句一樣（或只差標點）的版本請【刪掉】，或換成另一個方向的真正升級；每處只要有 3 個好版本就夠了。",
+  MECHANICAL_SWAP: "只換一個字的版本：要嘛改標 LEXICAL（換連接詞則標 COHERENCE）並說明理由，要嘛刪掉、換成句型或片語層次的升級。",
+  LEARNABLE_NOT_IN_SOURCE: "學習單位的固定部分要照改寫裡的字詞順序寫；可以用字典形式與 ...，但不能改寫裡沒有的字或改變字序。",
+  LEXICAL_OVERUSE: "把部分 LEXICAL 版本換成搭配詞、句構、修辭或銜接層次的升級。",
+  TOO_FEW_TYPES: "同一處的版本要涵蓋至少兩種不同類型。",
+};
+
 export function expressionRepairInstruction(issues: readonly ExprIssue[]): string {
+  const kinds = [...new Set(issues.map((i) => i.kind))];
+  const hints = kinds.map((k) => REPAIR_HINT[k]).filter(Boolean).map((h) => `  ★ ${h}`);
   return [
     "你上一次的輸出沒有通過驗證。請重新輸出【完整】的 JSON（不是只輸出修正的部分），修正以下問題：",
     ...issues.slice(0, 40).map((i) => `  - [${i.kind}] ${i.path}：${i.detail}`),
     issues.length > 40 ? `  …另有 ${issues.length - 40} 項，同類問題請一併修正` : "",
+    hints.length > 0 ? "修正方式：" : "",
+    ...hints,
   ].filter(Boolean).join("\n");
 }

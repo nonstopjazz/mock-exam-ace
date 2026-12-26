@@ -74,8 +74,14 @@ export class MemoryExpressionCache implements ExpressionCache {
   async put(essayId: string, inputHash: string, value: CachedExpression) { this.store.set(`${essayId}:${inputHash}`, value); }
 }
 
+/**
+ * 呼叫參數。maxTokens 12000：2026-12-26 評估中單次輸出最長已到 7,386，8000 太接近上限（見 07_DEEPSEEK_EVAL.md）。
+ * 評估腳本也用這組參數，確保量到的就是正式版的行為。
+ */
+export const EXPRESSION_CALL_OPTIONS = { temperature: 0.4, maxTokens: 12000 } as const;
+
 const defaultCaller = (apiKey: string): ModelCaller => (messages, opts) =>
-  callDeepSeek(messages, { apiKey, model: opts.model, signal: opts.signal, temperature: 0.4, maxTokens: 8000 });
+  callDeepSeek(messages, { apiKey, model: opts.model, signal: opts.signal, ...EXPRESSION_CALL_OPTIONS });
 
 export async function generateExpressionUpgrade(args: {
   essay: ExpressionEssayInput;

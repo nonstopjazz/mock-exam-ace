@@ -30,7 +30,7 @@ import {
   expressionMessages,
   type ExpressionEssayInput,
 } from "../api/_lib/expressionPrompts";
-import { learnableAppearsIn } from "../api/_lib/expressionContract";
+import { learnableAppearsIn, swappedWords } from "../api/_lib/expressionContract";
 import { MemoryExpressionCache, generateExpressionUpgrade, type ModelCaller } from "../api/_lib/expressionUpgrade";
 import { DeepSeekError } from "../api/_lib/deepseek";
 import { MOCK_ESSAY, MOCK_EXPRESSION_OUTPUT } from "../src/lib/ai-teaching/mockExpressionData";
@@ -126,11 +126,48 @@ console.log("\nA2. 學習單位比對（2026-12-26 真模型評估的回歸案�
     ["a shift from ... to ...", "a shift from memorization to real ability", true],
     ["so ... that ...", "I was so nervous that I could not play", true],
     ["We were ...ing ... when ...", "We were driving to the beach when our car broke down", true],
+    ["Adjective + as + S + be, ...", "Tired as he is, he never complains.", true],
+    ["keep sb. from doing sth.", "Don't let the excuse of being too busy keep you from exercising.", true],
+    ["be subject to", "The plan is subject to change.", true],
+    ["exact a price on", "the hidden price it exacts on the environment", false],
+    ["not A but B", "It is not a waste of time but a valuable chance", true],
+    ["Having + p.p., ...", "Having earned the money themselves, they come to realize", true],
+    ["keep a promise", "I hope you have kept the promises we made", true],
+    ["fill the gap", "an AI tutor can fill that gap", true],
+    ["turn one's back on", "the goal of education is not to avoid new tools", false],
     ["people in need", "help patients in need", false],
     ["burn the midnight oil", "I studied until two in the morning", false],
     ["make a living as", "make money as a driver", false],
     ["so ... that ...", "that was so good", false],
   ];
+  {
+    // 換連接詞可以標 COHERENCE；其他單字替換仍只能標 LEXICAL
+    const src = "It needs a lot of water, and most items are worn only a few times.";
+    const withYet = "It needs a lot of water, yet most items are worn only a few times.";
+    check("swappedWords 抓得到 and → yet", JSON.stringify(swappedWords(src, withYet)) === JSON.stringify(["and", "yet"]));
+    const base = structuredClone(MOCK_EXPRESSION_OUTPUT);
+    const essay = MOCK_ESSAY.content + " " + src;
+    base.items[0] = { ...base.items[0], source_quote: src };
+    const v0 = base.items[0].variants[0];
+    base.items[0].variants[0] = { ...v0, rewrite_en: withYet, upgrade_type: "COHERENCE", preserves_meaning: true, extends_idea: false, meaning_change_note_zh: null };
+    const okRes = validateExpressionUpgrade(base, essay);
+    check("換連接詞標 COHERENCE → 不算機械改寫", isExprOk(okRes) || !okRes.issues.some((i) => i.kind === "MECHANICAL_SWAP"));
+    base.items[0].variants[0] = { ...base.items[0].variants[0], upgrade_type: "STRUCTURAL" };
+    const badRes = validateExpressionUpgrade(base, essay);
+    check("換連接詞標 STRUCTURAL → 仍擋", !isExprOk(badRes) && badRes.issues.some((i) => i.kind === "MECHANICAL_SWAP"));
+  }
+  {
+    // 拼出來的數字也算捏造（2026-12-26 v2：a huge amount of water → thousands of liters of water）
+    const src = "Producing a single cotton T-shirt requires a huge amount of water.";
+    const base = structuredClone(MOCK_EXPRESSION_OUTPUT);
+    base.items[0] = { ...base.items[0], source_quote: src };
+    base.items[0].variants[0] = { ...base.items[0].variants[0], rewrite_en: "It takes thousands of liters of water to produce a single cotton T-shirt." };
+    const res = validateExpressionUpgrade(base, MOCK_ESSAY.content + " " + src);
+    check("拼出來的數量 + 標保留原意 → FABRICATED_NUMBER", !isExprOk(res) && res.issues.some((i) => i.kind === "FABRICATED_NUMBER"));
+    base.items[0].variants[0] = { ...base.items[0].variants[0], upgrade_type: "IDEA_DEVELOPMENT", preserves_meaning: false, extends_idea: true, meaning_change_note_zh: "語氣誇飾" };
+    const res2 = validateExpressionUpgrade(base, MOCK_ESSAY.content + " " + src);
+    check("拼出來的數量 + 標意思有調整 → 只標旗標", !(!isExprOk(res2) && res2.issues.some((i) => i.kind === "FABRICATED_NUMBER")) && (isExprOk(res2) ? res2.flags.some((f) => f.kind === "POSSIBLE_NEW_QUANTITY") : true));
+  }
   for (const [l, t, want] of cases) check(`${want ? "接受" : "拒絕"}：「${l}」`, learnableAppearsIn(l, t) === want);
 }
 

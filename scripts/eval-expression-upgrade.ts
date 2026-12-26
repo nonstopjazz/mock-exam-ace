@@ -19,7 +19,7 @@ import {
   UPGRADE_TYPES, PROFICIENCY_LEVELS, type ExpressionUpgradeOutput, type ExprIssue,
 } from "../api/_lib/expressionContract";
 import { EXPRESSION_PROMPT_VERSION } from "../api/_lib/expressionPrompts";
-import { generateExpressionUpgrade, MemoryExpressionCache, type ModelCaller } from "../api/_lib/expressionUpgrade";
+import { EXPRESSION_CALL_OPTIONS, generateExpressionUpgrade, MemoryExpressionCache, type ModelCaller } from "../api/_lib/expressionUpgrade";
 import { EVAL_ESSAYS, type EvalEssay } from "./eval/expression-essays";
 
 const apiKey = process.env.DEEPSEEK_API_KEY;
@@ -81,6 +81,8 @@ function outputStats(o: ExpressionUpgradeOutput, essay: string) {
     extendsIdea: variants.filter((v) => v.extends_idea).length,
     notPreserving: variants.filter((v) => !v.preserves_meaning).length,
     nearMechanical,
+    whichTail: variants.filter((v) => /,\s*which\b/i.test(v.rewrite_en) && !/,\s*which\b/i.test(v.source)).length,
+    longLearnables: o.learnables.filter((l) => !/\.\.\.|…/.test(l.text_en) && l.text_en.trim().split(/\s+/).length >= 5).map((l) => l.text_en),
   };
 }
 
@@ -94,7 +96,7 @@ async function runOne(e: EvalEssay): Promise<EssayResult> {
     const timer = setTimeout(() => ctrl.abort(), 180_000);
     try {
       // 與 expressionUpgrade.ts 的 defaultCaller 相同參數
-      const raw = await callDeepSeek(messages, { apiKey: apiKey!, model: opts.model, signal: ctrl.signal, temperature: 0.4, maxTokens: 8000, telemetry: tel });
+      const raw = await callDeepSeek(messages, { apiKey: apiKey!, model: opts.model, signal: ctrl.signal, ...EXPRESSION_CALL_OPTIONS, telemetry: tel });
       const v = validateExpressionUpgrade(raw, e.content, { minItems: minItemsForEssay(e.content) });
       log.valid = isExprOk(v);
       log.issueKinds = isExprOk(v) ? [] : [...new Set(v.issues.map((i) => i.kind))];
@@ -178,6 +180,10 @@ const summary = {
   type_totals: typeTotals,
   level_totals: levelTotals,
   near_mechanical_total: ok.reduce((a, r) => a + r.stats!.nearMechanical.length, 0),
+  which_tail_total: ok.reduce((a, r) => a + r.stats!.whichTail, 0),
+  long_learnables_total: ok.reduce((a, r) => a + r.stats!.longLearnables.length, 0),
+  variants_total: ok.reduce((a, r) => a + r.stats!.variants, 0),
+  learnables_total: ok.reduce((a, r) => a + r.stats!.learnables, 0),
   flags_total: ok.reduce((a, r) => a + (r.flags?.length ?? 0), 0),
   estimated_cost: cost,
 };

@@ -1,5 +1,7 @@
 # 07 · 進階表達法：DeepSeek 真模型評估（2026-12-26）
 
+> **第二輪（改 prompt 後）的結果在第 6 節。** 第 1–5 節是第一輪的紀錄。
+
 > 經你批准後執行。15 篇**虛構**作文（`scripts/eval/expression-essays.ts`），走正式的 `generateExpressionUpgrade` 流程：
 > 同一個 prompt（`expr-v1-11296ae99703`）、同一個驗證器、最多 2 次嘗試、`deepseek-chat`、temperature 0.4、max_tokens 8000。
 > 原始結果：`eval/2026-12-26/results.json`（15 篇）、`eval/2026-12-26-rerun/results.json`（7 篇重跑，保留了失敗時的模型原始輸出）。
@@ -129,3 +131,81 @@
 4. 正式端點採「每次嘗試一個 worker 步驟」設計。
 
 本次**沒有**修改 prompt（改了就要再跑一次付費測試才知道效果），只修了驗證器——那個修正可以用存下來的輸出免費驗證。
+
+---
+
+## 6. 第二輪：依評估改 prompt 後重跑（同一天，經你批准）
+
+### 改了什麼
+
+**Prompt**（版本 `expr-v1-11296ae99703` → `expr-v1-47ae5327bee4`）
+- 依你的指示新增「依程度調整升級方向」：
+  - A2：自然搭配詞、清楚句構、順暢銜接，以 B1 為主。
+  - B1：基本寫法之外，每處至少一個 B2，開始示範進階片語與高級句型。
+  - **B2 以上（中高程度）：積極示範進階用字、進階片語、高級句型**（倒裝、分詞構句、分裂句、同位語、假設語氣、名詞化），每處至少一個 B2 或 C1，C1 可以用。
+- 「升級檢驗」：必須明顯比原句好；不放同程度的換句話說（danger → risk）、不放只是改錯的版本、標保留原意就要真的同義。
+- 寧缺勿濫：找不到好的第 4、5 個版本就只給 3 個；不放只差一個逗號的版本。
+- 論述發展要多樣，整份最多 2 則用「, which ...」收尾。
+- 學習單位要能搬到別的題目、一般不超過 5 個字、只抽真正的升級。
+
+**驗證器**（全部有回歸測試，`verify:expression-upgrade` 87 項）
+- 學習單位比對再放寬一些常見寫法：`Adjective + as + S + be`、`keep sb. from doing sth.`、`not A but B`、`Having + p.p.`、冠詞差異（keep a promise ↔ kept the promises）。`be subject to` 這類真搭配不受影響；`exact a price on` ↔ `the price it exacts on`（字序不同）仍擋。
+- 換一個**連接詞**（and → yet）可以標 COHERENCE（原本只能標 LEXICAL，造成誤擋）。
+- **拼出來的數量詞也檢查**（第二輪發現：`a huge amount of water` → `thousands of liters of water` 而且標「保留原意」）：
+  標保留原意 → 退回；標意思有調整 → 通過但標 `POSSIBLE_NEW_QUANTITY` 給老師看（例：`many different customers` → `dozens of customers`）。
+- 修正指示依問題種類給具體做法（例：「和原句一樣的版本請刪掉，每處 3 個好版本就夠」）。
+
+**呼叫參數**：max_tokens 8000 → 12000。
+
+### 結果比較
+
+| 指標 | 第一輪 | 第二輪 |
+|---|---|---|
+| 第一次嘗試就通過 | 0 / 15 | **13 / 15**（以最終驗證器重驗存下的輸出） |
+| 兩次內通過 | 8 / 15 | **15 / 15** |
+| A2 版本（多半是「只是改錯」） | 13 | **2** |
+| C1 版本 | 0 | **23** |
+| 強作文的版本程度（B1 / B2 / C1） | 16 / 25 / 0 | **3 / 51 / 10** |
+| 5 字以上、帶不走的學習單位 | 27 / 153（18%） | **13 / 164（8%）** |
+| 「, which ...」收尾 | 13 / 265 | 13 / 289（**沒改善**） |
+| 第一次嘗試平均 token | 輸入 1,643、輸出 6,123 | 輸入 2,364、輸出 5,908 |
+| 單次延遲平均 | 24.0 秒 | 22.9 秒 |
+
+第二輪本身共 32 次呼叫：輸入約 13.0 萬、輸出約 17.8 萬 token（全部 15 篇 23 次 + 失敗的 5 篇重跑 8 次 + s03 確認 1 次）。
+
+注意：10 篇（w01–w04、m01、m02、m05、e01–e03）的結果來自 `expr-v1-1b54e83b3a9a`，比最終版只少「寧缺勿濫」一行；其餘 5 篇用最終版 `expr-v1-47ae5327bee4`。結果檔：`eval/2026-12-26-v2`、`-v3`、`-v3-s03`。
+
+### 品質（人工閱讀）
+
+**強作文：符合你要的方向。** 例（s01 AI in the Classroom、s03 Fast Fashion）：
+- `make students lazy` → `breed complacency`／`foster dependence`
+- `The greatest advantage of AI is that it offers personalized help.` → `What makes AI most valuable is its capacity to tailor learning to each student's needs.`（分裂句）
+- `ban the technology altogether` → `impose a blanket ban on the technology`
+- `it comes at a heavy cost to the environment` → `it takes a heavy toll on the environment`
+- `worn only a few times before being thrown away` → `Hardly have most fast-fashion items been worn a few times when they are thrown away`（倒裝；但時態搭配不夠道地，老師要看）
+- `As consumers, we have more power than we think` → `It is as consumers that we hold more power than we think`
+
+**中程度作文：最好的一組。** 例（m01 The Importance of Reading）：`step into other people's shoes`、`It is through reading that we acquire knowledge beyond the reach of our everyday experience`、`would rather ... than ...`、`Only by ... can we ...`。
+
+**仍需老師把關的：**
+1. **prompt 明講不要的平行替換仍會出現**：s01 仍有 `avoid → reject`（還標保留原意）、`altogether → outright`；w04 有 `I think → I believe`。
+2. **弱作文偶爾仍有「只是改錯」**：w04 `she can't return it` → `she could not return it`（標句構 B1）。比第一輪少很多（A2 從 13 → 2），但沒有歸零。
+3. **進階句型偶有不道地**：`Hardly have ... been worn ... when they are thrown away`；`students today have tools that previous generations could only dream of at their fingertips`（語序彆扭）。
+4. **同一處有近似重複**：`instead of imposing a blanket ban` 與 `rather than impose a blanket ban` 分屬兩種類型。
+5. **捏造數量是偶發的**：s03 的 `thousands of liters` 只在一次抽樣出現，重跑同一篇就沒有；驗證器現在會擋。
+6. 「, which ...」收尾比例沒有下降。
+
+**整體判斷：第二輪的教材，中、強作文大多可以直接挑來用，弱作文也明顯變好；仍維持「AI 草稿 + 老師挑選」，老師主要的工作是刪掉上面 1–4 類。**
+
+### 成本（第二輪 prompt）
+
+- 第一次嘗試：輸入約 2.4k（prompt 變長了）、輸出約 5.9k。
+- 13/15 第一次就過 → 平均每篇約 **0.9–1 萬 token**（第一輪約 1–1.5 萬）。
+- 延遲：平均 23 秒；需要修正的少數情況仍會超過 50 秒，正式版仍要「每次嘗試一個 worker 步驟」。
+
+### 下一步建議
+
+1. 老師審核畫面：把 `POSSIBLE_NEW_QUANTITY`、`POSSIBLE_NEW_PROPER_NOUN` 旗標標在該則改寫旁（目前只在頂端列出）。
+2. 「只是改錯」可以在程式裡偵測：驗證時把既有批改的錯誤原句一起傳進去，原句在錯誤清單裡、且改寫只差 ≤ 2 個字 → 旗標。
+3. 平行替換（avoid → reject）程式很難判斷，交給老師；累積老師刪掉的版本後，可以回頭調 prompt。
+4. 這版 prompt 可以當作正式版的起點。
