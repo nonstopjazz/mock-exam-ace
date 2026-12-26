@@ -426,3 +426,21 @@ export const MOCK_EXPRESSION_OUTPUT: ExpressionUpgradeOutput = {
   ],
   notes_for_teacher_zh: "這位學生的論點架構完整（主張、兩個理由、問題、建議），主要的提升空間在：(1) very useful、more things 這類籠統表達；(2) search information、contact with 的搭配錯誤；(3) 句與句之間缺少 For example、In this way 等銜接。建議優先練搭配詞與銜接，比追求難字更能提高分數。",
 };
+
+/**
+ * Task D 原型的示範判斷（虛構）。正式版由 AI 判斷、老師確認；
+ * 這裡寫死，用來展示四種運用情況在畫面上的樣子。
+ */
+export const MOCK_USAGE_JUDGEMENTS = [
+  { learnable_ref: "L1", sentence: "Club activities can be a valuable tool for students to grow.", usage: "USED_AUTONOMOUSLY", reason_zh: "搭配正確，題目沒有要求使用，屬於自主運用。" },
+  { learnable_ref: "L4", sentence: "Not only they help us make friends, but they also teach us teamwork.", usage: "USED_INCORRECTLY", reason_zh: "Not only 放句首要倒裝，應為 Not only do they help us…" },
+  { learnable_ref: "L8", sentence: "Some students spend so much time on clubs instead of study for exams.", usage: "USED_INCORRECTLY", reason_zh: "instead of 後面要接動名詞：instead of studying。" },
+  { learnable_ref: "L9", sentence: "When I joined the guitar club, I was so nervous that I could not play a single note at first.", usage: "USED_AUTONOMOUSLY", reason_zh: "so + 形容詞 + that 子句結構正確。" },
+  { learnable_ref: "L12", sentence: "Used wisely, club time can make our school life more balanced.", usage: "USED_AUTONOMOUSLY", reason_zh: "分詞構句的邏輯主詞（club time）與 used 一致，用法正確。" },
+  { learnable_ref: "L13", sentence: "Club activities can also be a double-edged sword.", usage: "USED_WITH_PROMPT", reason_zh: "（示範）假設老師在這次作業說明中提示可以使用「雙面刃」，所以只算在提示下使用。" },
+].map((j) => ({
+  ...j,
+  essay_id: MOCK_FOLLOWUP_ESSAY.essay_id,
+  essay_submitted_at: MOCK_FOLLOWUP_ESSAY.submitted_at,
+  judged_by: "AI" as const,
+})) as import("./expressionBank").UsageJudgement[];

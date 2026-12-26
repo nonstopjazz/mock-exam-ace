@@ -1,0 +1,108 @@
+/**
+ * 作文進階表達法原型：用 Playwright 點過完整流程並截圖
+ *
+ *   npx vite --config vite.ai-teaching.config.ts &
+ *   node tests/ai-teaching/validate.mjs [截圖輸出資料夾]
+ *
+ * 流程：老師一鍵挑選 → 編輯一則 → 刪除一則 → 發布 → LINE 草稿
+ *       → 學生展開解釋、比較版本、收藏、寫筆記 → 表達筆記 → 運用分析
+ */
+import { chromium } from "playwright";
+
+const OUT = process.argv[2] || "docs/ai-teaching/screenshots";
+const URL = "http://127.0.0.1:5312/preview.html";
+let failed = 0;
+const check = (name, cond) => { console.log(`  ${cond ? "✓" : "✗"} ${name}`); if (!cond) failed += 1; };
+
+// 專案鎖定的 Playwright 版本與環境預裝的瀏覽器不同時，用 PW_CHROMIUM 指定瀏覽器路徑
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+// 資源載入失敗看實際網址：harness 沒有 favicon，那一個 404 不算錯
+page.on("response", (r) => { if (r.status() >= 400 && !r.url().endsWith("/favicon.ico")) errors.push(`${r.status()} ${r.url()}`); });
+page.on("console", (m) => { if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) errors.push(m.text()); });
+
+await page.goto(URL);
+await page.evaluate(() => localStorage.clear());
+await page.reload();
+await page.getByRole("heading", { name: "作文進階表達法" }).waitFor();
+
+// ── 老師 ──
+check("初始是草稿", await page.getByText("草稿（學生看不到）").isVisible());
+check("發布鍵在沒挑選時停用", await page.getByRole("button", { name: "確認並發布" }).isDisabled());
+await page.screenshot({ path: `${OUT}/01-teacher-draft.png` });
+
+await page.getByRole("button", { name: "一鍵挑選建議版本" }).click();
+check("一鍵挑選後發布鍵可用", await page.getByRole("button", { name: "確認並發布" }).isEnabled());
+
+await page.getByRole("button", { name: "編輯" }).nth(3).click();
+const dialog = page.getByRole("dialog");
+await dialog.getByRole("textbox").first().fill("phones can be a truly valuable tool for students");
+await dialog.getByRole("button", { name: "儲存" }).click();
+check("編輯後顯示 AI 原本的寫法", await page.getByText("AI 原本：phones can be a valuable tool for students").isVisible());
+await page.getByRole("button", { name: "刪除" }).nth(4).click();
+
+await page.getByLabel("給學生的一句話（選填）").fill("這次先把搭配詞和銜接練熟。");
+await page.getByText("第 2 處").scrollIntoViewIfNeeded();
+await page.screenshot({ path: `${OUT}/02-teacher-edit-select.png` });
+await page.getByRole("button", { name: "確認並發布" }).click();
+check("發布後狀態變成已發布", await page.getByText("已發布", { exact: true }).isVisible());
+
+await page.getByRole("button", { name: "複製成 LINE 訊息" }).click();
+const lineText = await page.getByRole("dialog").getByRole("textbox").inputValue();
+check("LINE 草稿含稱呼與老師的話", lineText.includes("林小安 你好") && lineText.includes("這次先把搭配詞"));
+await page.screenshot({ path: `${OUT}/03-line-draft.png` });
+await page.keyboard.press("Escape");
+
+// ── 學生 ──
+await page.getByRole("tab", { name: "學生頁面" }).click();
+check("學生看到老師的話", await page.getByText("這次先把搭配詞和銜接練熟。").isVisible());
+check("學生看得到老師編輯過的版本", await page.getByText("phones can be a truly valuable tool for students").isVisible());
+await page.getByRole("button", { name: /看解釋/ }).first().click();
+await page.getByRole("button", { name: "收藏這個表達" }).nth(1).click();
+await page.getByRole("button", { name: "寫入筆記" }).nth(2).click();
+await page.getByRole("dialog").getByRole("textbox").fill("寫科技題目的開頭可以用");
+await page.getByRole("dialog").getByRole("button", { name: "寫入筆記" }).click();
+await page.getByRole("button", { name: "收藏句型" }).first().click();
+await page.screenshot({ path: `${OUT}/04-student-view.png` });
+
+// 比較版本（老師只挑一則時不顯示；先回老師端多挑一則）
+await page.getByRole("tab", { name: "老師審核" }).click();
+await page.getByRole("button", { name: "取消發布" }).click();
+await page.getByRole("checkbox", { name: "挑選給學生" }).nth(1).click();
+await page.getByRole("checkbox", { name: "挑選給學生" }).nth(2).click();
+await page.getByRole("button", { name: "確認並發布" }).click();
+await page.getByRole("tab", { name: "學生頁面" }).click();
+await page.getByRole("button", { name: "比較版本" }).first().click();
+check("比較表格出現", await page.getByRole("dialog").getByRole("table").isVisible());
+await page.screenshot({ path: `${OUT}/05-student-compare.png` });
+await page.keyboard.press("Escape");
+
+// ── 筆記與運用分析 ──
+await page.getByRole("tab", { name: /表達筆記/ }).click();
+const cards = await page.getByText("來源作文：").count();
+check(`表達筆記有 ${cards} 則（≥3）`, cards >= 3);
+check("筆記顯示個人註記", await page.getByText("寫科技題目的開頭可以用").isVisible());
+await page.getByRole("button", { name: "我練習過了" }).first().click();
+await page.screenshot({ path: `${OUT}/06-expression-bank.png` });
+
+await page.getByRole("tab", { name: "新作文運用分析" }).click();
+check("四種運用情況都出現", (await Promise.all(["自主正確使用", "用了但不正確", "在提示下使用", "曾經看過"].map((t) => page.getByText(t, { exact: true }).first().isVisible()))).every(Boolean));
+await page.screenshot({ path: `${OUT}/07-usage-analysis.png` });
+
+// ── 手機寬度 ──
+const m = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+await m.goto(URL);
+await m.getByRole("tab", { name: "學生頁面" }).click();
+const overflow = await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+check("手機寬度沒有水平捲動", !overflow);
+await m.screenshot({ path: `${OUT}/08-mobile-student.png` });
+await m.getByRole("tab", { name: "老師審核" }).click();
+check("手機寬度老師端沒有水平捲動", !(await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)));
+await m.screenshot({ path: `${OUT}/09-mobile-teacher.png` });
+
+check(`沒有 console 錯誤${errors.length ? "：" + errors.slice(0, 3).join(" | ") : ""}`, errors.length === 0);
+await browser.close();
+console.log(failed ? `\n${failed} 項失敗` : "\n全部通過");
+process.exit(failed ? 1 : 0);

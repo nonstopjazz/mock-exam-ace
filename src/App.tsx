@@ -30,6 +30,7 @@ import UsersAdmin from "./pages/admin/UsersAdmin";
 import AdminHome from "./pages/admin/AdminHome";
 import WritingGrading from "./pages/admin/WritingGrading";
 import WritingGradingDetail from "./pages/admin/WritingGradingDetail";
+import ExpressionLab from "./pages/admin/ExpressionLab";
 import CourseAccessAdmin from "./pages/admin/CourseAccessAdmin";
 import LearningPacksAdmin from "./pages/admin/LearningPacksAdmin";
 import LearningPackEdit from "./pages/admin/LearningPackEdit";
@@ -230,6 +231,12 @@ const App = () => (
           <Route path="/admin/writing/:essayId" element={
             <RequireAdmin>
               <WritingGradingDetail />
+            </RequireAdmin>
+          } />
+          {/* AI Teaching M0 原型：作文進階表達法。虛構資料、不連資料庫、不呼叫 AI */}
+          <Route path="/admin/ai-teaching/expression-lab" element={
+            <RequireAdmin>
+              <ExpressionLab />
             </RequireAdmin>
           } />
           <Route path="/admin/course-access" element={
