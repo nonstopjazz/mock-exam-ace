@@ -88,6 +88,8 @@
 
 ## 4. 進入 Staging 驗收：需要批准的事項
 
+> ⚠️ **已被取代（2026-12-26）**：決定不恢復 gsat-staging，改為本機驗收＋正式站白名單測試。新的準備與批准事項見 `13_PRODUCTION_CANARY_READINESS.md`。
+
 依 `M1_STAGING_RUNBOOK.md`。自 runbook 寫成以來，**SQL 沒有任何修改**。
 
 | # | 事項 | 內容 | 誰執行 |

@@ -1,0 +1,1152 @@
+{
+  "label": "寫作教練本機驗收（本機臨時 PostgreSQL，真正的 migration 與 RPC；虛構作文與帳號；沒有 AI 呼叫）",
+  "git_commit": "ba345da5f85c70b2ebce71e12c4583db425a5c38",
+  "migration_hash": "58314e7010ee",
+  "postgres": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+  "passed": 201,
+  "failed": 0,
+  "imported": 15,
+  "not_imported": [],
+  "checks": [
+    {
+      "section": "1. 套用 migration（本機臨時資料庫）",
+      "name": "既有功能的 migration（班級、功能開放、作文提交、作文內容）套用成功",
+      "pass": true
+    },
+    {
+      "section": "1. 套用 migration（本機臨時資料庫）",
+      "name": "寫作教練兩份 migration 套用成功",
+      "pass": true
+    },
+    {
+      "section": "1. 套用 migration（本機臨時資料庫）",
+      "name": "套用後，既有物件（函式、表、欄位、政策、觸發器、限制、權限）完全沒變",
+      "pass": true
+    },
+    {
+      "section": "1. 套用 migration（本機臨時資料庫）",
+      "name": "新增 8 張表，全部啟用 RLS、沒有任何政策",
+      "pass": true,
+      "detail": "{\"tables\" : 8, \"rls_on\" : 8, \"policies\" : 0, \"table_grants\" : 0, \"functions\" : 25, \"anon_exec\" : 0, \"auth_exec\" : [\"writing_expression_admin_add_variant\", \"writing_expression_admin_clear_fact_check\", \"writing_expression_admin_followup\", \"writing_expression_admin_get\", \"writing_expression_admin_list\", \"writing_expression_admin_mark\", \"writing_expression_admin_move_recommendation\", \"writing_expression_admin_publish\", \"writing_expression_admin_recommend\", \"writing_expression_admin_unpublish\", \"writing_expression_admin_unrecommend\", \"writing_expression_admin_update_recommendation\", \"writing_expression_admin_update_variant\", \"writing_expression_student_bank\", \"writing_expression_student_get\", \"writing_expression_student_list\", \"writing_expression_student_save\", \"writing_expression_student_update_note\"], \"service_exec\" : [\"writing_expression_admin_add_variant\", \"writing_expression_admin_clear_fact_check\", \"writing_expression_admin_followup\", \"writing_expression_admin_get\", \"writing_expression_admin_list\", \"writing_expression_admin_mark\", \"writing_expression_admin_move_recommendation\", \"writing_expression_admin_publish\", \"writing_expression_admin_recommend\", \"writing_expression_admin_unpublish\", \"writing_expression_admin_unrecommend\", \"writing_expression_admin_update_recommendation\", \"writing_expression_admin_update_variant\", \"writing_expression_record_generation\", \"writing_expression_record_review\", \"writing_expression_student_bank\", \"writing_expression_student_get\", \"writing_expression_student_list\", \"writing_expression_student_save\", \"writing_expression_student_update_note\"]}"
+    },
+    {
+      "section": "1. 套用 migration（本機臨時資料庫）",
+      "name": "8 張表對 anon／authenticated／service_role 都沒有任何權限",
+      "pass": true,
+      "detail": "{\"tables\" : 8, \"rls_on\" : 8, \"policies\" : 0, \"table_grants\" : 0, \"functions\" : 25, \"anon_exec\" : 0, \"auth_exec\" : [\"writing_expression_admin_add_variant\", \"writing_expression_admin_clear_fact_check\", \"writing_expression_admin_followup\", \"writing_expression_admin_get\", \"writing_expression_admin_list\", \"writing_expression_admin_mark\", \"writing_expression_admin_move_recommendation\", \"writing_expression_admin_publish\", \"writing_expression_admin_recommend\", \"writing_expression_admin_unpublish\", \"writing_expression_admin_unrecommend\", \"writing_expression_admin_update_recommendation\", \"writing_expression_admin_update_variant\", \"writing_expression_student_bank\", \"writing_expression_student_get\", \"writing_expression_student_list\", \"writing_expression_student_save\", \"writing_expression_student_update_note\"], \"service_exec\" : [\"writing_expression_admin_add_variant\", \"writing_expression_admin_clear_fact_check\", \"writing_expression_admin_followup\", \"writing_expression_admin_get\", \"writing_expression_admin_list\", \"writing_expression_admin_mark\", \"writing_expression_admin_move_recommendation\", \"writing_expression_admin_publish\", \"writing_expression_admin_recommend\", \"writing_expression_admin_unpublish\", \"writing_expression_admin_unrecommend\", \"writing_expression_admin_update_recommendation\", \"writing_expression_admin_update_variant\", \"writing_expression_record_generation\", \"writing_expression_record_review\", \"writing_expression_student_bank\", \"writing_expression_student_get\", \"writing_expression_student_list\", \"writing_expression_student_save\", \"writing_expression_student_update_note\"]}"
+    },
+    {
+      "section": "1. 套用 migration（本機臨時資料庫）",
+      "name": "anon 不能執行任何寫作教練函式",
+      "pass": true,
+      "detail": "{\"tables\" : 8, \"rls_on\" : 8, \"policies\" : 0, \"table_grants\" : 0, \"functions\" : 25, \"anon_exec\" : 0, \"auth_exec\" : [\"writing_expression_admin_add_variant\", \"writing_expression_admin_clear_fact_check\", \"writing_expression_admin_followup\", \"writing_expression_admin_get\", \"writing_expression_admin_list\", \"writing_expression_admin_mark\", \"writing_expression_admin_move_recommendation\", \"writing_expression_admin_publish\", \"writing_expression_admin_recommend\", \"writing_expression_admin_unpublish\", \"writing_expression_admin_unrecommend\", \"writing_expression_admin_update_recommendation\", \"writing_expression_admin_update_variant\", \"writing_expression_student_bank\", \"writing_expression_student_get\", \"writing_expression_student_list\", \"writing_expression_student_save\", \"writing_expression_student_update_note\"], \"service_exec\" : [\"writing_expression_admin_add_variant\", \"writing_expression_admin_clear_fact_check\", \"writing_expression_admin_followup\", \"writing_expression_admin_get\", \"writing_expression_admin_list\", \"writing_expression_admin_mark\", \"writing_expression_admin_move_recommendation\", \"writing_expression_admin_publish\", \"writing_expression_admin_recommend\", \"writing_expression_admin_unpublish\", \"writing_expression_admin_unrecommend\", \"writing_expression_admin_update_recommendation\", \"writing_expression_admin_update_variant\", \"writing_expression_record_generation\", \"writing_expression_record_review\", \"writing_expression_student_bank\", \"writing_expression_student_get\", \"writing_expression_student_list\", \"writing_expression_student_save\", \"writing_expression_student_update_note\"]}"
+    },
+    {
+      "section": "1. 套用 migration（本機臨時資料庫）",
+      "name": "authenticated 只能執行 13 支老師端與 5 支學生端 RPC",
+      "pass": true,
+      "detail": "[\"writing_expression_admin_add_variant\",\"writing_expression_admin_clear_fact_check\",\"writing_expression_admin_followup\",\"writing_expression_admin_get\",\"writing_expression_admin_list\",\"writing_expression_admin_mark\",\"writing_expression_admin_move_recommendation\",\"writing_expression_admin_publish\",\"writing_expression_admin_recommend\",\"writing_expression_admin_unpublish\",\"writing_expression_admin_unrecommend\",\"writing_expression_admin_update_recommendation\",\"writing_expression_admin_update_variant\",\"writing_expression_student_bank\",\"writing_expression_student_get\",\"writing_expression_student_list\",\"writing_expression_student_save\",\"writing_expression_student_update_note\"]"
+    },
+    {
+      "section": "1. 套用 migration（本機臨時資料庫）",
+      "name": "service_role 可以執行落地生成與 AI Reviewer；內部輔助函式（set_json、assert_draft、require_feature、觸發器）任何角色都不能直接執行",
+      "pass": true,
+      "detail": "[\"writing_expression_admin_add_variant\",\"writing_expression_admin_clear_fact_check\",\"writing_expression_admin_followup\",\"writing_expression_admin_get\",\"writing_expression_admin_list\",\"writing_expression_admin_mark\",\"writing_expression_admin_move_recommendation\",\"writing_expression_admin_publish\",\"writing_expression_admin_recommend\",\"writing_expression_admin_unpublish\",\"writing_expression_admin_unrecommend\",\"writing_expression_admin_update_recommendation\",\"writing_expression_admin_update_variant\",\"writing_expression_record_generation\",\"writing_expression_record_review\",\"writing_expression_student_bank\",\"writing_expression_student_get\",\"writing_expression_student_list\",\"writing_expression_student_save\",\"writing_expression_student_update_note\"]"
+    },
+    {
+      "section": "2. 虛構帳號與功能授權（真正的 learn_feature_access）",
+      "name": "學生不能替自己開放功能",
+      "pass": true,
+      "detail": "learn_admin_set_feature_access：僅限管理員"
+    },
+    {
+      "section": "2. 虛構帳號與功能授權（真正的 learn_feature_access）",
+      "name": "老師用「功能開放」後台的同一支 RPC 授權學生 A",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 虛構帳號與功能授權（真正的 learn_feature_access）",
+      "name": "老師建立測試班級",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 虛構帳號與功能授權（真正的 learn_feature_access）",
+      "name": "學生 C 加入班級",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 虛構帳號與功能授權（真正的 learn_feature_access）",
+      "name": "老師授權整個班級",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 虛構帳號與功能授權（真正的 learn_feature_access）",
+      "name": "learn_feature_enabled：A 有、B 沒有、C 有（班級）、老師有、未登入沒有",
+      "pass": true
+    },
+    {
+      "section": "3. 匯入保留組 15 篇虛構作文的已保存生成結果（不呼叫 AI）",
+      "name": "15 篇中 15 篇成功落地成教材草稿",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 匯入保留組 15 篇虛構作文的已保存生成結果（不呼叫 AI）",
+      "name": "service_role（伺服器金鑰）呼叫老師端 RPC 也會被函式內的管理員檢查擋下",
+      "pass": true,
+      "detail": "writing_expression_admin_list：僅限管理員"
+    },
+    {
+      "section": "3. 匯入保留組 15 篇虛構作文的已保存生成結果（不呼叫 AI）",
+      "name": "service_role 呼叫學生端 RPC 也會被擋下（沒有登入身分）",
+      "pass": true,
+      "detail": "需要登入"
+    },
+    {
+      "section": "3. 匯入保留組 15 篇虛構作文的已保存生成結果（不呼叫 AI）",
+      "name": "一般登入者不能呼叫落地生成（只有 service_role）",
+      "pass": true,
+      "detail": "permission denied for function writing_expression_record_generation"
+    },
+    {
+      "section": "3. 匯入保留組 15 篇虛構作文的已保存生成結果（不呼叫 AI）",
+      "name": "同一篇作文只有一份草稿",
+      "pass": true
+    },
+    {
+      "section": "3. 匯入保留組 15 篇虛構作文的已保存生成結果（不呼叫 AI）",
+      "name": "老師清單列出全部草稿",
+      "pass": true,
+      "detail": "15"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "學生不能讀老師清單",
+      "pass": true,
+      "detail": "writing_expression_admin_list：僅限管理員"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "學生不能讀老師審核頁",
+      "pass": true,
+      "detail": "writing_expression_admin_get：僅限管理員"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：老師頁資料可以轉成畫面狀態（8 處、24 則改寫、9 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：還沒推薦就發布 → 擋下",
+      "pass": true,
+      "detail": "至少要挑選一則改寫才能發布"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：老師修改一則改寫的中文翻譯",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：修改後 AI 原始版本仍保留（ai_snapshot 沒變）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：畫面會標示「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：老師自己新增一則改寫",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：LINE 草稿 1022 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw01：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：老師頁資料可以轉成畫面狀態（8 處、24 則改寫、8 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：需要確認事實的改寫不能直接推薦",
+      "pass": true,
+      "detail": "這一則有原文沒有的人名、地名或機構，請先確認或修改後再挑選"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：老師寫理由確認事實",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：LINE 草稿 1185 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw02：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw03：老師頁資料可以轉成畫面狀態（8 處、24 則改寫、8 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw03：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw03：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw03：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw03：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw03：LINE 草稿 972 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw03：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw04：老師頁資料可以轉成畫面狀態（7 處、20 則改寫、7 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw04：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw04：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw04：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw04：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw04：LINE 草稿 1136 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hw04：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm01：老師頁資料可以轉成畫面狀態（8 處、23 則改寫、8 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm01：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm01：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm01：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm01：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm01：LINE 草稿 1372 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm01：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm02：老師頁資料可以轉成畫面狀態（9 處、27 則改寫、9 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm02：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm02：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm02：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm02：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm02：LINE 草稿 1051 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm02：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm03：老師頁資料可以轉成畫面狀態（8 處、24 則改寫、8 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm03：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm03：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm03：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm03：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm03：LINE 草稿 1307 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm03：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm04：老師頁資料可以轉成畫面狀態（10 處、29 則改寫、6 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm04：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm04：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm04：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm04：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm04：LINE 草稿 1054 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm04：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm05：老師頁資料可以轉成畫面狀態（10 處、29 則改寫、7 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm05：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm05：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm05：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm05：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hm05：LINE 草稿 1115 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs01：老師頁資料可以轉成畫面狀態（7 處、21 則改寫、10 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs01：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs01：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs01：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs01：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs01：LINE 草稿 1474 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs01：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs02：老師頁資料可以轉成畫面狀態（7 處、18 則改寫、8 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs02：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs02：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs02：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs02：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs02：LINE 草稿 1348 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs02：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs03：老師頁資料可以轉成畫面狀態（8 處、23 則改寫、11 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs03：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs03：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs03：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs03：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs03：LINE 草稿 1265 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "hs03：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he01：老師頁資料可以轉成畫面狀態（4 處、11 則改寫、8 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he01：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he01：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he01：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he01：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he01：LINE 草稿 968 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he01：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he02：老師頁資料可以轉成畫面狀態（6 處、18 則改寫、6 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he02：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he02：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he02：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he02：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he02：LINE 草稿 1012 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he02：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he03：老師頁資料可以轉成畫面狀態（8 處、24 則改寫、6 個學習單位）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he03：推薦 6 項（第一項設為必學）",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he03：只推薦、沒改內容的改寫不會被標成「老師修改過」",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he03：修改推薦說明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he03：調整推薦順序",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he03：LINE 草稿 1018 字、不含 email／帳號 ID",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "he03：發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "事實確認流程有被測到（至少一篇有擋發布的旗標）",
+      "pass": true,
+      "detail": "這批資料沒有需要確認事實的改寫"
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "已發布 14 篇、保留 1 篇草稿（hm05）",
+      "pass": true
+    },
+    {
+      "section": "4. 老師：審核 → 編輯 → 推薦 → 發布",
+      "name": "已發布的教材不能再修改（要先取消發布）",
+      "pass": true,
+      "detail": "只有草稿可以編輯；已發布的教材請先取消發布"
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "讀取自己的教材清單",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "清單只有自己已發布的 11 篇（不含草稿、不含別人的）",
+      "pass": true,
+      "detail": "11"
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "讀不到自己還沒發布的草稿",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "讀不到別人（學生 B）已發布的教材",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "讀取 hw01 的學習內容",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "學生資料不含老師專用內容（AI 原始輸出、品質旗標、給老師的觀察、事實確認、來源資訊都是空值）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "學生只拿到老師挑選的改寫與學習單位",
+      "pass": true
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "學生看到老師的話與推薦清單",
+      "pass": true
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "收藏一則改寫（附個人筆記）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "重複收藏不會產生第二筆",
+      "pass": true
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "收藏一個學習單位",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "修改筆記內容",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "讀取我的寫作筆記",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "寫作筆記有 2 筆、筆記內容正確、前端轉換成功",
+      "pass": true
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "不能收藏老師沒有挑選的改寫",
+      "pass": true,
+      "detail": "找不到可以收藏的內容"
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "不能收藏別人作文的內容",
+      "pass": true,
+      "detail": "找不到可以收藏的內容"
+    },
+    {
+      "section": "5. 學生 A（已授權）：教材 → 收藏 → 寫作筆記",
+      "name": "不能改別人的筆記",
+      "pass": true,
+      "detail": "寫作教練尚未開放"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "學生 B（未授權）讀不到教材清單，即使自己有已發布的作文",
+      "pass": true,
+      "detail": "寫作教練尚未開放"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "學生 B 直接用作文 ID 讀自己的教材 → 擋下",
+      "pass": true,
+      "detail": "寫作教練尚未開放"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "學生 B 讀筆記 → 擋下",
+      "pass": true,
+      "detail": "寫作教練尚未開放"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "學生 B 收藏 → 擋下",
+      "pass": true,
+      "detail": "寫作教練尚未開放"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "未登入讀教材清單 → 擋下（沒有執行權限）",
+      "pass": true,
+      "detail": "permission denied for function writing_expression_student_list"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "未登入讀老師清單 → 擋下",
+      "pass": true,
+      "detail": "permission denied for function writing_expression_admin_list"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "已登入學生直接查 writing_expression_sets → 擋下",
+      "pass": true,
+      "detail": "permission denied for table writing_expression_sets"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "已登入學生直接查 writing_expression_variants → 擋下",
+      "pass": true,
+      "detail": "permission denied for table writing_expression_variants"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "已登入學生直接查 writing_expression_bank_items → 擋下",
+      "pass": true,
+      "detail": "permission denied for table writing_expression_bank_items"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "已登入學生直接查 writing_expression_recommendations → 擋下",
+      "pass": true,
+      "detail": "permission denied for table writing_expression_recommendations"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "已登入學生直接寫入筆記表 → 擋下",
+      "pass": true,
+      "detail": "permission denied for table writing_expression_bank_items"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "已登入學生直接刪除教材 → 擋下",
+      "pass": true,
+      "detail": "permission denied for table writing_expression_sets"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "老師帳號直接查表也一樣擋下（只能走 RPC）",
+      "pass": true,
+      "detail": "permission denied for table writing_expression_sets"
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "學生 C（班級授權）讀得到自己的教材",
+      "pass": true
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "學生 C 退出班級",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "6. 權限隔離：未授權、未登入、直接查表",
+      "name": "退班後立刻失去權限",
+      "pass": true,
+      "detail": "寫作教練尚未開放"
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "老師撤銷學生 A 的授權（功能開放後台按一下）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "撤銷後學生 A 立刻讀不到教材",
+      "pass": true,
+      "detail": "寫作教練尚未開放"
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "撤銷後學生 A 立刻讀不到筆記",
+      "pass": true,
+      "detail": "寫作教練尚未開放"
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "撤銷授權不會刪掉任何資料",
+      "pass": true
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "重新授權",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "重新授權後筆記原封不動",
+      "pass": true
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "緊急關閉 SQL（一次撤銷所有 writing_coach 授權）可以執行（本測試用 ROLLBACK 不實際生效）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "緊急關閉腳本執行成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "緊急關閉後學生 A 呼叫任何寫作教練 API 都失敗",
+      "pass": true,
+      "detail": "permission denied for function writing_expression_student_list"
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "緊急關閉後老師也無法使用（全部人立刻停）",
+      "pass": true,
+      "detail": "permission denied for function writing_expression_admin_list"
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "緊急關閉不影響既有功能（功能開放查詢照常）",
+      "pass": true
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "解除緊急關閉腳本執行成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 立即關閉新功能（不關整個網站）",
+      "name": "解除後學生 A 與老師恢復正常，資料原封不動",
+      "pass": true
+    },
+    {
+      "section": "8. 取消發布",
+      "name": "取消發布 hw01",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 取消發布",
+      "name": "取消發布後學生讀不到這份教材",
+      "pass": true
+    },
+    {
+      "section": "8. 取消發布",
+      "name": "已收藏的筆記保留（收藏時存的是快照）",
+      "pass": true
+    },
+    {
+      "section": "8. 取消發布",
+      "name": "重新發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "9. 既有作文批改資料不受影響",
+      "name": "整個流程沒有改動既有的作文與作文內容（逐列比對）",
+      "pass": true
+    },
+    {
+      "section": "9. 既有作文批改資料不受影響",
+      "name": "既有物件在整個流程後仍然沒變",
+      "pass": true
+    },
+    {
+      "section": "9. 既有作文批改資料不受影響",
+      "name": "既有的作文凍結觸發器照常運作（已送出的作文不能改）",
+      "pass": true,
+      "detail": "已送出的作文不可修改（essay_id=1a62146d-ee0a-459b-86f3-3691aa75ac6e）"
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "保全腳本執行成功（8 張表複製到 writing_expression_backup）",
+      "pass": true,
+      "detail": "NOTICE:  已備份 sets：15 筆"
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "備份 schema 學生讀不到",
+      "pass": true,
+      "detail": "permission denied for schema writing_expression_backup"
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "再執行一次保全會停止，不覆蓋舊備份",
+      "pass": true,
+      "detail": "已經有 writing_expression_backup：為了不覆蓋舊備份，已停止。確認舊備份可以刪除後再 DROP SCHEMA writing_expression_backup CASCADE"
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "回滾後沒有殘留的 writing_expression_* 物件",
+      "pass": true
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "回滾後既有物件與套用前完全相同",
+      "pass": true
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "回滾後作文與作文內容一筆都沒少",
+      "pass": true
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "放回腳本執行成功",
+      "pass": true,
+      "detail": "NOTICE:  已放回 sets：15 筆"
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "放回後各表筆數與回滾前相同",
+      "pass": true,
+      "detail": "{\"sets\" : 15, \"variants\" : 340, \"recs\" : 90, \"bank\" : 2, \"events\" : 3} → {\"sets\" : 15, \"variants\" : 340, \"recs\" : 90, \"bank\" : 2, \"events\" : 3}"
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "放回後學生 A 的寫作筆記內容完全相同",
+      "pass": true
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "放回後學生 A 仍讀得到已發布的教材",
+      "pass": true
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "放回後學生可以繼續收藏（自動編號接續，不會撞號）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",
+      "name": "再執行一次放回會停止（表已經有資料）",
+      "pass": true,
+      "detail": "writing_expression_sets 已經有 15 筆資料，為了避免混到新資料，已停止"
+    }
+  ],
+  "line_draft_sample": {
+    "essay": "hw01",
+    "length": 1022,
+    "text": "同學你好：\n這是你作文〈My Best Friend〉的寫作學習清單，老師挑了 6 個值得帶走的表達。\n\n老師的話：這次的作文進步很多！\n\n1. 【必學】We have known each other since elementary school.\n　我們從國小就認識彼此了。（老師修訂）\n　老師補充：這個用法很適合你的程度。\n\n2. He is tall and enjoys playing basketball.\n　他很高，而且喜歡打籃球。\n　enjoy 後面接 V-ing，比 like to play 更精準地表達「享受這項活動」；同時修正主詞第三人稱的動詞形式。\n\n3. Every day after school, we head to the park to play basketball together.\n　每天放學後，我們一起前往公園打籃球。\n　head to + 地點 是「前往某地」的自然口語表達，比 go to 更有動作感；用 to play 表示目的，句子結構更清楚。\n\n4. When I was sick last year, he brought my homework to my house and helped me with math.\n　去年我生病時，他把我的功課帶到我家，還幫我複習數學。\n　過去的事要用過去式 brought；help sb with + 科目 是「幫某人某科」的固定搭配，比 teach me math 更自然。\n\n5. S + have known each other since + 時間點\n　從……就認識彼此\n　since 表示從過去持續到現在，動詞要用現在完成式；這是描述長久關係最自然的句型。\n　例：My classmate and I have known each other since junior high school.\n　　我和我的同學從國中就認識彼此了。\n\n6. N + go back to + 時間點\n　追溯到、從……開始\n　用來說明關係或事情的起點，比 since 句型更有畫面，適合開頭句。\n　例：Our family tradition goes back to my grandmother's time.\n　　我們家的傳統可以追溯到我祖母的時代。\n\n完整說明、更多例句與收藏功能，請到網站的作文頁查看。下次寫作文時試著用用看！"
+  }
+}

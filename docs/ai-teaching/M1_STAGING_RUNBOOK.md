@@ -1,5 +1,7 @@
 # Writing Coach M1 — staging 執行步驟與回滾計畫
 
+> ⚠️ **已停用（2026-12-26）**：決定不維護 gsat-staging，改為本機驗收＋正式站白名單測試。請改看 `M1_PRODUCTION_CANARY_RUNBOOK.md` 與 `13_PRODUCTION_CANARY_READINESS.md`。本文件只留作紀錄。
+
 > 🛑 **本文件只涵蓋 gsat-staging。** production migration 尚未經網站擁有者同意，**不要執行**。
 > 🛑 執行本文件任何一步之前，請先取得網站擁有者的確認（M1 規格：「未經我確認，不執行正式環境 migration」；staging 也一樣先問）。
 > 本次（M1 開發期間）**沒有**對 staging 或 production 執行任何 SQL。

@@ -23,7 +23,7 @@ import {
   type ProficiencyLevel, type UpgradeType,
 } from "@/lib/ai-teaching/expressionContract";
 import {
-  LabError, followup, learningList, recommendationFor, selectedCounts, variantConsistencyError,
+  LabError, followup, isTeacherEdited, learningList, recommendationFor, selectedCounts, variantConsistencyError,
   type LabItem, type LabState, type LabVariant, type VariantPatch,
 } from "@/lib/ai-teaching/expressionLabStore";
 import {
@@ -215,7 +215,7 @@ export function TeacherExpressionReview({ state, actions }: { state: LabState; a
                       <UpgradeTypeBadge type={v.upgrade_type} />
                       <LevelBadge level={v.level} />
                       {v.origin === "TEACHER" && <Badge variant="outline">老師新增</Badge>}
-                      {v.origin === "AI" && v.edited_at && !v.is_deleted && <Badge variant="outline">老師修改過</Badge>}
+                      {isTeacherEdited(v) && !v.is_deleted && <Badge variant="outline">老師修改過</Badge>}
                     </div>
                     <label htmlFor={`sel-${v.id}`} className="block cursor-pointer break-words font-medium text-foreground">{v.rewrite_en}</label>
                     <p className="text-sm text-muted-foreground">{v.translation_zh}</p>

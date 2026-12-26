@@ -284,6 +284,15 @@ function dropRecommendation(state: LabState, targetType: RecommendationTarget, t
   return recommendations.length === state.set.recommendations.length ? state : { ...state, set: { ...state.set, recommendations } };
 }
 
+/** 這則 AI 改寫的內容有沒有被老師改過（與 AI 原始版本逐欄比對）。
+ *  不看 edited_at：挑選、刪除也會更新 edited_at，但那不是「修改內容」。 */
+const EDITABLE_FIELDS = ["rewrite_en", "translation_zh", "teaching_point_zh", "upgrade_type", "level", "usage_context_zh",
+  "preserves_meaning", "extends_idea", "meaning_change_note_zh"] as const;
+export function isTeacherEdited(v: Pick<LabVariant, "origin" | "ai_snapshot" | (typeof EDITABLE_FIELDS)[number]>): boolean {
+  if (v.origin !== "AI" || !v.ai_snapshot) return false;
+  return EDITABLE_FIELDS.some((f) => (v[f] ?? null) !== (v.ai_snapshot![f] ?? null));
+}
+
 export function markVariant(state: LabState, variantId: string, selected: boolean, deleted = false): LabState {
   assertDraft(state);
   const next = mapVariant(state, variantId, (v) => {

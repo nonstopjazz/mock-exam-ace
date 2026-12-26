@@ -1,13 +1,12 @@
 -- =====================================================
 -- Writing Expression Upgrade（作文進階表達法）1／2：資料表
 --
--- 🔴 這份 SQL 要執行兩次：先在 gsat-staging 執行並確認，再在 production 執行。
---    （gsat-staging 在 Supabase 免費組織，可能已自動暫停：執行前先 Restore。見 docs/STAGING.md）
+-- 🔴 執行前必須取得網站擁有者批准。gsat-staging 已不再維護（2026-12-26 改為本機驗收＋正式站白名單測試）。
+--    本機驗收：scripts/writing-coach-local-acceptance.ts；正式站步驟與回滾：docs/ai-teaching/M1_PRODUCTION_CANARY_RUNBOOK.md
 --
--- 🛑 M0 原型、M1 修訂：【尚未經過審核，不要執行】。只在本機 PostgreSQL 測過
+-- 🛑 M0 原型、M1 修訂：【本機驗收已通過；正式執行須經擁有者批准】。只在本機 PostgreSQL 測過
 --    （supabase/tests/run-expression-upgrade.sh）。規格見
 --    docs/ai-teaching/03_WRITING_COACH_SPEC.md、04_WRITING_EXPRESSION_BANK.md、M1_FINAL_REPORT.md。
---    staging 執行步驟與回滾：docs/ai-teaching/M1_STAGING_RUNBOOK.md
 --
 -- M1 修訂（這份 SQL 從未在任何環境執行過，所以直接改寫，不另開 ALTER）：
 --   • learnables：example_en → reusable_pattern / pattern_explanation_zh / usage_constraints / transfer_examples
@@ -37,6 +36,11 @@
 --
 -- 回滾：create_writing_expression_1_tables.rollback.sql
 -- =====================================================
+
+BEGIN;
+-- 新表的外鍵會短暫鎖住 writing_submissions／writing_texts／auth.users：等不到鎖就放棄，不讓登入與交作文排隊
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '60s';
 
 DO $$
 BEGIN
@@ -358,3 +362,5 @@ REVOKE ALL ON TABLE writing_expression_sets, writing_expression_items, writing_e
   FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL ON FUNCTION writing_expression_sets_guard() FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL ON FUNCTION writing_expression_bank_events_append_only() FROM PUBLIC, anon, authenticated, service_role;
+
+COMMIT;
