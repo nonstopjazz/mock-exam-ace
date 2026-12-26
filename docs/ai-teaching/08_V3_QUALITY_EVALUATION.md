@@ -3,6 +3,7 @@
 > 日期：2026-12-26・分支 `claude/eloquent-franklin-tl13n6`
 > 原始資料：`docs/ai-teaching/eval/2026-12-26-m1.1-v3/results.json`（30 次呼叫的模型原始輸出全部保留）
 > 教師閱讀樣本：`09_TEACHER_REVIEW_SAMPLES.md`
+> **後續（2026-12-26）**：驗證器已依老師確認的規則修正並改為分級處理，用本次保存的同一批輸出重新驗證的結果見 `10_VALIDATOR_SEVERITY_REGRESSION.md`（**重新驗證，非正式**）。本文件的正式數據不變。
 
 ## 0. 結論
 
