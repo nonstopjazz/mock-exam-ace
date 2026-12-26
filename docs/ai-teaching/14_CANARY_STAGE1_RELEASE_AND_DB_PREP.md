@@ -113,6 +113,8 @@
 
 ## 第二階段：正式資料庫準備（未執行）
 
+> 更新：獨立審查發現刪除相容性問題，1 號 migration 已修正，SHA-256 與觸發器數量已更新。見 `15_DB_LIFECYCLE_COMPATIBILITY.md`。
+
 ### 10. 備份
 
 | 項目 | 狀態 |
@@ -136,7 +138,7 @@
 
 | 檔案 | 行數 | SHA-256（前 16 碼） |
 |---|---|---|
-| `supabase/migrations/create_writing_expression_1_tables.sql` | 366 | `f5272a68027dc3e1` |
+| `supabase/migrations/create_writing_expression_1_tables.sql` | 400 | `9f1c345caa250e82`（生命週期修正後，見 15 號文件；舊版 `f5272a68027dc3e1` 作廢） |
 | `supabase/migrations/create_writing_expression_2_rpcs.sql` | 1052 | `1660b53258ccf667` |
 | `supabase/migrations/create_writing_expression_1_tables.rollback.sql` | 25 | `23cb6784972f3413` |
 | `supabase/migrations/create_writing_expression_2_rpcs.rollback.sql` | 38 | `88840362883c8e8b` |
@@ -182,7 +184,7 @@
 | 學生端（5） | `student_list`、`student_get`、`student_save`、`student_update_note`、`student_bank` | authenticated（函式內再檢查登入與 `writing_coach` 授權，只回本人、已發布的內容） |
 | 伺服器（2） | `record_generation`、`record_review` | 只有 service_role |
 | 內部（3） | `set_json`、`assert_draft`、`require_feature` | 沒有人能直接呼叫 |
-| 觸發器（2） | `sets_guard`、`bank_events_append_only` | 沒有人能直接呼叫 |
+| 觸發器函式（2） | `sets_guard`、`bank_events_append_only` | 沒有人能直接呼叫 |
 
 （以上名稱都省略了前綴 `writing_expression_`。）
 
@@ -190,14 +192,15 @@
 - service_role 預設也有老師端與學生端的執行權限，但函式內的檢查會拒絕（本機驗收已測）。
 - anon（未登入）**不能執行任何一支**。
 
-**觸發器（2 個，都在新表上）**：`writing_expression_sets_guard_trigger`（已發布的教材不能改）、`writing_expression_bank_events_append_only_trigger`。
+**觸發器（3 個，都在新表上）**：`writing_expression_sets_guard_trigger`（來源資訊與 AI 原始輸出不能改）、`writing_expression_bank_events_append_only_trigger`（事件不能修改或刪除，外鍵連帶的合法刪除除外）、`writing_expression_bank_events_no_truncate_trigger`（不能 TRUNCATE）。
 
 **索引（23 個，都在新表上）**：8 個主鍵、3 個唯一限制、6 個一般索引、6 個唯一索引（其中 5 個是部分索引，例如「每篇作文只能有一份已發布教材」）。
 
 **外鍵（24 個）**：
 
 - 新表之間互相參照。
-- 參照既有表：`writing_submissions`（作文刪除時一起刪除）、`writing_texts`（同左）、`auth.users`（學生帳號刪除時一起刪除；操作者欄位不設動作）。
+- 參照既有表：`writing_submissions`（作文刪除時一起刪除）、`writing_texts`（同左）。
+- 參照 `auth.users`：學生的資料（教材、筆記）在學生帳號刪除時一起刪除；操作者欄位（發布者、修改者、確認者、推薦者、操作者）在帳號刪除時改成空值，內容保留。詳見 15 號文件。
 
 **RLS**：8 張表都開啟、沒有政策。表示除了透過上面的函式，任何角色（包含已登入的學生）都不能直接讀寫。
 
@@ -244,7 +247,7 @@ SELECT count(*)                                                                 
 
 -- 16-4 觸發器、索引
 SELECT count(*) AS triggers FROM pg_trigger
- WHERE NOT tgisinternal AND tgrelid::regclass::text LIKE '%writing_expression_%';           -- 2
+ WHERE NOT tgisinternal AND tgrelid::regclass::text LIKE '%writing_expression_%';           -- 3
 SELECT count(*) AS indexes FROM pg_index x JOIN pg_class t ON t.oid = x.indrelid
  WHERE t.relname LIKE 'writing_expression_%';                                               -- 23
 

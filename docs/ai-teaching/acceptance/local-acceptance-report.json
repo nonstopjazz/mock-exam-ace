@@ -1,7 +1,7 @@
 {
   "label": "寫作教練本機驗收（本機臨時 PostgreSQL，真正的 migration 與 RPC；虛構作文與帳號；沒有 AI 呼叫）",
-  "git_commit": "ba345da5f85c70b2ebce71e12c4583db425a5c38",
-  "migration_hash": "58314e7010ee",
+  "git_commit": "27bde1a87105ed413ca23339ee42971f33b22f25",
+  "migration_hash": "84347040c660",
   "postgres": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
   "passed": 201,
   "failed": 0,
@@ -1074,7 +1074,7 @@
       "section": "9. 既有作文批改資料不受影響",
       "name": "既有的作文凍結觸發器照常運作（已送出的作文不能改）",
       "pass": true,
-      "detail": "已送出的作文不可修改（essay_id=1a62146d-ee0a-459b-86f3-3691aa75ac6e）"
+      "detail": "已送出的作文不可修改（essay_id=dd439ded-24f9-441b-a8bb-e891a1b15ad3）"
     },
     {
       "section": "10. 回滾前保全資料 → 回滾 → 重新套用 → 放回",

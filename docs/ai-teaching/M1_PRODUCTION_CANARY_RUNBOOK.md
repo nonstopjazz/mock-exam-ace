@@ -6,6 +6,10 @@
 
 ## 0. 上線前
 
+- [ ] **用 main 上的最新版 SQL**：`create_writing_expression_1_tables.sql` 的 SHA-256 必須是 `9f1c345caa250e8279606d0bc0a8e399bddd8de9f72642b0ef56257dce2c725c`（刪除相容性修正版，見 15 號文件）
+- [ ] 生命週期驗收通過：`npm run coach:lifecycle`
+- [ ] **網站擁有者本人**在 Supabase 後台確認最近一次可用備份
+
 - [ ] 本機驗收通過：`npm run coach:accept`，目前結果 201/201
 - [ ] Supabase 後台 **Database → Backups**：確認最近一次自動備份存在
 - [ ] 選學生少的時段（建議平日深夜）
