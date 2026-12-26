@@ -23,11 +23,13 @@ import { RecommendationBadge } from "./expressionUi";
  * 🛑 老師改的說明與例句存在推薦這一層，AI 原始輸出不受影響。
  */
 
+type Act = void | Promise<void>;
+
 export interface RecommendationActions {
-  setPriority: (recId: string, p: RecommendationPriority) => void;
-  unrecommend: (recId: string) => void;
-  move: (recId: string, dir: -1 | 1) => void;
-  update: (recId: string, patch: { explanation_zh: string; examples: RecommendationExample[] }) => void;
+  setPriority: (recId: string, p: RecommendationPriority) => Act;
+  unrecommend: (recId: string) => Act;
+  move: (recId: string, dir: -1 | 1) => Act;
+  update: (recId: string, patch: { explanation_zh: string; examples: RecommendationExample[] }) => Act;
 }
 
 export function TeacherRecommendationPanel({
@@ -39,7 +41,7 @@ export function TeacherRecommendationPanel({
   essayTitle: string;
   teacherNote: string | null;
   actions: RecommendationActions;
-  guard: (fn: () => void, success?: string) => void;
+  guard: (fn: () => Act, success?: string, after?: () => void) => void;
 }) {
   const [editing, setEditing] = useState<Recommendation | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -130,7 +132,7 @@ export function TeacherRecommendationPanel({
 
       <RecommendationEditor rec={editing} onClose={() => setEditing(null)} onSave={(patch) => {
         if (!editing) return;
-        guard(() => { actions.update(editing.id, patch); setEditing(null); }, "已儲存");
+        guard(() => actions.update(editing.id, patch), "已儲存", () => setEditing(null));
       }} />
 
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>

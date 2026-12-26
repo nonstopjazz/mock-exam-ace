@@ -53,6 +53,21 @@ else
   exit 1
 fi
 
+# 前後端契約：把真正的 RPC 輸出交給前端的轉換函式（labStateFromSetJson → studentView / learningList）
+EX="$TMP/export"; mkdir -p "$EX"; chmod 777 "$EX"
+dump() {  # $1 檔名  $2 email  $3 是否管理員  $4 SQL
+  run_as "psql -tAq -d $DB -c \"SELECT set_config('test.feature_on','on',false), set_config('request.jwt.claim.sub',(SELECT id::text FROM auth.users WHERE email='$2'),false), set_config('test.is_admin','$3',false)\" -c \"$4\"" | tail -1 > "$EX/$1"
+}
+ESSAY="(SELECT id FROM writing_submissions WHERE title='Smartphones at School')"
+dump admin.json teacher@test true "SELECT writing_expression_admin_get($ESSAY)"
+dump student.json student@test false "SELECT writing_expression_student_get($ESSAY)"
+dump bank.json student@test false "SELECT writing_expression_student_bank()"
+if npx tsx scripts/verify-writing-coach-contract.ts "$EX"; then :; else echo "❌ 前後端契約測試失敗"; exit 1; fi
+dump admin_list.json teacher@test true "SELECT writing_expression_admin_list(50)"
+dump student_list.json student@test false "SELECT writing_expression_student_list()"
+# EXPORT_DIR=... 時保留這些真實輸出，給 tests/ai-teaching/validate-coach.mjs 用
+[ -n "${EXPORT_DIR:-}" ] && { mkdir -p "$EXPORT_DIR"; cp "$EX"/*.json "$EXPORT_DIR"/; echo "已匯出 RPC 輸出到 $EXPORT_DIR"; }
+
 # 回滾也要能乾淨執行
 for f in create_writing_expression_2_rpcs.rollback.sql create_writing_expression_1_tables.rollback.sql; do
   run_as "psql -q -v ON_ERROR_STOP=1 -d $DB -f '$PWD/supabase/migrations/$f'" > /dev/null

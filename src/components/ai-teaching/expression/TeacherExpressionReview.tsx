@@ -44,28 +44,39 @@ import { BANK_STATUS_LABEL_ZH, type BankStatus } from "@/lib/ai-teaching/express
  *    這是刻意的：改寫是教材，教材要老師點頭）。
  */
 
+/** 原型（記憶體版）是同步的；接上 RPC 的版本回傳 Promise。兩種都支援 */
+type Act = void | Promise<void>;
+
 export interface TeacherActions {
-  updateVariant: (id: string, patch: VariantPatch) => void;
-  addVariant: (itemId: string, fields: VariantPatch & { rewrite_en: string }) => void;
-  markVariant: (id: string, selected: boolean, deleted?: boolean) => void;
-  markLearnable: (id: string, selected: boolean, deleted?: boolean) => void;
-  selectRecommended: () => void;
-  publish: (note: string | null) => void;
-  unpublish: () => void;
+  updateVariant: (id: string, patch: VariantPatch) => Act;
+  addVariant: (itemId: string, fields: VariantPatch & { rewrite_en: string }) => Act;
+  markVariant: (id: string, selected: boolean, deleted?: boolean) => Act;
+  markLearnable: (id: string, selected: boolean, deleted?: boolean) => Act;
+  /** 原型才有；接上 RPC 的版本不提供（逐則挑選） */
+  selectRecommended?: () => Act;
+  publish: (note: string | null) => Act;
+  unpublish: () => Act;
   /** M1：推薦一項（同時挑選），已推薦則只改優先順序 */
-  recommend: (type: RecommendationTarget, id: string, priority?: RecommendationPriority) => void;
+  recommend: (type: RecommendationTarget, id: string, priority?: RecommendationPriority) => Act;
   recommendation: RecommendationActions;
   /** M1：老師確認擋發布的旗標（原文沒有的人名、地名等） */
-  clearFactCheck: (variantId: string, note: string) => void;
+  clearFactCheck: (variantId: string, note: string) => Act;
 }
 
-/** 動作丟出 LabError 時轉成 toast，畫面不會壞 */
-function guard(fn: () => void, success?: string) {
+const errorText = (e: unknown) => (e instanceof LabError ? e.message : "操作失敗，請再試一次");
+
+/** 動作丟出 LabError（同步或非同步）時轉成 toast，畫面不會壞。成功才顯示成功訊息、才執行 after */
+function guard(fn: () => Act, success?: string, after?: () => void) {
   try {
-    fn();
+    const r = fn();
+    if (r instanceof Promise) {
+      r.then(() => { if (success) toast.success(success); after?.(); }, (e) => toast.error(errorText(e)));
+      return;
+    }
     if (success) toast.success(success);
+    after?.();
   } catch (e) {
-    toast.error(e instanceof LabError ? e.message : "操作失敗，請再試一次");
+    toast.error(errorText(e));
   }
 }
 
@@ -162,9 +173,11 @@ export function TeacherExpressionReview({ state, actions }: { state: LabState; a
           已挑選 <span className="font-semibold text-foreground tabular-nums">{counts.variants}</span> 則改寫、
           <span className="font-semibold text-foreground tabular-nums">{counts.learnables}</span> 個學習單位
         </p>
-        <Button variant="outline" size="sm" onClick={() => guard(actions.selectRecommended, "已挑選每一處的建議版本")} disabled={!draft}>
-          <Sparkles className="mr-2 h-4 w-4" />一鍵挑選建議版本
-        </Button>
+        {actions.selectRecommended && (
+          <Button variant="outline" size="sm" onClick={() => guard(actions.selectRecommended!, "已挑選每一處的建議版本")} disabled={!draft}>
+            <Sparkles className="mr-2 h-4 w-4" />一鍵挑選建議版本
+          </Button>
+        )}
       </div>
 
       {/* 每一處原句 */}
@@ -310,7 +323,7 @@ export function TeacherExpressionReview({ state, actions }: { state: LabState; a
 
       <FactCheckDialog variant={factCheck} onClose={() => setFactCheck(null)} onConfirm={(n) => {
         if (!factCheck) return;
-        guard(() => { actions.clearFactCheck(factCheck.id, n); setFactCheck(null); }, "已確認，可以挑選了");
+        guard(() => actions.clearFactCheck(factCheck.id, n), "已確認，可以挑選了", () => setFactCheck(null));
       }} />
     </div>
   );
@@ -414,14 +427,7 @@ function VariantEditor({ editor, onClose, actions }: { editor: EditorState; onCl
           <DialogDescription>{editor?.mode === "add" ? editor.item.source_quote : "AI 原本的內容會保留，之後仍可比對。"}</DialogDescription>
         </DialogHeader>
         {editor && <EditorForm key={key} initial={initial} onCancel={onClose} onSave={(f) => {
-          try {
-            if (editor.mode === "edit") actions.updateVariant(editor.variant.id, f);
-            else actions.addVariant(editor.item.id, f);
-            toast.success("已儲存");
-            onClose();
-          } catch (e) {
-            toast.error(e instanceof LabError ? e.message : "儲存失敗");
-          }
+          guard(() => (editor.mode === "edit" ? actions.updateVariant(editor.variant.id, f) : actions.addVariant(editor.item.id, f)), "已儲存", onClose);
         }} />}
       </DialogContent>
     </Dialog>

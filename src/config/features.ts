@@ -111,6 +111,17 @@ export const FEATURES: Record<string, FeatureConfig> = {
   // 路由就消失，資料表與既有資料原封不動。
   // AI 批改沿用上面既有的 `essay` 旗標，不另外開一個。
   // ═══════════════════════════════════════════
+  // Writing Coach（作文進階表達法 M1）。
+  // 程式層開關：只有建置時設定 VITE_FEATURE_WRITING_COACH=on 才會出現路由（預設關）。
+  // 資料層開關：學生還要在 learn_feature_access 有 'writing_coach' 授權（見 gatedFeatures.ts），
+  //            而且每一支學生端 RPC 會在資料庫裡再檢查一次。
+  // 關掉這個旗標 = 路由消失，資料表與資料原封不動；與既有作文批改完全獨立。
+  writing_coach: {
+    status: import.meta.env.VITE_FEATURE_WRITING_COACH === 'on' ? 'enabled' : 'hidden',
+    phase: 1,
+    label: '寫作教練',
+    description: '老師推薦的進階表達與個人寫作筆記',
+  },
   writing_submission: {
     status: 'enabled',
     phase: 1,

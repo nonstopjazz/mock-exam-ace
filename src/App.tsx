@@ -32,6 +32,8 @@ import WritingGrading from "./pages/admin/WritingGrading";
 import WritingGradingDetail from "./pages/admin/WritingGradingDetail";
 import ExpressionLab from "./pages/admin/ExpressionLab";
 import ConciergeLab from "./pages/admin/ConciergeLab";
+import WritingCoachAdmin from "./pages/admin/WritingCoachAdmin";
+import StudentWritingCoach from "./pages/learn/StudentWritingCoach";
 import CourseAccessAdmin from "./pages/admin/CourseAccessAdmin";
 import LearningPacksAdmin from "./pages/admin/LearningPacksAdmin";
 import LearningPackEdit from "./pages/admin/LearningPackEdit";
@@ -97,7 +99,7 @@ import VocabularyPackDetail from "./pages/practice/VocabularyPackDetail";
 import WeakWords from "./pages/practice/WeakWords";
 import CourseManagement from "./pages/practice/CourseManagement";
 import CourseEdit from "./pages/practice/CourseEdit";
-import { FEATURE_COURSE } from "./config/gatedFeatures";
+import { FEATURE_COURSE, FEATURE_WRITING_COACH } from "./config/gatedFeatures";
 import AdminDashboard from "./pages/practice/AdminDashboard";
 import AchievementManagement from "./pages/practice/AchievementManagement";
 import ExamManagement from "./pages/practice/ExamManagement";
@@ -186,6 +188,10 @@ const App = () => (
               🛑 這道閘只管畫面。真正的把關在 reading_get_passage 與
                  reading_start_session 裡，它們各自再檢查一次
                  learn_feature_enabled('reading')——藏起來的頁面仍然打得到 RPC。 */}
+          {/* Writing Coach（M1）：建置旗標 VITE_FEATURE_WRITING_COACH=on → 逐人授權 writing_coach → RPC 內再檢查一次。
+              與 /learn/student/writing（作文提交與 AI 批改）完全分開。 */}
+          <Route path="/learn/student/writing-coach" element={<FeatureGate featureId="writing_coach" title="寫作教練" description="寫作教練還沒有開放。"><StudentFeatureGate feature={FEATURE_WRITING_COACH} title="寫作教練" description="寫作教練還沒有對你開放，請聯絡老師。"><ProtectedRoute><StudentWritingCoach /></ProtectedRoute></StudentFeatureGate></FeatureGate>} />
+          <Route path="/learn/student/writing-coach/:essayId" element={<FeatureGate featureId="writing_coach" title="寫作教練" description="寫作教練還沒有開放。"><StudentFeatureGate feature={FEATURE_WRITING_COACH} title="寫作教練" description="寫作教練還沒有對你開放，請聯絡老師。"><ProtectedRoute><StudentWritingCoach /></ProtectedRoute></StudentFeatureGate></FeatureGate>} />
           <Route path="/learn/student/reading" element={<StudentFeatureGate feature="reading" title="閱讀練習" description="閱讀練習還沒有對你開放，請聯絡老師。"><ProtectedRoute><ReadingHome /></ProtectedRoute></StudentFeatureGate>} />
           {/* 🛑 靜態路段（stats）要排在 :passageId 前面。React Router v6
                  本身就把靜態排在動態之前，但寫在前面才讀得出意圖。 */}
@@ -239,6 +245,17 @@ const App = () => (
             <RequireAdmin>
               <ExpressionLab />
             </RequireAdmin>
+          } />
+          {/* Writing Coach（M1）：接真正 RPC 的老師審核頁。建置旗標 VITE_FEATURE_WRITING_COACH=on 才出現 */}
+          <Route path="/admin/writing-coach" element={
+            <FeatureGate featureId="writing_coach" title="寫作教練" description="寫作教練還沒有開放。">
+              <RequireAdmin><WritingCoachAdmin /></RequireAdmin>
+            </FeatureGate>
+          } />
+          <Route path="/admin/writing-coach/:essayId" element={
+            <FeatureGate featureId="writing_coach" title="寫作教練" description="寫作教練還沒有開放。">
+              <RequireAdmin><WritingCoachAdmin /></RequireAdmin>
+            </FeatureGate>
           } />
           {/* AI Teaching M0 原型：教師 AI 秘書訊息審核佇列。虛構資料、沒有傳送功能 */}
           <Route path="/admin/ai-teaching/concierge-lab" element={
