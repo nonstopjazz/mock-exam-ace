@@ -12,17 +12,21 @@
  * 成本：本程式不寫死價格。要估算就設定
  *   EVAL_PRICE_IN_PER_M、EVAL_PRICE_OUT_PER_M（每百萬 token 的價格，以官方定價頁為準）
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { execSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { callDeepSeek, DEFAULT_MODEL, type AttemptRecord } from "../api/_lib/deepseek";
 import {
   minItemsForEssay, tokens, validateExpressionUpgrade, isExprOk,
   UPGRADE_TYPES, PROFICIENCY_LEVELS, type ExpressionUpgradeOutput, type ExprIssue,
 } from "../api/_lib/expressionContract";
 import { EXPRESSION_PROMPT_VERSION } from "../api/_lib/expressionPrompts";
+import { MOCK_EXPRESSION_OUTPUT } from "../src/lib/ai-teaching/mockExpressionData";
 import { EXPRESSION_CALL_OPTIONS, generateExpressionUpgrade, MemoryExpressionCache, type ModelCaller } from "../api/_lib/expressionUpgrade";
 import { EVAL_ESSAYS, type EvalEssay } from "./eval/expression-essays";
 
-const apiKey = process.env.DEEPSEEK_API_KEY;
+const MOCK = process.argv.includes("--mock"); // 不連網路：每次都回傳示範資料，用來檢查整條流程
+const apiKey = MOCK ? "mock" : process.env.DEEPSEEK_API_KEY;
 if (!apiKey) {
   console.error("需要 DEEPSEEK_API_KEY");
   process.exit(2);
@@ -32,6 +36,36 @@ const outDir = args.find((a) => !a.startsWith("--")) ?? `docs/ai-teaching/eval/$
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const concurrency = Number(args.find((a) => a.startsWith("--concurrency="))?.slice(14) ?? 3);
 const essays = only ? EVAL_ESSAYS.filter((e) => only.includes(e.id)) : EVAL_ESSAYS;
+/** 本次核准的付費呼叫上限；到了就不再發出任何呼叫 */
+const maxCalls = Number(args.find((a) => a.startsWith("--max-calls="))?.slice(12) ?? 30);
+let callsMade = 0;
+
+// ── 測試控制：固定並記錄 prompt、模型、參數、驗證器版本 ──
+const ROOT = new URL("..", import.meta.url).pathname;
+const VALIDATOR_FILES = ["api/_lib/expressionContract.ts", "api/_lib/expressionChecks.ts", "api/_lib/expressionTokens.ts"];
+const PROMPT_FILES = ["api/_lib/expressionPrompts.ts", "api/_lib/expressionUpgrade.ts"];
+const fileHash = (files: string[]) => {
+  const h = createHash("sha256");
+  for (const f of files) h.update(f).update(readFileSync(ROOT + f));
+  return h.digest("hex").slice(0, 12);
+};
+const git = (cmd: string) => { try { return execSync(`git ${cmd}`, { cwd: ROOT }).toString().trim(); } catch { return "unknown"; } };
+const dirty = git(`status --porcelain -- ${[...VALIDATOR_FILES, ...PROMPT_FILES, "api/_lib/deepseek.ts"].join(" ")}`);
+if (dirty && dirty !== "unknown" && !MOCK) {
+  console.error("prompt／驗證器／呼叫程式有未提交的修改；正式測試必須在已提交的版本上執行：\n" + dirty);
+  process.exit(2);
+}
+const CONTROLS = {
+  prompt_version: EXPRESSION_PROMPT_VERSION,
+  prompt_files_hash: fileHash(PROMPT_FILES),
+  validator_files_hash: fileHash(VALIDATOR_FILES),
+  model_requested: DEFAULT_MODEL,
+  call_options: EXPRESSION_CALL_OPTIONS,
+  max_attempts_per_essay: 2,
+  max_calls: maxCalls,
+  git_commit: git("rev-parse HEAD"),
+  mock: MOCK,
+};
 
 interface AttemptLog {
   attempt: number;
@@ -40,8 +74,10 @@ interface AttemptLog {
   completionTokens?: number;
   valid: boolean | null; // null = 模型呼叫失敗
   issueKinds: string[];
-  /** 驗證沒過時保留模型原始輸出與問題，方便判斷是模型錯還是驗證器太嚴 */
+  /** 每一次嘗試的模型原始輸出（通過或沒通過都保留） */
   raw?: unknown;
+  servedModel?: string;
+  systemFingerprint?: string;
   issues?: ExprIssue[];
   error?: string;
 }
@@ -92,15 +128,23 @@ async function runOne(e: EvalEssay): Promise<EssayResult> {
     const tel = { attempt: attempts.length + 1, isRepair: attempts.length > 0, offsetMs: 0, latencyMs: 0 } as AttemptRecord;
     const log: AttemptLog = { attempt: tel.attempt, latencyMs: 0, valid: null, issueKinds: [] };
     attempts.push(log);
+    if (callsMade >= maxCalls) {
+      log.error = `已達本次核准的 ${maxCalls} 次呼叫上限，未發出`;
+      throw new Error(log.error);
+    }
+    callsMade += 1;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 180_000);
     try {
       // 與 expressionUpgrade.ts 的 defaultCaller 相同參數
-      const raw = await callDeepSeek(messages, { apiKey: apiKey!, model: opts.model, signal: ctrl.signal, ...EXPRESSION_CALL_OPTIONS, telemetry: tel });
+      const raw = MOCK
+        ? structuredClone(MOCK_EXPRESSION_OUTPUT)
+        : await callDeepSeek(messages, { apiKey: apiKey!, model: opts.model, signal: ctrl.signal, ...EXPRESSION_CALL_OPTIONS, telemetry: tel });
+      log.raw = raw;
       const v = validateExpressionUpgrade(raw, e.content, { minItems: minItemsForEssay(e.content) });
       log.valid = isExprOk(v);
       log.issueKinds = isExprOk(v) ? [] : [...new Set(v.issues.map((i) => i.kind))];
-      if (!isExprOk(v)) { log.raw = raw; log.issues = v.issues; }
+      if (!isExprOk(v)) log.issues = v.issues;
       return raw;
     } catch (err) {
       log.error = err instanceof Error ? err.message : String(err);
@@ -110,6 +154,8 @@ async function runOne(e: EvalEssay): Promise<EssayResult> {
       log.latencyMs = tel.latencyMs;
       log.promptTokens = tel.promptTokens;
       log.completionTokens = tel.completionTokens;
+      log.servedModel = tel.servedModel;
+      log.systemFingerprint = tel.systemFingerprint;
     }
   };
 
@@ -140,11 +186,13 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
 }
 
 const started = Date.now();
-console.log(`評估 ${essays.length} 篇，prompt ${EXPRESSION_PROMPT_VERSION}，模型 ${DEFAULT_MODEL}，並行 ${concurrency}`);
+console.log(`評估 ${essays.length} 篇，prompt ${EXPRESSION_PROMPT_VERSION}，模型 ${DEFAULT_MODEL}，並行 ${concurrency}，呼叫上限 ${maxCalls}${MOCK ? "（mock，不連網路）" : ""}`);
+console.log(JSON.stringify(CONTROLS));
 const results = await pool(essays, concurrency, runOne);
 
 // ── 彙整 ──
-const all = results.flatMap((r) => r.attempts);
+// 只算真正發出去的呼叫（到達上限而未發出的嘗試不算）
+const all = results.flatMap((r) => r.attempts).filter((a) => !a.error?.includes("呼叫上限"));
 const sum = (xs: (number | undefined)[]) => xs.reduce<number>((a, b) => a + (b ?? 0), 0);
 const ok = results.filter((r) => r.status === "OK");
 const firstPass = results.filter((r) => r.attempts[0]?.valid === true).length;
@@ -165,6 +213,11 @@ const priceOut = Number(process.env.EVAL_PRICE_OUT_PER_M ?? NaN);
 const cost = Number.isFinite(priceIn) && Number.isFinite(priceOut) ? (promptTok * priceIn + completionTok * priceOut) / 1e6 : null;
 
 const summary = {
+  controls: CONTROLS,
+  served_models: [...new Set(all.map((a) => a.servedModel).filter(Boolean))],
+  system_fingerprints: [...new Set(all.map((a) => a.systemFingerprint).filter(Boolean))],
+  retry_pass: results.filter((r) => r.status === "OK" && r.attempts[0]?.valid !== true).length,
+  budget_hit: results.some((r) => r.attempts.some((a) => a.error?.includes("呼叫上限"))),
   prompt_version: EXPRESSION_PROMPT_VERSION,
   model: DEFAULT_MODEL,
   run_at: new Date().toISOString(),
