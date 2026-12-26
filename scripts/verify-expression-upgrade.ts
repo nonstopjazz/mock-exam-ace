@@ -104,16 +104,16 @@ console.log("\nA. 驗證器");
   expectReject("LEXICAL 過多", (o) => {
     o.items.forEach((it) => { it.variants[0].upgrade_type = "LEXICAL"; it.variants[1].upgrade_type = "LEXICAL"; });
   }, "LEXICAL_OVERUSE", "NEEDS_REVIEW");
-  expectReject("只換一個字卻標 STRUCTURAL", (o) => {
+  expectReject("只換一個字卻標 STRUCTURAL → 自動改成 LEXICAL", (o) => {
     o.items[1].variants[2].rewrite_en = "phones are very helpful for students";
-  }, "MECHANICAL_SWAP", "ITEM_REJECT");
+  }, "LABEL_REPAIRED", "NEEDS_REVIEW");
   expectReject("整處都只換一個字", (o) => {
     o.items[1].variants = [
       { ...o.items[1].variants[1], variant_ref: "E2-V1", rewrite_en: "phones are very helpful for students", upgrade_type: "LEXICAL" },
       { ...o.items[1].variants[1], variant_ref: "E2-V2", rewrite_en: "phones are very beneficial for students", upgrade_type: "LEXICAL" },
       { ...o.items[1].variants[1], variant_ref: "E2-V3", rewrite_en: "phones are really useful for students", upgrade_type: "COLLOCATION" },
     ];
-  }, "MECHANICAL_SWAP", "ITEM_REJECT");
+  }, "MECHANICAL_SWAP", "NEEDS_REVIEW");
   expectReject("IDEA_DEVELOPMENT 卻說沒發展觀點", (o) => { o.items[1].variants[3].extends_idea = false; }, "MEANING_FLAGS_INCONSISTENT", "ITEM_REJECT");
   expectReject("發展觀點卻說完全保留原意", (o) => { o.items[1].variants[3].preserves_meaning = true; }, "MEANING_FLAGS_INCONSISTENT", "ITEM_REJECT");
   expectReject("沒保留原意卻沒說明", (o) => { o.items[0].variants[1].meaning_change_note_zh = null; }, "MEANING_FLAGS_INCONSISTENT", "ITEM_REJECT");
@@ -181,7 +181,7 @@ console.log("\nA2. 學習單位比對（2026-12-26 真模型評估的回歸案�
     check("換連接詞標 COHERENCE → 不算機械改寫", isExprOk(okRes) || !okRes.issues.some((i) => i.kind === "MECHANICAL_SWAP"));
     base.items[0].variants[0] = { ...base.items[0].variants[0], upgrade_type: "STRUCTURAL" };
     const badRes = validateExpressionUpgrade(base, essay);
-    check("換連接詞標 STRUCTURAL → 仍退回這一則（ITEM_REJECT）", badRes.rejected.some((x) => x.kind === "MECHANICAL_SWAP"));
+    check("換連接詞標 STRUCTURAL → 自動改成 COHERENCE，保留並請老師確認", isExprOk(badRes) && badRes.value.items[0].variants[0].upgrade_type === "COHERENCE" && badRes.review.some((x) => x.kind === "LABEL_REPAIRED") && !badRes.rejected.some((x) => x.kind === "MECHANICAL_SWAP"));
   }
   {
     // 拼出來的數字也算捏造（2026-12-26 v2：a huge amount of water → thousands of liters of water）
@@ -381,6 +381,61 @@ console.log("\nA6. M1.1 嚴重程度：保留合格項目，只退回有問題�
     check("不認得的類型仍退回那一則", validateExpressionUpgrade(o, ESSAY).rejected.some((x) => x.kind === "INVALID_ENUM"));
   }
   check("兩句的短作文最少 2 處（不逼模型湊數）", minItemsForEssay("I like my school very much. My teachers are kind.") === 2);
+}
+
+console.log("\nA7. M1.1-b 教學原則（2026-12-26：不以替換字數判斷教學價值）");
+{
+  // 以一則可以自由替換原句的改寫來測：items[0] 的第 1 則
+  const one = (source: string, rewrite: string, type: string, preserves = true) => {
+    const o = clone();
+    const essay = ESSAY + " " + source;
+    o.items[0] = { ...o.items[0], source_quote: source };
+    o.items[0].variants[0] = { ...o.items[0].variants[0], rewrite_en: rewrite, upgrade_type: type as never, preserves_meaning: preserves, extends_idea: false, meaning_change_note_zh: preserves ? null : "語氣略有不同" };
+    o.learnables = o.learnables.filter((l) => !l.source_variant_refs.includes(o.items[0].variants[0].variant_ref));
+    return validateExpressionUpgrade(o, essay);
+  };
+  const kept = (r: ReturnType<typeof one>) => isExprOk(r) && !r.rejected.some((x) => x.unit === "variant");
+  const reviewed = (r: ReturnType<typeof one>, k: string) => r.review.some((x) => x.kind === k);
+
+  const advise = one("She suggested me to practice in front of my family.", "She advised me to practice in front of my family.", "COLLOCATION");
+  check("suggest → advise 標 COLLOCATION → 保留，請老師確認教學價值", kept(advise) && reviewed(advise, "SINGLE_WORD_VALUE"), advise.rejected);
+  const develop = one("A healthy environment will help students build good habits.", "A healthy environment will help students develop good habits.", "STRUCTURAL");
+  check("build → develop 標 STRUCTURAL → 改成 LEXICAL 保留，請老師確認", kept(develop) && isExprOk(develop) && develop.value.items[0].variants[0].upgrade_type === "LEXICAL" && reviewed(develop, "LABEL_REPAIRED"), develop.rejected);
+  const went = one("Last weekend I go to the beach with my family.", "Last weekend I went to the beach with my family.", "STRUCTURAL");
+  check("go → went（只是詞形，屬於改錯）→ 仍退回", went.rejected.some((x) => x.unit === "variant"));
+
+  const hope = one("I hope we can be friends forever.", "I hope our friendship will last forever.", "COLLOCATION");
+  check("I hope we can → will 標保留原意 → 不退回，但標老師確認（細微差異）", kept(hope) && reviewed(hope, "MODAL_NUANCE") && hope.review.find((x) => x.kind === "MODAL_NUANCE")!.detail.includes("期待"), hope);
+  const access = one("Even if schools ban these drinks, students can still buy them outside.", "Even if schools ban these drinks, students will still have access to them outside school.", "COLLOCATION");
+  check("一般語境 can → will → 不退回，說明「能力或可能性 → 預測」", kept(access) && access.review.some((x) => x.kind === "MODAL_NUANCE" && x.detail.includes("預測")));
+  const hopeFlag = one("I hope we can be friends forever.", "I hope our friendship will last forever.", "COLLOCATION", false);
+  check("can → will 已標意思有調整 → 只留語意旗標", kept(hopeFlag) && isExprOk(hopeFlag) && hopeFlag.flags.some((f) => f.kind === "SEMANTIC_SHIFT" && !f.blocks_publish) && !reviewed(hopeFlag, "MODAL_NUANCE"));
+  const definitely = one("Students can still buy them outside.", "Students will definitely buy them outside.", "LEXICAL");
+  check("can → will definitely（明顯加強）標保留原意 → 仍退回", definitely.rejected.some((x) => x.kind === "SEMANTIC_SHIFT"));
+
+  const would = one("Every morning, I helped him water the plants.", "Every morning, I would help him water the plants.", "STRUCTURAL");
+  check("helped → would help（有 every morning）→ 接受，不退回", kept(would) && !reviewed(would, "HABITUAL_WOULD_CHECK"), would.rejected);
+  const wouldUnsure = one("I helped him water the plants.", "I would help him water the plants.", "STRUCTURAL");
+  check("helped → would help（看不出是習慣）→ 保留，請老師確認", kept(wouldUnsure) && reviewed(wouldUnsure, "HABITUAL_WOULD_CHECK"));
+
+  const wisdom = one("If we want to become a person with wisdom, we should read every day.", "If we want to become a person of wisdom, we should read every day.", "COLLOCATION");
+  check("with wisdom → of wisdom（介系詞互換）→ 保留，請老師確認", kept(wisdom) && reviewed(wisdom, "SINGLE_WORD_VALUE"), wisdom.rejected);
+  const cant = one("She can't return it.", "She could not return it.", "LEXICAL");
+  check("can't → could not（只是改文法）→ 仍退回", cant.rejected.some((x) => x.kind === "CORRECTION_ONLY"));
+  const same = one("I hope we can be friends forever.", "I hope we can be friends forever.", "LEXICAL");
+  check("和原句完全相同 → 仍 ITEM_REJECT", same.rejected.some((x) => x.kind === "REWRITE_SAME_AS_SOURCE"));
+  const fake = one("Many students use phones.", "About 85% of students use phones.", "LEXICAL");
+  check("捏造數字 → 仍 BLOCKER", !fake.ok && fake.issues.some((x) => x.kind === "FABRICATED_NUMBER"));
+  const claim = one("Phones are useful.", "Research shows that phones are useful.", "RHETORICAL");
+  check("捏造研究說法 → 仍 BLOCKER", !claim.ok && claim.issues.some((x) => x.kind === "UNSUPPORTED_DATA"));
+  {
+    const o = clone();
+    o.items[0].source_quote = "This sentence is not in the essay at all.";
+    const r = validateExpressionUpgrade(o, ESSAY);
+    check("原句不在作文中（錯誤來源）→ 仍 BLOCKER", !r.ok && r.issues.some((x) => x.kind === "QUOTE_NOT_IN_ESSAY"));
+  }
+  const think = one("I think students should do volunteer work.", "I firmly believe that students should do volunteer work.", "LEXICAL");
+  check("I think → I firmly believe 標保留原意 → 仍退回", think.rejected.some((x) => x.kind === "SEMANTIC_SHIFT"));
 }
 
 console.log("\nB. 生成流程（假的模型呼叫）");

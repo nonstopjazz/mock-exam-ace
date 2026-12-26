@@ -3,6 +3,7 @@
 > 日期：2026-12-26・分支 `claude/eloquent-franklin-tl13n6`・commit `b11d1f1`
 > **這是正式測試**（經批准，最多 30 次付費呼叫）。實際使用 **15 次**。
 > 原始資料：`eval/2026-12-26-m1.2-holdout/results.json`（每次呼叫的模型原始輸出全部保留）
+> **後續**：第 5 節的三項修正已實作，重新驗證（非正式）的結果見 `12_VALIDATOR_PRINCIPLES_AND_STAGING_READINESS.md`。本文件的正式數據不變。
 > 逐項明細（由原始資料推導）：`eval/2026-12-26-m1.2-holdout/item-detail.json`
 > 作文：`scripts/eval/expression-essays-holdout.ts`，15 篇新寫的虛構作文，程度配置與第一組相同（弱 4、中 5、強 3、邊界 3），題目全部不同。驗證器是用第一組調整的，這一組沒有參與調整。
 

@@ -33,6 +33,7 @@ import { quoteAppearsInEssay } from "./analysisContract.js";
 import { lemmaLite, normaliseEn, tokens } from "./expressionTokens.js";
 import {
   deviceCounts,
+  habitualWould,
   isCorrectionOnly,
   MAX_DEVICE_PER_OUTPUT,
   nearDuplicate,
@@ -42,7 +43,7 @@ import {
   unsupportedClaims,
   type SemanticAxis,
 } from "./expressionChecks.js";
-import { matchPattern, patternWords, textLemmas } from "./expressionPatternMatch.js";
+import { forms, matchPattern, patternWords, textLemmas } from "./expressionPatternMatch.js";
 
 export { lemmaLite, normaliseEn, tokens } from "./expressionTokens.js";
 
@@ -241,7 +242,11 @@ export type ExprIssueKind =
   | "TRANSFER_EXAMPLE_OVERLAP" // 例句和原文共用一段（扣掉句型本身的字之後）→ 老師確認
   | "SOURCE_REMOVED"           // 學習單位指向的改寫都被退回了
   | "TOO_FEW_USABLE"           // 退回有問題的項目後，可用的處數不夠
-  | "LABEL_REPAIRED";          // 類型標籤用了近義的非正式名稱（PATTERN → STRUCTURAL），已自動修正，請老師確認
+  | "LABEL_REPAIRED"
+  // M1.1-b（2026-12-26 老師確認：不以替換字數判斷教學價值；程式判斷不了就交給老師）
+  | "MODAL_NUANCE"             // can／may → will：可能性、能力、未來期待的細微差異，不能算完全保留原意 → 老師確認
+  | "SINGLE_WORD_VALUE"        // 只換一個字，教學價值（字義、搭配、語域）由老師確認
+  | "HABITUAL_WOULD_CHECK";    // 用 would 表示過去習慣，但程式看不出上下文 → 老師確認          // 類型標籤用了近義的非正式名稱（PATTERN → STRUCTURAL），已自動修正，請老師確認
 
 /**
  * M1.1 問題嚴重程度（2026-12-26 老師確認）：
@@ -291,6 +296,16 @@ const CJK = /[\u3400-\u9fff]/;
  */
 export function isSingleWordSwap(a: string, b: string): boolean {
   return swappedWords(a, b) !== null;
+}
+
+/** 介系詞：介系詞互換交給老師判斷（搭配升級或改錯） */
+const PREPOSITIONS = new Set(["of", "with", "in", "on", "at", "for", "to", "from", "by", "about", "into", "onto", "over", "under", "through", "toward", "towards", "among", "between", "within", "without", "during"]);
+
+/** 兩個字只是同一個字的詞形變化（go／went、help／helps） */
+export function isInflectionSwap(a: string, b: string): boolean {
+  const fa = forms(a);
+  for (const x of forms(b)) if (fa.has(x)) return true;
+  return false;
 }
 
 /** 只差一個字時回傳 [原字, 新字]，否則 null */
@@ -629,10 +644,19 @@ export function collectExpressionIssues(
         if (swap) {
           swaps += 1;
           const connectiveSwap = CONNECTIVES.has(swap[0]) && CONNECTIVES.has(swap[1]);
-          if (type !== "LEXICAL" && !(type === "COHERENCE" && connectiveSwap)) {
+          if (PREPOSITIONS.has(swap[0]) && PREPOSITIONS.has(swap[1])) {
+            // 介系詞互換在下面的改錯檢查一起處理（交給老師），這裡不重複標
+          } else if (isInflectionSwap(swap[0], swap[1])) {
+            // go → went、help → helps：只是詞形，屬於改錯
+            if (type !== "LEXICAL") add("MECHANICAL_SWAP", `${vp}`, `只改了詞形（${swap[0]} → ${swap[1]}），這是改錯，不是表達升級`);
+          } else if (type === "LEXICAL" || type === "COLLOCATION" || (type === "COHERENCE" && connectiveSwap)) {
+            // M1.1-b：只換一個字也可能有教學價值（更精準、更進階、更自然的搭配、更適合的語域）→ 保留，請老師確認
+            add("SINGLE_WORD_VALUE", `${vp}`, `只換了一個字（${swap[0]} → ${swap[1]}），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域`);
+          } else {
+            // 其他類型一定標錯了：validateExpressionUpgrade 會先自動改標籤，走到這裡代表沒有改到
             add("MECHANICAL_SWAP", `${vp}`, connectiveSwap
               ? `只換了連接詞（${swap[0]} → ${swap[1]}）卻標成 ${type}。換連接詞請標 COHERENCE，並說明邏輯關係怎麼變`
-              : `只換了一個字（${swap[0]} → ${swap[1]}）卻標成 ${type}。單字替換只能標 LEXICAL，而且要說明為什麼這個字更精準`);
+              : `只換了一個字（${swap[0]} → ${swap[1]}）卻標成 ${type}。單字替換請標 LEXICAL 或 COLLOCATION，並說明為什麼更好`);
           }
         }
 
@@ -660,7 +684,14 @@ export function collectExpressionIssues(
         }
 
         if (str(source) && nr !== normaliseEn(source)) {
-          if (isCorrectionOnly(source, rewrite)) {
+          if (habitualWould(source, rewrite) === "UNSURE") {
+            add("HABITUAL_WOULD_CHECK", `${vp}.rewrite_en`, "改寫用 would 表示過去習慣，請老師確認上下文確實是反覆發生的事（不是假設語氣）");
+          }
+          const prepSwap = swappedWords(source, rewrite);
+          if (prepSwap && PREPOSITIONS.has(prepSwap[0]) && PREPOSITIONS.has(prepSwap[1])) {
+            // a person with wisdom → of wisdom：介系詞的選擇可能是改錯，也可能是更自然的搭配，程式分不出來 → 老師確認
+            add("SINGLE_WORD_VALUE", `${vp}`, `只換了介系詞（${prepSwap[0]} → ${prepSwap[1]}），請老師確認這是更自然的搭配，還是單純改錯`);
+          } else if (isCorrectionOnly(source, rewrite)) {
             add("CORRECTION_ONLY", vp, "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本");
           }
           const par = parallelSwapIn(source, rewrite);
@@ -669,7 +700,9 @@ export function collectExpressionIssues(
           }
           for (const sh of semanticShifts(source, rewrite)) {
             const strongerClaim = sh.direction === "STRONGER" && (sh.axis === "CERTAINTY" || sh.axis === "STANCE") && !sh.soft;
-            if (v.preserves_meaning === true && strongerClaim) {
+            if (sh.modalOnly && v.preserves_meaning === true) {
+              add("MODAL_NUANCE", `${vp}.rewrite_en`, `${sh.evidence}。標成完全保留原意不夠精確，請老師確認`);
+            } else if (v.preserves_meaning === true && strongerClaim) {
               add("SEMANTIC_SHIFT", `${vp}.rewrite_en`, `${SEMANTIC_AXIS_LABEL_ZH[sh.axis]}變強了（${sh.evidence}），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明`);
             } else {
               flags.push({ path: `${vp}.rewrite_en`, kind: "SEMANTIC_SHIFT", blocks_publish: false, axis: sh.axis, detail: `${SEMANTIC_AXIS_LABEL_ZH[sh.axis]}：${sh.evidence}` });
@@ -896,6 +929,20 @@ function repairLabels(raw: unknown): { value: unknown; repaired: Map<string, str
       if (t && !(UPGRADE_TYPES as readonly string[]).includes(String(v.upgrade_type)) && UPGRADE_TYPE_ALIASES[t]) {
         repaired.set(String(v.variant_ref), `${String(v.upgrade_type)} → ${UPGRADE_TYPE_ALIASES[t]}`);
         v.upgrade_type = UPGRADE_TYPE_ALIASES[t];
+      }
+      // M1.1-b：只換一個字卻標成句型、修辭等類型 → 重新分類（連接詞 → COHERENCE，其他 → LEXICAL），不退回
+      const source = typeof it.source_quote === "string" ? it.source_quote : "";
+      const rewrite = typeof v?.rewrite_en === "string" ? v.rewrite_en : "";
+      const swap = source && rewrite ? swappedWords(source, rewrite) : null;
+      const cur = String(v?.upgrade_type ?? "");
+      if (swap && !isInflectionSwap(swap[0], swap[1]) && (UPGRADE_TYPES as readonly string[]).includes(cur)) {
+        const connective = CONNECTIVES.has(swap[0]) && CONNECTIVES.has(swap[1]);
+        const target: UpgradeType = connective ? "COHERENCE" : "LEXICAL";
+        const allowed = cur === "LEXICAL" || cur === "COLLOCATION" || (cur === "COHERENCE" && connective);
+        if (!allowed) {
+          repaired.set(String(v.variant_ref), `${cur} → ${target}（只換了 ${swap[0]} → ${swap[1]}）`);
+          v.upgrade_type = target;
+        }
       }
     }
   }
