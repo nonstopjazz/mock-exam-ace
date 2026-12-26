@@ -37,7 +37,8 @@
     "verify:task-history": "TZ=Asia/Taipei tsx scripts/verify-task-history.ts",
     "verify:expression-upgrade": "tsx scripts/verify-expression-upgrade.ts",
     "verify:expression-bank": "tsx scripts/verify-expression-bank.ts",
-    "verify:expression-lab": "tsx scripts/verify-expression-lab.ts"
+    "verify:expression-lab": "tsx scripts/verify-expression-lab.ts",
+    "verify:concierge": "tsx scripts/verify-concierge.ts"
   },
   "dependencies": {
     "@blocknote/core": "^0.17.1",

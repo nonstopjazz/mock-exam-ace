@@ -31,6 +31,7 @@ import AdminHome from "./pages/admin/AdminHome";
 import WritingGrading from "./pages/admin/WritingGrading";
 import WritingGradingDetail from "./pages/admin/WritingGradingDetail";
 import ExpressionLab from "./pages/admin/ExpressionLab";
+import ConciergeLab from "./pages/admin/ConciergeLab";
 import CourseAccessAdmin from "./pages/admin/CourseAccessAdmin";
 import LearningPacksAdmin from "./pages/admin/LearningPacksAdmin";
 import LearningPackEdit from "./pages/admin/LearningPackEdit";
@@ -237,6 +238,12 @@ const App = () => (
           <Route path="/admin/ai-teaching/expression-lab" element={
             <RequireAdmin>
               <ExpressionLab />
+            </RequireAdmin>
+          } />
+          {/* AI Teaching M0 原型：教師 AI 秘書訊息審核佇列。虛構資料、沒有傳送功能 */}
+          <Route path="/admin/ai-teaching/concierge-lab" element={
+            <RequireAdmin>
+              <ConciergeLab />
             </RequireAdmin>
           } />
           <Route path="/admin/course-access" element={

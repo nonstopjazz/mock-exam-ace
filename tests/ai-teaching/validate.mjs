@@ -102,6 +102,18 @@ await m.getByRole("tab", { name: "老師審核" }).click();
 check("手機寬度老師端沒有水平捲動", !(await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)));
 await m.screenshot({ path: `${OUT}/09-mobile-teacher.png` });
 
+// ── 教師 AI 秘書：訊息審核佇列 ──
+const c = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+c.on("pageerror", (e) => errors.push(e.message));
+await c.goto(URL + "?page=concierge");
+await c.getByRole("heading", { name: "訊息審核佇列" }).waitFor();
+check("傳送鍵永遠停用", (await c.getByRole("button", { name: "傳送（M0 停用）" }).evaluateAll((bs) => bs.every((b) => b.disabled))));
+check("家長訊息提到別的學生被擋", await c.getByText("家長訊息提到其他學生：陳宇翔").isVisible());
+check("沒證據的訊息被擋", await c.getByText("個人化訊息必須附上資料證據").isVisible());
+await c.getByRole("button", { name: "核准" }).first().click();
+check("核准後顯示已核准", await c.getByText("已核准").first().isVisible());
+await c.screenshot({ path: `${OUT}/10-concierge-queue.png`, fullPage: true });
+
 check(`沒有 console 錯誤${errors.length ? "：" + errors.slice(0, 3).join(" | ") : ""}`, errors.length === 0);
 await browser.close();
 console.log(failed ? `\n${failed} 項失敗` : "\n全部通過");
