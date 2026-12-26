@@ -26,6 +26,7 @@ import { EXPRESSION_PROMPT_VERSION } from "../api/_lib/expressionPrompts";
 import { MOCK_EXPRESSION_OUTPUT } from "../src/lib/ai-teaching/mockExpressionData";
 import { EXPRESSION_CALL_OPTIONS, generateExpressionUpgrade, MemoryExpressionCache, type ModelCaller } from "../api/_lib/expressionUpgrade";
 import { EVAL_ESSAYS, type EvalEssay } from "./eval/expression-essays";
+import { HOLDOUT_ESSAYS } from "./eval/expression-essays-holdout";
 
 const MOCK = process.argv.includes("--mock"); // 不連網路：每次都回傳示範資料，用來檢查整條流程
 const apiKey = MOCK ? "mock" : process.env.DEEPSEEK_API_KEY;
@@ -44,7 +45,15 @@ if (existsSync(join(outDir, "results.json")) && !process.argv.includes("--overwr
 }
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const concurrency = Number(args.find((a) => a.startsWith("--concurrency="))?.slice(14) ?? 3);
-const essays = only ? EVAL_ESSAYS.filter((e) => only.includes(e.id)) : EVAL_ESSAYS;
+/** 作文組：original＝第一組（驗證器據此調整過），holdout＝保留組（正式驗證用） */
+const essaySet = args.find((a) => a.startsWith("--set="))?.slice(6) ?? "original";
+const ESSAY_SETS: Record<string, { file: string; essays: EvalEssay[] }> = {
+  original: { file: "scripts/eval/expression-essays.ts", essays: EVAL_ESSAYS },
+  holdout: { file: "scripts/eval/expression-essays-holdout.ts", essays: HOLDOUT_ESSAYS },
+};
+if (!ESSAY_SETS[essaySet]) { console.error(`未知的作文組 ${essaySet}（original／holdout）`); process.exit(2); }
+const pool0 = ESSAY_SETS[essaySet].essays;
+const essays = only ? pool0.filter((e) => only.includes(e.id)) : pool0;
 /** 本次核准的付費呼叫上限；到了就不再發出任何呼叫 */
 const maxCalls = Number(args.find((a) => a.startsWith("--max-calls="))?.slice(12) ?? 30);
 let callsMade = 0;
@@ -59,7 +68,7 @@ const fileHash = (files: string[]) => {
   return h.digest("hex").slice(0, 12);
 };
 const git = (cmd: string) => { try { return execSync(`git ${cmd}`, { cwd: ROOT }).toString().trim(); } catch { return "unknown"; } };
-const dirty = git(`status --porcelain -- ${[...VALIDATOR_FILES, ...PROMPT_FILES, "api/_lib/deepseek.ts"].join(" ")}`);
+const dirty = git(`status --porcelain -- ${[...VALIDATOR_FILES, ...PROMPT_FILES, "api/_lib/deepseek.ts", ESSAY_SETS[essaySet].file].join(" ")}`);
 if (dirty && dirty !== "unknown" && !MOCK) {
   console.error("prompt／驗證器／呼叫程式有未提交的修改；正式測試必須在已提交的版本上執行：\n" + dirty);
   process.exit(2);
@@ -70,6 +79,8 @@ const CONTROLS = {
   validator_files_hash: fileHash(VALIDATOR_FILES),
   model_requested: DEFAULT_MODEL,
   call_options: EXPRESSION_CALL_OPTIONS,
+  essay_set: essaySet,
+  essay_set_hash: fileHash([ESSAY_SETS[essaySet].file]),
   max_attempts_per_essay: 2,
   max_calls: maxCalls,
   git_commit: git("rev-parse HEAD"),
