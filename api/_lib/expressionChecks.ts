@@ -41,7 +41,16 @@ export interface SemanticShift {
    * 只當旗標給老師看，即使標了 preserves_meaning=true 也不退回。
    */
   soft?: boolean;
+  /**
+   * M1.1-b：只有情態動詞改變（can／could／may／might → will），沒有加 definitely 這類副詞。
+   * 這是細微差異（能力、可能性 → 未來期待或預測），不退回，但也不能當成完全保留原意 → 請老師確認。
+   */
+  modalOnly?: boolean;
 }
+
+/** 期待、希望的語境：I hope we can … ↔ I hope we will … 只差在「能力」和「未來期待」 */
+const HOPE_CONTEXT = /\b(?:hope|hopes|hoped|hoping|hopefully|wish|wishes|look forward|looking forward|dream)\b/i;
+const MODAL_HEDGES = new Set(["can", "could", "may", "might"]);
 
 /** 片語先比對（長的在前），再比對單字 */
 function markers(text: string, list: readonly string[]): Set<string> {
@@ -143,7 +152,16 @@ export function semanticShifts(source: string, rewrite: string): SemanticShift[]
   const cS = markers(source, CERTAIN), cR = markers(rewrite, CERTAIN);
   const certAdded = minus(cR, cS), hedgeDropped = minus(hS, hR);
   const advAdded = minus(markers(rewrite, CERTAIN_ADVERBS), markers(source, CERTAIN_ADVERBS));
-  if (certAdded.length > 0 && hedgeDropped.length > 0) {
+  if (certAdded.length > 0 && hedgeDropped.length > 0 && advAdded.length === 0
+    && certAdded.every((w) => w === "will") && hedgeDropped.every((w) => MODAL_HEDGES.has(w))) {
+    const hope = HOPE_CONTEXT.test(source);
+    out.push({
+      axis: "CERTAINTY", direction: "STRONGER", soft: true, modalOnly: true,
+      evidence: hope
+        ? `原句「${hedgeDropped.join("、")}」→ 改寫「will」：在期待語境（hope／wish）中，從「能夠」變成「將會」，差異很小，但不完全相同`
+        : `原句「${hedgeDropped.join("、")}」→ 改寫「will」：從能力或可能性，變成對未來的預測，語氣略為肯定`,
+    });
+  } else if (certAdded.length > 0 && hedgeDropped.length > 0) {
     out.push({ axis: "CERTAINTY", direction: "STRONGER", evidence: `原句「${hedgeDropped.join("、")}」→ 改寫「${certAdded.join("、")}」` });
   } else if (advAdded.length > 0) {
     out.push({ axis: "CERTAINTY", direction: "STRONGER", evidence: `改寫多了「${advAdded.join("、")}」，把話說得更肯定` });
@@ -252,7 +270,26 @@ export function wordDiff(a: string[], b: string[]): { removed: string[]; added: 
  *   So I think we should be careful → Therefore, I think …   ✗（換了連接詞，算銜接升級）
  * 差別超過 3 個字就不算（那已經是重寫）。
  */
+/** 描述過去反覆發生的事的時間詞 */
+const HABITUAL_MARKERS = /\b(?:every|each|always|often|usually|sometimes|whenever|regularly|all summer|on weekends)\b/i;
+
+/**
+ * 改寫用 would + 原形動詞 表示過去習慣（I helped him → I would help him）。
+ *   HABITUAL：原句有「每天、總是」這類時間詞，可以直接接受
+ *   UNSURE：用了 would，但程式看不出是不是過去習慣 → 請老師確認
+ *   null：不是這種改寫
+ */
+export function habitualWould(source: string, rewrite: string): "HABITUAL" | "UNSURE" | null {
+  // 只有「同一個動詞前面加上 would／used to」才算（helped → would help）；假設語氣的 would 不算
+  const { removed, added } = wordDiff(lemmaTokens(source), lemmaTokens(rewrite));
+  const habitual = removed.length === 0 && (JSON.stringify(added) === '["will"]' && /\bwould\b/i.test(rewrite) || JSON.stringify(added) === '["used","to"]');
+  if (!habitual) return null;
+  return HABITUAL_MARKERS.test(source) ? "HABITUAL" : "UNSURE";
+}
+
 export function isCorrectionOnly(source: string, rewrite: string): boolean {
+  // 過去習慣的 would 是寫法升級，不是改錯（另由 habitualWould 決定是否請老師確認）
+  if (habitualWould(source, rewrite) !== null) return false;
   const a = lemmaTokens(source), b = lemmaTokens(rewrite);
   if (a.length === 0 || b.length === 0) return false;
   const { removed, added } = wordDiff(a, b);
