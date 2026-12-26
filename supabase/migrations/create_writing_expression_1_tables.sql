@@ -82,17 +82,20 @@ CREATE TABLE IF NOT EXISTS writing_expression_sets (
   status TEXT NOT NULL DEFAULT 'DRAFT' CHECK (status IN ('DRAFT', 'PUBLISHED', 'ARCHIVED')),
   teacher_note TEXT,
   published_at TIMESTAMPTZ,
-  published_by UUID REFERENCES auth.users(id),
+  published_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
 
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
 
   CONSTRAINT writing_expression_sets_dedupe UNIQUE (essay_id, input_hash),
+  -- 已發布 ⇔ 有發布時間。發布者可以是空值：發布的老師帳號被刪除時，外鍵會把它改成空值，
+  -- 教材本身保持已發布（學生的學習不因老師帳號異動而中斷）
   CONSTRAINT writing_expression_sets_published_consistent CHECK (
-    (status = 'PUBLISHED') = (published_at IS NOT NULL AND published_by IS NOT NULL)
+    (status = 'PUBLISHED') = (published_at IS NOT NULL)
     OR status = 'ARCHIVED'
-  )
+  ),
+  CONSTRAINT writing_expression_sets_publisher_needs_time CHECK (published_by IS NULL OR published_at IS NOT NULL)
 );
 
 -- 一篇作文同時只能有一份已發布的教材
@@ -175,19 +178,20 @@ CREATE TABLE IF NOT EXISTS writing_expression_variants (
   -- 老師挑選要給學生的
   is_selected BOOLEAN NOT NULL DEFAULT false,
   is_deleted  BOOLEAN NOT NULL DEFAULT false,
-  edited_by UUID REFERENCES auth.users(id),
+  edited_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   edited_at TIMESTAMPTZ,
 
   -- M1：這一則的品質旗標（TS 驗證器產生；只有老師看得到）
   flags JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(flags) = 'array'),
   -- M1：有擋發布的旗標 → 老師確認前不能挑選。確認時一定要寫理由
   fact_check_required BOOLEAN NOT NULL DEFAULT false,
-  fact_check_cleared_by UUID REFERENCES auth.users(id),
+  fact_check_cleared_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   fact_check_cleared_at TIMESTAMPTZ,
   fact_check_note TEXT,
 
   UNIQUE (item_id, variant_ref),
-  CHECK ((fact_check_cleared_at IS NULL) = (fact_check_cleared_by IS NULL)),
+  -- 確認者可以是空值（老師帳號被刪除）；確認的時間與理由一定保留
+  CHECK (fact_check_cleared_by IS NULL OR fact_check_cleared_at IS NOT NULL),
   CHECK (fact_check_cleared_at IS NULL OR length(btrim(coalesce(fact_check_note, ''))) > 0),
   CHECK (NOT (is_selected AND fact_check_required AND fact_check_cleared_at IS NULL)),
   CHECK ((origin = 'AI') = (ai_snapshot IS NOT NULL)),
@@ -243,7 +247,7 @@ CREATE TABLE IF NOT EXISTS writing_expression_recommendations (
   -- [{example_en, translation_zh}]，最多 3 句
   examples JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(examples) = 'array' AND jsonb_array_length(examples) <= 3),
   edited BOOLEAN NOT NULL DEFAULT false,
-  created_by UUID REFERENCES auth.users(id),
+  created_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK ((target_type = 'VARIANT') = (variant_id IS NOT NULL AND learnable_id IS NULL)),
@@ -267,7 +271,7 @@ CREATE TABLE IF NOT EXISTS writing_expression_reviews (
   prompt_version TEXT NOT NULL,
   -- 通過 validateReview 的 ReviewOutput
   review JSONB NOT NULL CHECK (jsonb_typeof(review) = 'object'),
-  requested_by UUID REFERENCES auth.users(id),
+  requested_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS writing_expression_reviews_set_idx ON writing_expression_reviews(set_id, created_at DESC);
@@ -314,12 +318,14 @@ CREATE TABLE IF NOT EXISTS writing_expression_bank_events (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   bank_item_id UUID NOT NULL REFERENCES writing_expression_bank_items(id) ON DELETE CASCADE,
   event_type TEXT NOT NULL CHECK (event_type IN ('SAVED','NOTE_UPDATED','PRACTICED','REVIEWED','USAGE_JUDGED','STATUS_CHANGED')),
-  -- USAGE_JUDGED：在哪一篇新作文、哪一句、哪一種運用、誰判斷的、理由
-  essay_id UUID REFERENCES writing_submissions(id) ON DELETE SET NULL,
+  -- USAGE_JUDGED：在哪一篇新作文、哪一句、哪一種運用、誰判斷的、理由。
+  -- 這筆判斷（payload 可能含那篇作文的句子）屬於那篇作文的資料：作文被刪除時一起刪除，
+  -- 不留下指向已刪除作文的內容。筆記本身與其他事件保留。
+  essay_id UUID REFERENCES writing_submissions(id) ON DELETE CASCADE,
   usage_kind TEXT CHECK (usage_kind IN ('USED_INCORRECTLY','USED_WITH_PROMPT','USED_AUTONOMOUSLY')),
   judged_by TEXT CHECK (judged_by IN ('AI','TEACHER')),
   payload JSONB NOT NULL DEFAULT '{}'::jsonb,
-  actor_id UUID REFERENCES auth.users(id),
+  actor_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CHECK ((event_type = 'USAGE_JUDGED') = (usage_kind IS NOT NULL AND judged_by IS NOT NULL AND essay_id IS NOT NULL))
 );
@@ -327,12 +333,34 @@ CREATE TABLE IF NOT EXISTS writing_expression_bank_events (
 CREATE INDEX IF NOT EXISTS writing_expression_bank_events_item_idx
   ON writing_expression_bank_events(bank_item_id, created_at);
 
+-- 只能新增。不可修改、不可刪除、不可 TRUNCATE——只有下面三種「外鍵連帶」的合法情況例外，
+-- 而且每一種都先確認被參照的那一列【已經不存在】，所以不能拿來直接竄改或刪除事件：
+--   1. 所屬的筆記被刪除（學生帳號刪除、原作文或作文內容刪除）→ 事件跟著刪除
+--   2. 運用判斷所指的作文被刪除 → 那一筆判斷跟著刪除
+--   3. 操作者帳號被刪除 → 只把 actor_id 改成空值，其他欄位一個都不能變
+-- SECURITY DEFINER：外鍵連帶時由哪個角色觸發都一樣能確認被參照的列是否還在。
 CREATE OR REPLACE FUNCTION writing_expression_bank_events_append_only()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SECURITY DEFINER
 SET search_path = ''
 AS $$
 BEGIN
+  IF TG_OP = 'DELETE' THEN
+    IF NOT EXISTS (SELECT 1 FROM public.writing_expression_bank_items b WHERE b.id = OLD.bank_item_id)
+       OR (OLD.essay_id IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM public.writing_submissions s WHERE s.id = OLD.essay_id)) THEN
+      RETURN OLD;
+    END IF;
+  ELSIF TG_OP = 'UPDATE' THEN
+    IF OLD.actor_id IS NOT NULL AND NEW.actor_id IS NULL
+       AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = OLD.actor_id)
+       AND (NEW.id, NEW.bank_item_id, NEW.event_type, NEW.essay_id, NEW.usage_kind, NEW.judged_by, NEW.payload, NEW.created_at)
+           IS NOT DISTINCT FROM
+           (OLD.id, OLD.bank_item_id, OLD.event_type, OLD.essay_id, OLD.usage_kind, OLD.judged_by, OLD.payload, OLD.created_at) THEN
+      RETURN NEW;
+    END IF;
+  END IF;
   RAISE EXCEPTION 'writing_expression_bank_events 只能新增，不可修改或刪除' USING ERRCODE = '42501';
 END;
 $$;
@@ -341,6 +369,12 @@ DROP TRIGGER IF EXISTS writing_expression_bank_events_append_only_trigger ON wri
 CREATE TRIGGER writing_expression_bank_events_append_only_trigger
   BEFORE UPDATE OR DELETE ON writing_expression_bank_events
   FOR EACH ROW EXECUTE FUNCTION writing_expression_bank_events_append_only();
+
+-- 列層級觸發器擋不到 TRUNCATE，另外用陳述層級觸發器擋
+DROP TRIGGER IF EXISTS writing_expression_bank_events_no_truncate_trigger ON writing_expression_bank_events;
+CREATE TRIGGER writing_expression_bank_events_no_truncate_trigger
+  BEFORE TRUNCATE ON writing_expression_bank_events
+  FOR EACH STATEMENT EXECUTE FUNCTION writing_expression_bank_events_append_only();
 
 
 -- ─────────────────────────────────────────────────────

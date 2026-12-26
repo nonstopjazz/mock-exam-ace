@@ -1,0 +1,364 @@
+{
+  "generated_at": "2026-12-26T17:15:42.266Z",
+  "migration_sha256": {
+    "create_writing_expression_1_tables.sql": "9f1c345caa250e8279606d0bc0a8e399bddd8de9f72642b0ef56257dce2c725c",
+    "create_writing_expression_2_rpcs.sql": "1660b53258ccf667ea85699298e7f767126d7dbf19f02aac39aa7c28eb1702a0"
+  },
+  "pre_existing": {
+    "learn_feature_access_granted_by_blocks_admin_delete": true,
+    "error": "update or delete on table \"users\" violates foreign key constraint \"learn_feature_access_granted_by_fkey\" on table \"learn_feature_access\""
+  },
+  "passed": 65,
+  "failed": 0,
+  "checks": [
+    {
+      "round": "第一輪",
+      "name": "1. 學生收藏後，管理員刪除原始作文：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "1. 這篇作文的教材、學生的筆記與筆記事件一起刪除（保留政策：筆記跟著原作文）",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "1. 學生的另一篇作文 E2 仍在",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "1b. 學生刪除自己有教材的草稿作文（網站的刪除草稿功能）：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "1b. 草稿的教材與筆記一起刪除",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "2. 刪除原始作文內容（writing_texts）：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "2. 由這份內容產生的教材與筆記一起刪除；作文本身保留",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "3. 刪除學生帳號：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "3. 這位學生的作文、教材、筆記、事件全部刪除（學生隱私）",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "3. 老師帳號不受影響",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "4. 已有運用判斷事件後，刪除被判斷的作文：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "4. 只刪除關於這篇作文的運用判斷（含句子內容）；筆記與其他事件保留",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "5. 刪除管理員帳號（曾經產生、修改、確認、推薦、發布、判斷）：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "5. 教材仍是已發布、內容保留；所有「操作者」欄位改為空值，不留已刪帳號的參照",
+      "pass": true,
+      "detail": "{\"status\":\"PUBLISHED\",\"published_at\":true,\"refs\":0,\"cleared_at\":true,\"usage\":1,\"events\":3}"
+    },
+    {
+      "round": "第一輪",
+      "name": "5. 事實確認的時間與理由保留；運用判斷與其他事件保留（操作者改為空值）",
+      "pass": true,
+      "detail": "{\"status\":\"PUBLISHED\",\"published_at\":true,\"refs\":0,\"cleared_at\":true,\"usage\":1,\"events\":3}"
+    },
+    {
+      "round": "第一輪",
+      "name": "5. 學生仍然看得到老師發布的教材，筆記也還在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "5. 換一位管理員：可以取消發布、修改後重新發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：修改事件內容（payload）",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：修改事件類型",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：修改時間",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：把操作者改成另一個人",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：帳號還在時清空操作者",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：作文還在時改掉運用判斷的作文",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：筆記還在時刪除單一事件",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：筆記還在時刪除全部事件",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 擋下竄改：TRUNCATE 事件表",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 事件內容完全沒變",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. authenticated 不能直接刪除事件（沒有表權限）",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. service_role 不能直接刪除事件（沒有表權限）",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "6. 第三者的教材與筆記完全沒受影響",
+      "pass": true
+    },
+    {
+      "round": "第一輪",
+      "name": "7. 沒有教材的草稿：學生照常可以刪除",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "7. 已送出的作文：學生照常不能刪除（既有 RLS 不變）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "7. 管理員刪除沒有教材的作文：照常成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第一輪",
+      "name": "7. 刪除沒有寫作教練資料的帳號：照常成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "保全與還原後，筆記與事件逐列相同",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "1. 學生收藏後，管理員刪除原始作文：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "1. 這篇作文的教材、學生的筆記與筆記事件一起刪除（保留政策：筆記跟著原作文）",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "1. 學生的另一篇作文 E2 仍在",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "1b. 學生刪除自己有教材的草稿作文（網站的刪除草稿功能）：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "1b. 草稿的教材與筆記一起刪除",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "2. 刪除原始作文內容（writing_texts）：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "2. 由這份內容產生的教材與筆記一起刪除；作文本身保留",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "3. 刪除學生帳號：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "3. 這位學生的作文、教材、筆記、事件全部刪除（學生隱私）",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "3. 老師帳號不受影響",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "4. 已有運用判斷事件後，刪除被判斷的作文：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "4. 只刪除關於這篇作文的運用判斷（含句子內容）；筆記與其他事件保留",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "5. 刪除管理員帳號（曾經產生、修改、確認、推薦、發布、判斷）：成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "5. 教材仍是已發布、內容保留；所有「操作者」欄位改為空值，不留已刪帳號的參照",
+      "pass": true,
+      "detail": "{\"status\":\"PUBLISHED\",\"published_at\":true,\"refs\":0,\"cleared_at\":true,\"usage\":1,\"events\":3}"
+    },
+    {
+      "round": "第二輪",
+      "name": "5. 事實確認的時間與理由保留；運用判斷與其他事件保留（操作者改為空值）",
+      "pass": true,
+      "detail": "{\"status\":\"PUBLISHED\",\"published_at\":true,\"refs\":0,\"cleared_at\":true,\"usage\":1,\"events\":3}"
+    },
+    {
+      "round": "第二輪",
+      "name": "5. 學生仍然看得到老師發布的教材，筆記也還在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "5. 換一位管理員：可以取消發布、修改後重新發布",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：修改事件內容（payload）",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：修改事件類型",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：修改時間",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：把操作者改成另一個人",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：帳號還在時清空操作者",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：作文還在時改掉運用判斷的作文",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：筆記還在時刪除單一事件",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：筆記還在時刪除全部事件",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 擋下竄改：TRUNCATE 事件表",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 事件內容完全沒變",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. authenticated 不能直接刪除事件（沒有表權限）",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. service_role 不能直接刪除事件（沒有表權限）",
+      "pass": true
+    },
+    {
+      "round": "第二輪",
+      "name": "6. 第三者的教材與筆記完全沒受影響",
+      "pass": true
+    }
+  ]
+}
