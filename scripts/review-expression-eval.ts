@@ -140,6 +140,10 @@ const report: Record<string, unknown> = {
 console.log("\n程式規則基準（不呼叫 API）");
 console.log(`  已知問題被抓到：${baseline.problems_flagged}/${baseline.problems}`);
 console.log(`  好版本被誤判：${baseline.goods_flagged}/${baseline.goods}`);
+for (const g of GROUND_TRUTH) {
+  const issues = g.label === "GOOD" ? ruleIssues(g) : [];
+  if (issues.length > 0) console.log(`    誤判：${g.essay} ${g.ref}（${issues.join("、")}）`);
+}
 for (const [k, v] of Object.entries(baseline.per_kind)) console.log(`    ${k.padEnd(26)} ${v.caught}/${v.expected}`);
 console.log(`\nReviewer 估算：${est.calls} 次呼叫，輸入約 ${est.prompt_tokens_est.toLocaleString()} token、輸出約 ${est.completion_tokens_est.toLocaleString()} token`);
 
