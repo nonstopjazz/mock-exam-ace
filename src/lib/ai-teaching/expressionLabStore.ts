@@ -136,11 +136,13 @@ const nowIso = () => new Date().toISOString();
 
 /** 從 AI 輸出建立初始草稿（等同 writing_expression_record_generation） */
 export function buildInitialState(
-  output: ExpressionUpgradeOutput = MOCK_EXPRESSION_OUTPUT,
+  rawOutput: ExpressionUpgradeOutput = MOCK_EXPRESSION_OUTPUT,
   essay: MockEssay = MOCK_ESSAY,
 ): LabState {
-  const v = validateExpressionUpgrade(output, essay.content);
+  const v = validateExpressionUpgrade(rawOutput, essay.content);
   if (!isExprOk(v)) throw new LabError(`AI 輸出沒有通過驗證：${v.issues[0]?.detail ?? ""}`);
+  // M1.1：被退回的單一項目已經移除，用整理後的版本建立草稿
+  const output = v.value;
   const flagsFor = (itemIdx: number, variantIdx: number) =>
     v.flags.filter((f) => f.path.startsWith(`items[${itemIdx}].variants[${variantIdx}]`));
   return {

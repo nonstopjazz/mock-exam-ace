@@ -333,6 +333,7 @@ const FLAG_LABEL_ZH: Record<string, string> = {
   POSSIBLE_NEW_PROPER_NOUN: "原文沒有的專有名詞",
   SEMANTIC_SHIFT: "語意強度改變",
   NEAR_DUPLICATE: "和另一個版本太像",
+  NEEDS_REVIEW: "程式無法確定，請老師確認",
   LONG_REWRITE: "比原句長很多",
 };
 

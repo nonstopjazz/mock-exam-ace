@@ -14,7 +14,9 @@
  */
 import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { callDeepSeek, DEFAULT_MODEL, type AttemptRecord } from "../api/_lib/deepseek";
 import {
   minItemsForEssay, tokens, validateExpressionUpgrade, isExprOk,
@@ -32,7 +34,14 @@ if (!apiKey) {
   process.exit(2);
 }
 const args = process.argv.slice(2);
-const outDir = args.find((a) => !a.startsWith("--")) ?? `docs/ai-teaching/eval/${new Date().toISOString().slice(0, 10)}`;
+// mock 預設寫到暫存資料夾，不會蓋到 docs/ 底下的正式結果
+const outDir = args.find((a) => !a.startsWith("--"))
+  ?? (MOCK ? join(tmpdir(), "expr-eval-mock") : `docs/ai-teaching/eval/${new Date().toISOString().slice(0, 10)}`);
+// 已存在的結果檔一律不覆寫（正式數據要保留）；真的要覆寫必須明確加 --overwrite。在發出任何呼叫前就檢查
+if (existsSync(join(outDir, "results.json")) && !process.argv.includes("--overwrite")) {
+  console.error(`${outDir}/results.json 已存在，為保護既有數據不覆寫。請指定新的資料夾，或加 --overwrite`);
+  process.exit(2);
+}
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const concurrency = Number(args.find((a) => a.startsWith("--concurrency="))?.slice(14) ?? 3);
 const essays = only ? EVAL_ESSAYS.filter((e) => only.includes(e.id)) : EVAL_ESSAYS;
@@ -42,7 +51,7 @@ let callsMade = 0;
 
 // ── 測試控制：固定並記錄 prompt、模型、參數、驗證器版本 ──
 const ROOT = new URL("..", import.meta.url).pathname;
-const VALIDATOR_FILES = ["api/_lib/expressionContract.ts", "api/_lib/expressionChecks.ts", "api/_lib/expressionTokens.ts"];
+const VALIDATOR_FILES = ["api/_lib/expressionContract.ts", "api/_lib/expressionChecks.ts", "api/_lib/expressionTokens.ts", "api/_lib/expressionPatternMatch.ts"];
 const PROMPT_FILES = ["api/_lib/expressionPrompts.ts", "api/_lib/expressionUpgrade.ts"];
 const fileHash = (files: string[]) => {
   const h = createHash("sha256");

@@ -39,10 +39,10 @@ import {
   parallelSwapIn,
   semanticShifts,
   SEMANTIC_AXIS_LABEL_ZH,
-  sharesNgram,
   unsupportedClaims,
   type SemanticAxis,
 } from "./expressionChecks.js";
+import { matchPattern, patternWords, textLemmas } from "./expressionPatternMatch.js";
 
 export { lemmaLite, normaliseEn, tokens } from "./expressionTokens.js";
 
@@ -189,6 +189,7 @@ export const QUALITY_FLAG_KINDS = [
   "SEMANTIC_SHIFT",           // 語意強度變了（可能性、範圍、情緒、因果、論述強度）
   "NEAR_DUPLICATE",           // 同一處有兩個幾乎一樣的版本
   "LONG_REWRITE",             // 改寫超過原句三倍長
+  "NEEDS_REVIEW",             // M1.1：程式無法確定（句型變化、例句、使用限制…），請老師確認
 ] as const;
 export type QualityFlagKind = (typeof QUALITY_FLAG_KINDS)[number];
 
@@ -234,7 +235,21 @@ export type ExprIssueKind =
   | "SEMANTIC_SHIFT"
   | "DEVICE_OVERUSE"
   | "LEARNABLE_TOO_LONG"
-  | "TRANSFER_EXAMPLE_INVALID";
+  | "TRANSFER_EXAMPLE_INVALID"
+  // M1.1
+  | "PATTERN_UNCERTAIN"        // 程式無法確定是否正確用到句型 → 老師確認
+  | "TRANSFER_EXAMPLE_OVERLAP" // 例句和原文共用一段（扣掉句型本身的字之後）→ 老師確認
+  | "SOURCE_REMOVED"           // 學習單位指向的改寫都被退回了
+  | "TOO_FEW_USABLE"           // 退回有問題的項目後，可用的處數不夠
+  | "LABEL_REPAIRED";          // 類型標籤用了近義的非正式名稱（PATTERN → STRUCTURAL），已自動修正，請老師確認
+
+/**
+ * M1.1 問題嚴重程度（2026-12-26 老師確認）：
+ *   BLOCKER      阻擋發布、整份重新生成：捏造事實或數字、原句不在作文中、JSON 結構錯誤、資料完整性
+ *   ITEM_REJECT  只退回那一個項目（一則改寫／一處／一個學習單位／一句例句），其他合格項目保留
+ *   NEEDS_REVIEW 保留，標給老師確認：細微語意、自然度、使用限制、程式無法確認的句型變化
+ */
+export type ExprSeverity = "BLOCKER" | "ITEM_REJECT" | "NEEDS_REVIEW";
 
 export interface ExprIssue {
   readonly kind: ExprIssueKind;
@@ -242,13 +257,25 @@ export interface ExprIssue {
   readonly detail: string;
 }
 
+/** 被退回的單一項目（其他合格項目保留） */
+export interface RejectedEntry {
+  /** 被移除的單位 */
+  unit: "item" | "variant" | "learnable" | "transfer_example";
+  /** 方便辨認：E3、E3-V2、L4、L4 的第 2 句例句 */
+  ref: string;
+  kind: ExprIssueKind;
+  detail: string;
+  /** 被移除的內容（給老師對照、研究用） */
+  removed: unknown;
+}
+
 export type ExprValidation =
-  | { ok: true; value: ExpressionUpgradeOutput; flags: QualityFlag[] }
-  | { ok: false; issues: ExprIssue[] };
+  | { ok: true; value: ExpressionUpgradeOutput; flags: QualityFlag[]; rejected: RejectedEntry[]; review: ExprIssue[] }
+  | { ok: false; issues: ExprIssue[]; rejected: RejectedEntry[]; review: ExprIssue[] };
 
 export function isExprOk(
   r: ExprValidation,
-): r is { ok: true; value: ExpressionUpgradeOutput; flags: QualityFlag[] } {
+): r is { ok: true; value: ExpressionUpgradeOutput; flags: QualityFlag[]; rejected: RejectedEntry[]; review: ExprIssue[] } {
   return r.ok === true;
 }
 
@@ -409,15 +436,39 @@ export interface ValidateOptions {
   minItems?: number;
 }
 
-/** 依作文長度決定最少幾處：句子數與 5 取小，但至少 3 */
+/**
+ * 依作文長度決定最少幾處：句子數與 5 取小，但至少 3。
+ * M1.1：作文本身不到 3 句（例如兩句的 e01）就以句子數為準，不逼模型湊數。
+ */
 export function minItemsForEssay(essay: string): number {
-  const sentences = essay.split(/(?<=[.!?])\s+/).filter((s) => tokens(s).length >= 3).length;
-  return Math.max(3, Math.min(ITEM_COUNT.min, sentences));
+  const sentences = essay.split(/(?<=[.!?])\s+/).filter((s) => tokens(s).length >= 2).length;
+  return Math.max(1, Math.min(ITEM_COUNT.min, Math.max(3, sentences), sentences || 1));
 }
 
 /** 學習單位固定部分的字數（不含 ... / sb / sth / 中文等可替換位置） */
 export function fixedWordCount(text: string): number {
   return learnableFragments(text).reduce((n, f) => n + f.length, 0);
+}
+
+/**
+ * 例句裡「不屬於句型本身」的字，有多少比例落在和作文共用的 4 字片段裡（0～1）。
+ * 句型本身的字不算：not whether … but whether 本來就出自原文。
+ */
+function essayOverlap(example: string, essay: string, own: Set<string>): number {
+  const ex = tokens(example);
+  const essayTokens = tokens(essay);
+  const grams = new Set<string>();
+  for (let n = 0; n + 4 <= essayTokens.length; n += 1) grams.add(essayTokens.slice(n, n + 4).join(" "));
+  const isOwn = ex.map((w) => [...(textLemmas(w)[0] ?? new Set<string>())].some((x) => own.has(x)));
+  const covered = new Array(ex.length).fill(false);
+  for (let n = 0; n + 4 <= ex.length; n += 1) {
+    const window = ex.slice(n, n + 4);
+    if (isOwn.slice(n, n + 4).every(Boolean)) continue; // 整段都是句型本身
+    if (grams.has(window.join(" "))) for (let k = n; k < n + 4; k += 1) covered[k] = true;
+  }
+  const free = ex.filter((_, k) => !isOwn[k]).length;
+  if (free === 0) return 0;
+  return ex.filter((_, k) => covered[k] && !isOwn[k]).length / free;
 }
 
 function validateTransferExamples(
@@ -436,8 +487,8 @@ function validateTransferExamples(
   ex.forEach((e, k) => {
     const ep = `${lp}.transfer_examples[${k}]`;
     if (!isObj(e)) { add("MALFORMED", ep, "必須是物件"); return; }
-    if (!str(e.topic_zh) || !CJK.test(e.topic_zh)) add("NOT_CHINESE", `${ep}.topic_zh`, "需要繁體中文的主題");
-    else if (topics.has(e.topic_zh.trim())) add("TRANSFER_EXAMPLE_INVALID", `${ep}.topic_zh`, `主題「${e.topic_zh}」重複；例句要示範用在【不同】題目`);
+    if (!str(e.topic_zh) || !CJK.test(e.topic_zh)) add("PATTERN_UNCERTAIN", `${ep}.topic_zh`, "例句缺少繁體中文的主題");
+    else if (topics.has(e.topic_zh.trim())) add("PATTERN_UNCERTAIN", `${ep}.topic_zh`, `主題「${e.topic_zh}」重複；例句最好示範用在不同題目`);
     else topics.add(e.topic_zh.trim());
     if (!str(e.translation_zh) || !CJK.test(e.translation_zh)) add("NOT_CHINESE", `${ep}.translation_zh`, "需要繁體中文翻譯");
     if (!str(e.example_en)) { add("MISSING_TEXT", `${ep}.example_en`, "缺少例句"); return; }
@@ -446,11 +497,19 @@ function validateTransferExamples(
     texts.add(t);
     const pattern = str(l.reusable_pattern) ? l.reusable_pattern : "";
     const headword = str(l.text_en) ? l.text_en : "";
-    if (!(pattern && learnableAppearsIn(pattern, e.example_en)) && !(headword && learnableAppearsIn(headword, e.example_en))) {
+    // M1.1：詞形、時態、人稱、代名詞、冠詞變化與 A／B 替代選項都算用到；程式判斷不了 → 老師確認，不退回
+    const m = matchPattern([headword, pattern], e.example_en);
+    if (m.result === "NONE") {
       add("TRANSFER_EXAMPLE_INVALID", `${ep}.example_en`, `例句沒有用到這個學習單位（「${headword || pattern}」）`);
+    } else if (m.result === "UNCERTAIN") {
+      add("PATTERN_UNCERTAIN", `${ep}.example_en`, `程式無法確定例句是否用到「${headword || pattern}」（可能換了說法或語序），請老師確認`);
     }
-    if (sharesNgram(e.example_en, essay, 4)) {
-      add("TRANSFER_EXAMPLE_INVALID", `${ep}.example_en`, "例句和學生作文共用一整段文字；遷移例句要換一個題目，不是把原文改寫一次");
+    // 例句與原文重複：扣掉句型本身的字（not whether … but whether 本來就出自原文）
+    const overlap = essayOverlap(e.example_en, essay, patternWords([headword, pattern]));
+    if (overlap >= 0.6) {
+      add("TRANSFER_EXAMPLE_INVALID", `${ep}.example_en`, "例句幾乎是抄學生作文；遷移例句要換一個題目");
+    } else if (overlap > 0) {
+      add("TRANSFER_EXAMPLE_OVERLAP", `${ep}.example_en`, "例句和學生作文共用一段文字（不含句型本身），請老師確認是否真的換了題目");
     }
     if (unsupportedClaims(e.example_en, "").length > 0) {
       add("TRANSFER_EXAMPLE_INVALID", `${ep}.example_en`, "例句不要使用「研究顯示／統計指出」這類說法，學生會學到捏造證據");
@@ -458,22 +517,23 @@ function validateTransferExamples(
   });
 }
 
-export function validateExpressionUpgrade(
+/** 單次檢查：列出所有問題（不分嚴重程度）與品質旗標。validateExpressionUpgrade 會依嚴重程度處理 */
+export function collectExpressionIssues(
   raw: unknown,
   essay: string,
   options: ValidateOptions = {},
-): ExprValidation {
+): { issues: ExprIssue[]; flags: QualityFlag[] } {
   const issues: ExprIssue[] = [];
   const flags: QualityFlag[] = [];
   const add = (kind: ExprIssueKind, path: string, detail: string) => issues.push({ kind, path, detail });
 
-  if (!isObj(raw)) return { ok: false, issues: [{ kind: "MALFORMED", path: "$", detail: "輸出必須是 JSON 物件" }] };
+  if (!isObj(raw)) return { issues: [{ kind: "MALFORMED", path: "$", detail: "輸出必須是 JSON 物件" }], flags };
   if (raw.schema_version !== EXPRESSION_SCHEMA_VERSION) {
     add("WRONG_SCHEMA_VERSION", "schema_version", `必須是 "${EXPRESSION_SCHEMA_VERSION}"`);
   }
   if (!Array.isArray(raw.items)) {
     add("MALFORMED", "items", "items 必須是陣列");
-    return { ok: false, issues };
+    return { issues, flags };
   }
   if (!Array.isArray(raw.learnables)) add("MALFORMED", "learnables", "learnables 必須是陣列");
   if (typeof raw.notes_for_teacher_zh !== "string") add("MISSING_TEXT", "notes_for_teacher_zh", "必須是字串（可以簡短）");
@@ -699,20 +759,200 @@ export function validateExpressionUpgrade(
       }
       if (str(l.text_en) && known.length > 0) {
         const text = l.text_en;
-        const found = known.some((ref) => learnableAppearsIn(text, variantText.get(ref) ?? ""));
-        if (!found) add("LEARNABLE_NOT_IN_SOURCE", `${lp}.text_en`, `「${l.text_en}」沒有出現在它宣稱的來源改寫中`);
-      }
-      if (str(l.reusable_pattern) && known.length > 0) {
-        const pat = l.reusable_pattern;
-        if (!known.some((ref) => learnableAppearsIn(pat, variantText.get(ref) ?? ""))) {
-          add("LEARNABLE_NOT_IN_SOURCE", `${lp}.reusable_pattern`, `骨架「${pat}」固定的部分沒有出現在來源改寫中`);
+        const pat = str(l.reusable_pattern) ? l.reusable_pattern : "";
+        // 學習單位與骨架分開檢查：兩個都要出自來源改寫（骨架允許 A／B 替代、佔位符、詞形變化）
+        for (const [field, value, label] of [["text_en", text, "學習單位"], ["reusable_pattern", pat, "骨架"]] as const) {
+          if (!value) continue;
+          let results = known.map((ref) => matchPattern(value, variantText.get(ref) ?? "").result);
+          // 學習單位只是骨架的一個例子（My dream is to + V ↔ My dream／goal is to）：骨架在來源裡就交給老師確認，不退回
+          if (field === "text_en" && pat && results.every((r) => r === "NONE") && matchPattern(pat, text).result === "MATCH"
+            && known.some((ref) => matchPattern(pat, variantText.get(ref) ?? "").result === "MATCH")) {
+            results = ["UNCERTAIN"];
+          }
+          if (results.every((r) => r === "NONE")) add("LEARNABLE_NOT_IN_SOURCE", `${lp}.${field}`, `${label}「${value}」沒有出現在它宣稱的來源改寫中`);
+          else if (!results.includes("MATCH")) add("PATTERN_UNCERTAIN", `${lp}.${field}`, `程式無法確定${label}「${value}」是否出自它的來源改寫，請老師確認`);
         }
       }
     });
   }
 
-  if (issues.length > 0) return { ok: false, issues };
-  return { ok: true, value: raw as unknown as ExpressionUpgradeOutput, flags };
+  return { issues, flags };
+}
+
+// ─────────────────────────────────────────────────────────────
+// M1.1 嚴重程度：只有 BLOCKER 會讓整份重做；有問題的單一項目移除，其他保留
+// ─────────────────────────────────────────────────────────────
+
+const BLOCKER_KINDS = new Set<ExprIssueKind>([
+  "WRONG_SCHEMA_VERSION", "QUOTE_NOT_IN_ESSAY", "FABRICATED_NUMBER", "UNSUPPORTED_DATA",
+  "DUPLICATE_REF", "UNKNOWN_SOURCE_REF", "TOO_FEW_USABLE",
+]);
+const ITEM_REJECT_KINDS = new Set<ExprIssueKind>([
+  "REWRITE_SAME_AS_SOURCE", "DUPLICATE_REWRITE", "PARALLEL_SWAP", "CORRECTION_ONLY", "MECHANICAL_SWAP",
+  "MEANING_FLAGS_INCONSISTENT", "SEMANTIC_SHIFT", "INVALID_ENUM", "MISSING_TEXT", "NOT_CHINESE", "MALFORMED",
+  "DUPLICATE_SOURCE", "LEARNABLE_NOT_IN_SOURCE", "TRANSFER_EXAMPLE_INVALID", "SOURCE_REMOVED",
+]);
+
+type Target =
+  | { unit: "item"; i: number }
+  | { unit: "variant"; i: number; j: number }
+  | { unit: "learnable"; k: number }
+  | { unit: "transfer_example"; k: number; m: number };
+
+/** 這個問題要退回哪一個單位；null 表示沒有可以單獨退回的單位 */
+function rejectTarget(path: string): Target | null {
+  let m = path.match(/^learnables\[(\d+)\]\.transfer_examples\[(\d+)\]/);
+  if (m) return { unit: "transfer_example", k: +m[1], m: +m[2] };
+  m = path.match(/^items\[(\d+)\]\.variants\[(\d+)\]/);
+  if (m) return { unit: "variant", i: +m[1], j: +m[2] };
+  m = path.match(/^learnables\[(\d+)\]/);
+  if (m) {
+    // 使用限制寫不好 → 老師確認，不退回整個學習單位
+    if (/\.usage_constraints$/.test(path)) return null;
+    return { unit: "learnable", k: +m[1] };
+  }
+  m = path.match(/^items\[(\d+)\](?:\.(item_ref|source_quote))?$/);
+  if (m) return { unit: "item", i: +m[1] };
+  return null;
+}
+
+/** 依種類與位置決定嚴重程度 */
+export function severityOf(issue: ExprIssue): ExprSeverity {
+  if (BLOCKER_KINDS.has(issue.kind)) return "BLOCKER";
+  if (issue.kind === "MALFORMED" && rejectTarget(issue.path) === null) return "BLOCKER"; // 最外層結構錯誤
+  if (ITEM_REJECT_KINDS.has(issue.kind) && rejectTarget(issue.path) !== null) return "ITEM_REJECT";
+  return "NEEDS_REVIEW";
+}
+
+function refOf(raw: Record<string, unknown>, t: Target): { ref: string; removed: unknown } {
+  const items = (raw.items as Record<string, unknown>[]) ?? [];
+  const learnables = (raw.learnables as Record<string, unknown>[]) ?? [];
+  switch (t.unit) {
+    case "item": { const it = items[t.i]; return { ref: String(it?.item_ref ?? `處 ${t.i + 1}`), removed: it }; }
+    case "variant": { const v = (items[t.i]?.variants as Record<string, unknown>[] | undefined)?.[t.j]; return { ref: String(v?.variant_ref ?? `處 ${t.i + 1} 第 ${t.j + 1} 則`), removed: v }; }
+    case "learnable": { const l = learnables[t.k]; return { ref: String(l?.learnable_ref ?? `學習單位 ${t.k + 1}`), removed: l }; }
+    case "transfer_example": { const l = learnables[t.k]; const e = (l?.transfer_examples as unknown[] | undefined)?.[t.m]; return { ref: `${String(l?.learnable_ref ?? `學習單位 ${t.k + 1}`)} 例句 ${t.m + 1}`, removed: e }; }
+  }
+}
+
+/** 移除被退回的單位（回傳新物件，不改原始輸出） */
+function removeTargets(raw: Record<string, unknown>, targets: Target[]): { out: Record<string, unknown>; orphaned: Record<string, unknown>[]; pruned: string[] } {
+  const out = JSON.parse(JSON.stringify(raw)) as Record<string, unknown>;
+  const items = out.items as Record<string, unknown>[];
+  const learnables = Array.isArray(out.learnables) ? (out.learnables as Record<string, unknown>[]) : [];
+  const drop = (arr: unknown[], idx: Set<number>) => arr.filter((_, n) => !idx.has(n));
+  const byItem = new Map<number, Set<number>>(), byLearnable = new Map<number, Set<number>>();
+  const dropItems = new Set<number>(), dropLearnables = new Set<number>();
+  for (const t of targets) {
+    if (t.unit === "item") dropItems.add(t.i);
+    else if (t.unit === "variant") { if (!byItem.has(t.i)) byItem.set(t.i, new Set()); byItem.get(t.i)!.add(t.j); }
+    else if (t.unit === "learnable") dropLearnables.add(t.k);
+    else { if (!byLearnable.has(t.k)) byLearnable.set(t.k, new Set()); byLearnable.get(t.k)!.add(t.m); }
+  }
+  items.forEach((it, i) => { const d = byItem.get(i); if (d && Array.isArray(it.variants)) it.variants = drop(it.variants as unknown[], d); });
+  learnables.forEach((l, k) => { const d = byLearnable.get(k); if (d && Array.isArray(l.transfer_examples)) l.transfer_examples = drop(l.transfer_examples as unknown[], d); });
+  // 沒有改寫的處、被退回的處 → 移除
+  out.items = items.filter((it, i) => !dropItems.has(i) && !(Array.isArray(it.variants) && it.variants.length === 0));
+  // 學習單位指向的改寫若被移除，拿掉那個指向
+  const alive = new Set<string>();
+  for (const it of out.items as Record<string, unknown>[]) for (const v of (it.variants as Record<string, unknown>[]) ?? []) if (typeof v?.variant_ref === "string") alive.add(v.variant_ref);
+  const kept = learnables
+    .filter((_, k) => !dropLearnables.has(k))
+    .map((l) => (Array.isArray(l.source_variant_refs) ? { ...l, source_variant_refs: (l.source_variant_refs as unknown[]).filter((r) => typeof r !== "string" || alive.has(r) || !wasVariantRef(raw, r)) } : l));
+  // 來源改寫全被退回的學習單位一併移除（原本有來源、現在沒有）
+  const orphaned = kept.filter((l) => Array.isArray(l.source_variant_refs) && l.source_variant_refs.length === 0);
+  out.learnables = kept.filter((l) => !orphaned.includes(l));
+  const before = new Map(learnables.map((l) => [l.learnable_ref, Array.isArray(l.source_variant_refs) ? l.source_variant_refs.length : 0]));
+  const pruned = kept.filter((l) => Array.isArray(l.source_variant_refs) && l.source_variant_refs.length < (before.get(l.learnable_ref) ?? 0)).map((l) => String(l.learnable_ref));
+  return { out, orphaned, pruned };
+}
+
+function wasVariantRef(raw: Record<string, unknown>, ref: string): boolean {
+  for (const it of (raw.items as Record<string, unknown>[]) ?? []) for (const v of (it?.variants as Record<string, unknown>[]) ?? []) if (v?.variant_ref === ref) return true;
+  return false;
+}
+
+/**
+ * 驗證並整理 AI 輸出（M1.1）：
+ *   1. 有 BLOCKER → 整份不通過（呼叫端才會重新生成）
+ *   2. 有 ITEM_REJECT → 只移除那個項目，重新檢查，直到沒有可退回的項目（最多 6 輪）
+ *   3. 剩下的問題 → NEEDS_REVIEW，以旗標交給老師
+ *   4. 移除後可用的處數不足 → BLOCKER（TOO_FEW_USABLE）
+ */
+/** 模型常用的非正式類型名稱 → 正式類型（只修明顯同義的；其他仍退回） */
+const UPGRADE_TYPE_ALIASES: Record<string, UpgradeType> = {
+  PATTERN: "STRUCTURAL", SENTENCE_PATTERN: "STRUCTURAL", STRUCTURE: "STRUCTURAL", SYNTAX: "STRUCTURAL",
+  VOCABULARY: "LEXICAL", WORD_CHOICE: "LEXICAL", PHRASE: "COLLOCATION", TRANSITION: "COHERENCE", CONNECTOR: "COHERENCE",
+};
+
+/** 修正類型標籤（回傳新物件與被修正的 variant_ref） */
+function repairLabels(raw: unknown): { value: unknown; repaired: Map<string, string> } {
+  const repaired = new Map<string, string>();
+  if (!isObj(raw) || !Array.isArray(raw.items)) return { value: raw, repaired };
+  const value = JSON.parse(JSON.stringify(raw)) as Record<string, unknown>;
+  for (const it of value.items as Record<string, unknown>[]) {
+    for (const v of (isObj(it) && Array.isArray(it.variants) ? it.variants : []) as Record<string, unknown>[]) {
+      const t = typeof v?.upgrade_type === "string" ? v.upgrade_type.trim().toUpperCase() : "";
+      if (t && !(UPGRADE_TYPES as readonly string[]).includes(String(v.upgrade_type)) && UPGRADE_TYPE_ALIASES[t]) {
+        repaired.set(String(v.variant_ref), `${String(v.upgrade_type)} → ${UPGRADE_TYPE_ALIASES[t]}`);
+        v.upgrade_type = UPGRADE_TYPE_ALIASES[t];
+      }
+    }
+  }
+  return { value, repaired };
+}
+
+export function validateExpressionUpgrade(
+  raw: unknown,
+  essay: string,
+  options: ValidateOptions = {},
+): ExprValidation {
+  const rejected: RejectedEntry[] = [];
+  const { value: relabeled, repaired } = repairLabels(raw);
+  const pruned = new Set<string>();
+  let current: unknown = relabeled;
+  for (let round = 0; round < 6; round += 1) {
+    const { issues, flags } = collectExpressionIssues(current, essay, options);
+    const blockers = issues.filter((x) => severityOf(x) === "BLOCKER");
+    const review = issues.filter((x) => severityOf(x) === "NEEDS_REVIEW");
+    if (blockers.length > 0) return { ok: false, issues: blockers, rejected, review };
+    const rejects = issues.filter((x) => severityOf(x) === "ITEM_REJECT");
+    const cur = current as Record<string, unknown>;
+    if (rejects.length === 0) {
+      const items = (cur.items as unknown[]) ?? [];
+      const floor = Math.min(3, options.minItems ?? ITEM_COUNT.min);
+      if (items.length < floor) {
+        return { ok: false, issues: [{ kind: "TOO_FEW_USABLE", path: "items", detail: `退回有問題的項目後只剩 ${items.length} 處可用（至少需要 ${floor} 處）` }], rejected, review };
+      }
+      // 修過的類型標籤：依整理後的位置標給老師
+      (cur.items as Record<string, unknown>[]).forEach((it, i) => (it.variants as Record<string, unknown>[]).forEach((v, j) => {
+        const note = repaired.get(String(v.variant_ref));
+        if (note) review.push({ kind: "LABEL_REPAIRED", path: `items[${i}].variants[${j}].upgrade_type`, detail: `類型標籤 ${note} 已自動修正，請老師確認` });
+      }));
+      const reviewFlags: QualityFlag[] = review.map((x) => ({ path: x.path, kind: "NEEDS_REVIEW", blocks_publish: false, detail: x.detail }));
+      return { ok: true, value: cur as unknown as ExpressionUpgradeOutput, flags: [...flags, ...reviewFlags], rejected, review };
+    }
+    const targets: Target[] = [];
+    const seen = new Set<string>();
+    for (const x of rejects) {
+      const t = rejectTarget(x.path)!;
+      const key = JSON.stringify(t);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      // 同一則改寫被退回時，它底下的問題不用重複記
+      const info = refOf(cur, t);
+      if (x.kind === "LEARNABLE_NOT_IN_SOURCE" && pruned.has(info.ref)) {
+        rejected.push({ unit: t.unit, ref: info.ref, kind: "SOURCE_REMOVED", detail: `支持它的來源改寫已被退回，剩下的來源改寫沒有用到它（${x.detail}）`, removed: info.removed });
+      } else rejected.push({ unit: t.unit, ref: info.ref, kind: x.kind, detail: x.detail, removed: info.removed });
+      targets.push(t);
+    }
+    const { out, orphaned, pruned: shortened } = removeTargets(cur, targets);
+    shortened.forEach((r) => pruned.add(r));
+    for (const l of orphaned) rejected.push({ unit: "learnable", ref: String(l.learnable_ref ?? "?"), kind: "SOURCE_REMOVED", detail: "它的來源改寫都已被退回", removed: l });
+    current = out;
+  }
+  const { issues } = collectExpressionIssues(current, essay, options);
+  return { ok: false, issues: issues.length ? issues : [{ kind: "MALFORMED", path: "$", detail: "整理後仍無法穩定" }], rejected, review: [] };
 }
 
 /** 把缺漏清單整理成餵回模型的修正指示 */

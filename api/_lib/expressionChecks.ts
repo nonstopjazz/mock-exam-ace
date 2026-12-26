@@ -323,7 +323,14 @@ const CLAIM_MARKERS = [
 /** 改寫中出現、但作文裡沒有的研究／統計／專家說法 */
 export function unsupportedClaims(rewrite: string, essay: string): string[] {
   const inEssay = markers(essay, CLAIM_MARKERS);
-  return minus(markers(rewrite, CLAIM_MARKERS), inEssay);
+  const found = minus(markers(rewrite, CLAIM_MARKERS), inEssay);
+  // M1.1：According to + 原文本來就有的消息來源（the store owner told her …）不是捏造的權威說法
+  if (found.includes("according to")) {
+    const after = normaliseEn(rewrite).split("according to ")[1]?.split(" ").filter((w) => !["the", "a", "an", "my", "his", "her", "their", "our"].includes(w)).slice(0, 2) ?? [];
+    const essayWords = new Set(normaliseEn(essay).split(" "));
+    if (after.length > 0 && after.some((w) => essayWords.has(w))) return found.filter((x) => x !== "according to");
+  }
+  return found;
 }
 
 // ─────────────────────────────────────────────────────────────
