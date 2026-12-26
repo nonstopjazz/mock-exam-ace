@@ -1,0 +1,14 @@
+{
+ "label": "本機驗收：從本機臨時 PostgreSQL 匯出的真實 RPC 輸出（草稿狀態）。保留組 15 篇虛構作文的已保存 AI 輸出。",
+ "users": {
+  "teacher": "00000000-0000-4000-8000-0000000000a1",
+  "studentA": "00000000-0000-4000-8000-0000000000b1",
+  "studentB": "00000000-0000-4000-8000-0000000000b2",
+  "studentC": "00000000-0000-4000-8000-0000000000b3"
+ },
+ "denial_messages": {
+  "studentB": "寫作教練尚未開放",
+  "anon": "permission denied for function writing_expression_student_list"
+ },
+ "not_imported": []
+}

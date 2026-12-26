@@ -1,0 +1,530 @@
+{
+  "summary": {
+    "prompt_version": "expr-v1-47ae5327bee4",
+    "model": "deepseek-chat",
+    "run_at": "2026-12-26T10:06:21.624Z",
+    "wall_seconds": 17,
+    "essays": 1,
+    "ok": 1,
+    "failed": 0,
+    "first_attempt_valid": 1,
+    "total_calls": 1,
+    "tokens": {
+      "prompt": 2393,
+      "completion": 5296,
+      "per_essay_avg": 7689
+    },
+    "latency_ms": {
+      "p50": 16680,
+      "p90": 16680,
+      "max": 16680
+    },
+    "issue_kind_counts": {},
+    "type_totals": {
+      "LEXICAL": 7,
+      "COLLOCATION": 2,
+      "STRUCTURAL": 3,
+      "RHETORICAL": 3,
+      "IDEA_DEVELOPMENT": 3,
+      "CONCISION": 2,
+      "COHERENCE": 1
+    },
+    "level_totals": {
+      "A2": 0,
+      "B1": 3,
+      "B2": 18,
+      "C1": 0
+    },
+    "near_mechanical_total": 5,
+    "which_tail_total": 1,
+    "long_learnables_total": 3,
+    "variants_total": 21,
+    "learnables_total": 10,
+    "flags_total": 0,
+    "estimated_cost": null
+  },
+  "results": [
+    {
+      "id": "s03",
+      "band": "STRONG",
+      "title": "Fast Fashion",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 16680,
+          "valid": true,
+          "issueKinds": [],
+          "promptTokens": 2393,
+          "completionTokens": 5296
+        }
+      ],
+      "status": "OK",
+      "output": {
+        "schema_version": "expr-v1",
+        "items": [
+          {
+            "item_ref": "E1",
+            "source_quote": "This phenomenon, known as fast fashion, may seem harmless, but it comes at a heavy cost to the environment.",
+            "why_selected_zh": "這是全文的論點句，句型已經不錯，但「comes at a heavy cost」仍可升級成更精準、更有畫面的表達，而且這種「表面無害、實際代價高」的對比結構在學測議論文非常常用。",
+            "variants": [
+              {
+                "variant_ref": "E1-V1",
+                "rewrite_en": "This phenomenon, known as fast fashion, may seem harmless, but it takes a heavy toll on the environment.",
+                "translation_zh": "這個被稱為快時尚的現象看似無害，卻對環境造成沉重代價。",
+                "teaching_point_zh": "把「comes at a heavy cost to」換成「takes a heavy toll on」，是更道地的搭配詞，強調持續累積的損害，比 cost 更有畫面。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "議論文開頭指出某現象的負面影響",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V2",
+                "rewrite_en": "This phenomenon, known as fast fashion, may seem harmless, but its environmental cost is far heavier than it appears.",
+                "translation_zh": "這個被稱為快時尚的現象看似無害，但它的環境代價遠比表面上看來沉重。",
+                "teaching_point_zh": "把「comes at a heavy cost to the environment」名詞化成「its environmental cost」，並用「far heavier than it appears」強化對比，句型更緊湊。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文開頭強調表面與實際的落差",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V3",
+                "rewrite_en": "This phenomenon, known as fast fashion, may seem harmless, yet it leaves a heavy environmental footprint.",
+                "translation_zh": "這個被稱為快時尚的現象看似無害，卻留下沉重的環境足跡。",
+                "teaching_point_zh": "用「leave a heavy environmental footprint」取代「come at a heavy cost to the environment」，是環保議題常見的進階搭配，意象更具體。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "環保、消費議題中描述人類活動的影響",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E2",
+            "source_quote": "Producing a single cotton T-shirt requires a huge amount of water",
+            "why_selected_zh": "「a huge amount of」是學生最常寫的籠統量詞，這句很適合教「具體化」與更精準的搭配詞，讓論述更有說服力。",
+            "variants": [
+              {
+                "variant_ref": "E2-V1",
+                "rewrite_en": "Producing a single cotton T-shirt requires an enormous amount of water.",
+                "translation_zh": "生產一件棉質 T 恤需要極大量的水。",
+                "teaching_point_zh": "把「a huge amount of」換成「an enormous amount of」，語氣更強、更書面，適合議論文。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文描述數量龐大時",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E2-V2",
+                "rewrite_en": "Producing a single cotton T-shirt consumes vast amounts of water.",
+                "translation_zh": "生產一件棉質 T 恤會消耗大量的水。",
+                "teaching_point_zh": "用「consume vast amounts of water」取代「requires a huge amount of water」，動詞 consume 更精準地表現「消耗資源」，vast amounts of 也是自然搭配。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "描述資源消耗、能源使用",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E2-V3",
+                "rewrite_en": "It takes a huge amount of water to produce a single cotton T-shirt.",
+                "translation_zh": "生產一件棉質 T 恤需要大量的水。",
+                "teaching_point_zh": "改用「It takes ... to ...」句型，把重點放在「需要多少水」，句子更自然，也避免動名詞主詞的沉重感。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B1",
+                "usage_context_zh": "說明某件事需要多少時間、資源",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E3",
+            "source_quote": "most fast-fashion items are worn only a few times before being thrown away",
+            "why_selected_zh": "這句意思清楚，但「worn only a few times before being thrown away」可以升級成更精簡、更有畫面的表達，是學測作文常考的「使用次數少、很快丟棄」概念。",
+            "variants": [
+              {
+                "variant_ref": "E3-V1",
+                "rewrite_en": "most fast-fashion items are worn only a few times before ending up in the trash",
+                "translation_zh": "大多數快時尚商品只穿幾次就進了垃圾桶。",
+                "teaching_point_zh": "把「before being thrown away」換成「before ending up in the trash」，用「end up in」表現最終下場，更生動自然。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "描述物品被丟棄、浪費的結果",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E3-V2",
+                "rewrite_en": "most fast-fashion items are worn only a few times and then discarded",
+                "translation_zh": "大多數快時尚商品只穿幾次就被丟棄。",
+                "teaching_point_zh": "用「and then discarded」取代「before being thrown away」，分詞構句更精簡，discard 也比 throw away 更正式。",
+                "upgrade_type": "CONCISION",
+                "level": "B2",
+                "usage_context_zh": "議論文描述物品被淘汰的過程",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E3-V3",
+                "rewrite_en": "most fast-fashion items are worn only a few times, which is why they are quickly thrown away",
+                "translation_zh": "大多數快時尚商品只穿幾次，這就是它們很快被丟棄的原因。",
+                "teaching_point_zh": "用「which is why」把「穿幾次」和「被丟棄」的因果關係說清楚，銜接更順，也讓論述更有邏輯。",
+                "upgrade_type": "COHERENCE",
+                "level": "B1",
+                "usage_context_zh": "說明前後句的因果關係",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E4",
+            "source_quote": "As a result, landfills are filling up with clothes that could have been reused.",
+            "why_selected_zh": "這句已經用了「could have been reused」的假設語氣，寫得不錯；但「As a result」和「filling up with」仍可升級，讓因果銜接和畫面更強。",
+            "variants": [
+              {
+                "variant_ref": "E4-V1",
+                "rewrite_en": "Consequently, landfills are overflowing with clothes that could have been reused.",
+                "translation_zh": "因此，垃圾掩埋場堆滿了原本可以重複使用的衣服。",
+                "teaching_point_zh": "把「As a result」換成「Consequently」，並用「overflowing with」取代「filling up with」，畫面更強烈，語氣更書面。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文表示結果、因果銜接",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E4-V2",
+                "rewrite_en": "As a result, landfills are filling up with clothes that could easily have been reused or donated.",
+                "translation_zh": "因此，垃圾掩埋場堆滿了原本可以輕鬆重複使用或捐贈的衣服。",
+                "teaching_point_zh": "在「reused」後加上「or donated」，用具體例子擴充「可以再利用」的內容，讓論點更具體。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "議論文舉例說明浪費的可惜",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增「或捐贈」這個具體做法，擴充了原本只說「重複使用」的內容。"
+              },
+              {
+                "variant_ref": "E4-V3",
+                "rewrite_en": "As a result, landfills are filling up with clothes that could have been reused rather than discarded.",
+                "translation_zh": "因此，垃圾掩埋場堆滿了原本可以重複使用、而非丟棄的衣服。",
+                "teaching_point_zh": "用「rather than discarded」形成對比，強調「可以重用卻丟棄」的落差，語氣更有力。",
+                "upgrade_type": "RHETORICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文強調對比、落差",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E5",
+            "source_quote": "What is worse, the cheap synthetic fabrics release tiny plastic fibers into the ocean every time they are washed.",
+            "why_selected_zh": "「What is worse」是很好的銜接詞，但「release tiny plastic fibers into the ocean every time they are washed」可以升級成更精準的動詞搭配與更流暢的句型。",
+            "variants": [
+              {
+                "variant_ref": "E5-V1",
+                "rewrite_en": "What is worse, the cheap synthetic fabrics shed tiny plastic fibers into the ocean every time they are washed.",
+                "translation_zh": "更糟的是，廉價的合成纖維布料每次清洗都會釋放細小的塑膠纖維到海洋中。",
+                "teaching_point_zh": "把「release」換成「shed」，是描述纖維、毛髮脫落的精準動詞，比 release 更有畫面。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "描述布料、纖維脫落或釋放微粒",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E5-V2",
+                "rewrite_en": "What is worse, every time these cheap synthetic fabrics are washed, they release tiny plastic fibers into the ocean.",
+                "translation_zh": "更糟的是，這些廉價的合成纖維布料每次清洗時，都會釋放細小的塑膠纖維到海洋中。",
+                "teaching_point_zh": "把「every time they are washed」移到句首，用時間副詞子句開頭，句子節奏更有變化，也讓「每次清洗」的頻繁感更突出。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "描述重複發生的動作或習慣",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E5-V3",
+                "rewrite_en": "What is worse, the cheap synthetic fabrics release tiny plastic fibers into the ocean with every wash.",
+                "translation_zh": "更糟的是，廉價的合成纖維布料每洗一次就會釋放細小的塑膠纖維到海洋中。",
+                "teaching_point_zh": "用「with every wash」取代「every time they are washed」，名詞化更精簡，也更道地。",
+                "upgrade_type": "CONCISION",
+                "level": "B2",
+                "usage_context_zh": "描述每次動作造成的結果",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E6",
+            "source_quote": "As consumers, we have more power than we think.",
+            "why_selected_zh": "這是第三段的開頭句，用來轉折到消費者責任，但「we have more power than we think」略顯平淡，可以升級成更有說服力的句型。",
+            "variants": [
+              {
+                "variant_ref": "E6-V1",
+                "rewrite_en": "As consumers, we have more power than we often realize.",
+                "translation_zh": "作為消費者，我們擁有的力量比我們常意識到的更多。",
+                "teaching_point_zh": "把「think」換成「often realize」，語氣更自然，也更強調「意識到」的層次。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文轉折到個人責任",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E6-V2",
+                "rewrite_en": "As consumers, we actually have more power than we think.",
+                "translation_zh": "作為消費者，我們其實擁有的力量比我們想的更多。",
+                "teaching_point_zh": "加入「actually」強化轉折語氣，讓句子更有說服力，也更口語自然。",
+                "upgrade_type": "RHETORICAL",
+                "level": "B1",
+                "usage_context_zh": "議論文強調與預期不同的重點",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E6-V3",
+                "rewrite_en": "As consumers, we have more power than we think to make a difference.",
+                "translation_zh": "作為消費者，我們擁有的力量比我們想的更能帶來改變。",
+                "teaching_point_zh": "在句尾加上「to make a difference」，把「力量」和「改變」連結起來，讓論點更完整，也為下一句鋪路。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "議論文強調個人行動的影響力",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增「帶來改變」的具體指向，讓「力量」的內容更具體。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E7",
+            "source_quote": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a difference.",
+            "why_selected_zh": "這句列出三個具體做法，結構不錯，但「simple steps that can make a difference」略顯籠統，可以升級成更有力的結尾句。",
+            "variants": [
+              {
+                "variant_ref": "E7-V1",
+                "rewrite_en": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a real difference.",
+                "translation_zh": "買更少但更好的衣服、在二手店購物、和朋友交換衣服，都是能真正帶來改變的簡單步驟。",
+                "teaching_point_zh": "加入「real」強化語氣，讓結尾更有力，也更符合議論文結尾的號召感。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文結尾號召行動",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E7-V2",
+                "rewrite_en": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that, together, can make a difference.",
+                "translation_zh": "買更少但更好的衣服、在二手店購物、和朋友交換衣服，這些簡單步驟合起來就能帶來改變。",
+                "teaching_point_zh": "加入「together」強調三個做法合起來的力量，讓結尾的論點更完整。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "議論文結尾強調集體行動",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增「合起來」的概念，強調三個做法共同發揮作用。"
+              },
+              {
+                "variant_ref": "E7-V3",
+                "rewrite_en": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a difference if we take them.",
+                "translation_zh": "買更少但更好的衣服、在二手店購物、和朋友交換衣服，這些簡單步驟只要我們採取行動就能帶來改變。",
+                "teaching_point_zh": "在句尾加上「if we take them」，把「步驟」和「行動」連結起來，讓結尾更有號召力。",
+                "upgrade_type": "RHETORICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文結尾呼籲讀者行動",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增「只要我們採取行動」的條件，強化結尾的呼籲語氣。"
+              }
+            ]
+          }
+        ],
+        "learnables": [
+          {
+            "learnable_ref": "L1",
+            "kind": "COLLOCATION",
+            "text_en": "take a heavy toll on",
+            "meaning_zh": "對……造成沉重代價",
+            "example_en": "Long working hours take a heavy toll on employees' health.",
+            "source_variant_refs": [
+              "E1-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L2",
+            "kind": "COLLOCATION",
+            "text_en": "leave a heavy environmental footprint",
+            "meaning_zh": "留下沉重的環境足跡",
+            "example_en": "Air travel leaves a heavy environmental footprint.",
+            "source_variant_refs": [
+              "E1-V3"
+            ]
+          },
+          {
+            "learnable_ref": "L3",
+            "kind": "COLLOCATION",
+            "text_en": "consume vast amounts of",
+            "meaning_zh": "消耗大量的……",
+            "example_en": "Data centers consume vast amounts of electricity.",
+            "source_variant_refs": [
+              "E2-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L4",
+            "kind": "PHRASE",
+            "text_en": "end up in the trash",
+            "meaning_zh": "最後進了垃圾桶",
+            "example_en": "Many plastic bottles end up in the trash within minutes.",
+            "source_variant_refs": [
+              "E3-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L5",
+            "kind": "PHRASE",
+            "text_en": "which is why",
+            "meaning_zh": "這就是為什麼",
+            "example_en": "He never practiced, which is why he failed the test.",
+            "source_variant_refs": [
+              "E3-V3"
+            ]
+          },
+          {
+            "learnable_ref": "L6",
+            "kind": "COLLOCATION",
+            "text_en": "overflow with",
+            "meaning_zh": "堆滿、充滿",
+            "example_en": "The shelter was overflowing with abandoned pets.",
+            "source_variant_refs": [
+              "E4-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L7",
+            "kind": "PHRASE",
+            "text_en": "rather than",
+            "meaning_zh": "而非",
+            "example_en": "We should recycle rather than burn our waste.",
+            "source_variant_refs": [
+              "E4-V3"
+            ]
+          },
+          {
+            "learnable_ref": "L8",
+            "kind": "WORD",
+            "text_en": "shed",
+            "meaning_zh": "脫落、釋放（纖維、毛髮等）",
+            "example_en": "Dogs shed hair all over the sofa.",
+            "source_variant_refs": [
+              "E5-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L9",
+            "kind": "PHRASE",
+            "text_en": "with every wash",
+            "meaning_zh": "每洗一次",
+            "example_en": "The color fades with every wash.",
+            "source_variant_refs": [
+              "E5-V3"
+            ]
+          },
+          {
+            "learnable_ref": "L10",
+            "kind": "EXPRESSION",
+            "text_en": "make a real difference",
+            "meaning_zh": "真正帶來改變",
+            "example_en": "Small daily habits can make a real difference to the planet.",
+            "source_variant_refs": [
+              "E7-V1"
+            ]
+          }
+        ],
+        "notes_for_teacher_zh": "這位學生已有 B2 水準，句構與論點清楚，最值得練的是把「籠統表達」升級成「精準搭配詞與具體畫面」，例如 take a heavy toll on、overflow with、shed fibers。另外可多練因果銜接（which is why、Consequently）與結尾的號召句型，讓議論文更有說服力。"
+      },
+      "flags": [],
+      "stats": {
+        "items": 7,
+        "minItemsRequired": 5,
+        "variants": 21,
+        "learnables": 10,
+        "byType": {
+          "LEXICAL": 7,
+          "COLLOCATION": 2,
+          "STRUCTURAL": 3,
+          "RHETORICAL": 3,
+          "IDEA_DEVELOPMENT": 3,
+          "CONCISION": 2,
+          "COHERENCE": 1
+        },
+        "byLevel": {
+          "A2": 0,
+          "B1": 3,
+          "B2": 18,
+          "C1": 0
+        },
+        "extendsIdea": 4,
+        "notPreserving": 4,
+        "nearMechanical": [
+          {
+            "source": "What is worse, the cheap synthetic fabrics release tiny plastic fibers into the ocean every time they are washed.",
+            "rewrite": "What is worse, the cheap synthetic fabrics shed tiny plastic fibers into the ocean every time they are washed.",
+            "type": "LEXICAL"
+          },
+          {
+            "source": "What is worse, the cheap synthetic fabrics release tiny plastic fibers into the ocean every time they are washed.",
+            "rewrite": "What is worse, every time these cheap synthetic fabrics are washed, they release tiny plastic fibers into the ocean.",
+            "type": "STRUCTURAL"
+          },
+          {
+            "source": "As consumers, we have more power than we think.",
+            "rewrite": "As consumers, we actually have more power than we think.",
+            "type": "RHETORICAL"
+          },
+          {
+            "source": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a difference.",
+            "rewrite": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a real difference.",
+            "type": "LEXICAL"
+          },
+          {
+            "source": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a difference.",
+            "rewrite": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that, together, can make a difference.",
+            "type": "IDEA_DEVELOPMENT"
+          }
+        ],
+        "whichTail": 1,
+        "longLearnables": [
+          "take a heavy toll on",
+          "leave a heavy environmental footprint",
+          "end up in the trash"
+        ]
+      }
+    }
+  ]
+}

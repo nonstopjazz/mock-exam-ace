@@ -1,0 +1,2580 @@
+{
+  "summary": {
+    "label": "重新驗證（非正式）——只用已保存的輸出，沒有新的 API 呼叫；正式 v3 數據見 results.json",
+    "source_file": "docs/ai-teaching/eval/2026-12-26-m1.1-v3/results.json",
+    "validator_files_hash": "a4dd7077058c",
+    "git_commit_at_run": "8406126",
+    "essays": 15,
+    "first_attempt_pass": "15/15",
+    "within_two_pass": "15/15",
+    "item_stats_first_attempt": {
+      "variants_before": 302,
+      "variants_kept": 289,
+      "learnables_before": 112,
+      "learnables_kept": 110,
+      "examples_before": 230,
+      "examples_kept": 226
+    },
+    "per_essay": [
+      {
+        "id": "w01",
+        "band": "WEAK",
+        "official": "FAILED",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "22/24",
+        "variants_without_flags": 20,
+        "learnables": "7/8",
+        "rejected": 3,
+        "review": 1
+      },
+      {
+        "id": "w02",
+        "band": "WEAK",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "21/21",
+        "variants_without_flags": 19,
+        "learnables": "7/7",
+        "rejected": 0,
+        "review": 0
+      },
+      {
+        "id": "w03",
+        "band": "WEAK",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "23/24",
+        "variants_without_flags": 19,
+        "learnables": "8/8",
+        "rejected": 1,
+        "review": 0
+      },
+      {
+        "id": "w04",
+        "band": "WEAK",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "18/19",
+        "variants_without_flags": 13,
+        "learnables": "8/8",
+        "rejected": 1,
+        "review": 2
+      },
+      {
+        "id": "m01",
+        "band": "MID",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "21/21",
+        "variants_without_flags": 19,
+        "learnables": "7/7",
+        "rejected": 0,
+        "review": 4
+      },
+      {
+        "id": "m02",
+        "band": "MID",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "20/21",
+        "variants_without_flags": 14,
+        "learnables": "8/8",
+        "rejected": 1,
+        "review": 2
+      },
+      {
+        "id": "m03",
+        "band": "MID",
+        "official": "FAILED",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "23/24",
+        "variants_without_flags": 18,
+        "learnables": "9/9",
+        "rejected": 1,
+        "review": 5
+      },
+      {
+        "id": "m04",
+        "band": "MID",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "18/21",
+        "variants_without_flags": 16,
+        "learnables": "6/7",
+        "rejected": 4,
+        "review": 1
+      },
+      {
+        "id": "m05",
+        "band": "MID",
+        "official": "FAILED",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "19/21",
+        "variants_without_flags": 15,
+        "learnables": "7/7",
+        "rejected": 2,
+        "review": 2
+      },
+      {
+        "id": "s01",
+        "band": "STRONG",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "16/16",
+        "variants_without_flags": 15,
+        "learnables": "7/7",
+        "rejected": 0,
+        "review": 1
+      },
+      {
+        "id": "s02",
+        "band": "STRONG",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "23/24",
+        "variants_without_flags": 22,
+        "learnables": "8/8",
+        "rejected": 1,
+        "review": 1
+      },
+      {
+        "id": "s03",
+        "band": "STRONG",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "18/18",
+        "variants_without_flags": 11,
+        "learnables": "6/6",
+        "rejected": 0,
+        "review": 6
+      },
+      {
+        "id": "e01",
+        "band": "EDGE",
+        "official": "FAILED",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "5/6",
+        "variants_without_flags": 4,
+        "learnables": "4/4",
+        "rejected": 1,
+        "review": 2
+      },
+      {
+        "id": "e02",
+        "band": "EDGE",
+        "official": "FAILED",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "18/18",
+        "variants_without_flags": 16,
+        "learnables": "9/9",
+        "rejected": 0,
+        "review": 5
+      },
+      {
+        "id": "e03",
+        "band": "EDGE",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "24/24",
+        "variants_without_flags": 23,
+        "learnables": "9/9",
+        "rejected": 0,
+        "review": 0
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "w01",
+      "band": "WEAK",
+      "title": "My Favorite Holiday",
+      "official_status": "FAILED",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "CORRECTION_ONLY"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E3-V1",
+              "kind": "CORRECTION_ONLY",
+              "detail": "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本",
+              "removed": {
+                "variant_ref": "E3-V1",
+                "rewrite_en": "We eat dinner together and talk about many things.",
+                "translation_zh": "我們一起吃晚餐，聊很多事情。",
+                "teaching_point_zh": "talk about many things 補上介系詞 about，是正確且自然的搭配；句型簡單，A2 學生可直接套用。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B1",
+                "usage_context_zh": "描述與家人朋友一起吃飯聊天的經驗",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E7-V1",
+              "kind": "CORRECTION_ONLY",
+              "detail": "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本",
+              "removed": {
+                "variant_ref": "E7-V1",
+                "rewrite_en": "We play cards and set off firecrackers. We are very happy.",
+                "translation_zh": "我們玩牌和放鞭炮。我們非常快樂。",
+                "teaching_point_zh": "把 It is very happy 改成 We are very happy，主詞正確；happy 的主詞應該是人，不是 It。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B1",
+                "usage_context_zh": "描述活動後的心情",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L4",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L4",
+                "kind": "COLLOCATION",
+                "text_en": "talk about many things",
+                "meaning_zh": "聊很多事情",
+                "reusable_pattern": "talk about + N",
+                "pattern_explanation_zh": "talk 後面要接 about 才能接談論的內容；talk about many things 是正確且自然的搭配。",
+                "usage_constraints": [
+                  "talk 後面接 about + 名詞",
+                  "不要寫 talk many things"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "朋友",
+                    "example_en": "We sat in the café and talked about many things.",
+                    "translation_zh": "我們坐在咖啡廳裡聊了很多事情。"
+                  },
+                  {
+                    "topic_zh": "學校生活",
+                    "example_en": "The students talked about their plans for the summer vacation.",
+                    "translation_zh": "學生們談論他們的暑假計畫。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "TOO_FEW_TYPES",
+              "path": "items[2].variants",
+              "detail": "每一處至少要有 2 種不同的改寫類型，避免只是換字"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 22,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 20,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 enjoy a lot of delicious food",
+            "L2 What I like most about ... is that ...",
+            "L3 gather at",
+            "L5 have a lot of fun",
+            "L6 Another reason ... is that ...",
+            "L7 What matters most to me is ...",
+            "L8 I wish + 過去式"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "TOO_FEW_TYPES"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "TOO_FEW_TYPES",
+              "path": "items[2].variants",
+              "detail": "每一處至少要有 2 種不同的改寫類型，避免只是換字"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 22,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 22,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 20,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 enjoy a lot of delicious food",
+            "L2 What I like most about ... is that ...",
+            "L3 gather at",
+            "L4 chat about all kinds of things",
+            "L5 have a lot of fun",
+            "L6 Another reason ... is that ...",
+            "L7 What matters most to me is ...",
+            "L8 I wish + 過去式"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w02",
+      "band": "WEAK",
+      "title": "Should Students Wear School Uniforms?",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 promote equality",
+            "L2 It is often argued that ...",
+            "L3 this argument does not hold",
+            "L4 even if ... still ...",
+            "L5 give sb the freedom to V",
+            "L6 put more effort into",
+            "L7 so ... that ..."
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 promote equality",
+            "L2 It is often argued that ...",
+            "L3 this argument does not hold",
+            "L4 even if ... still ...",
+            "L5 give sb the freedom to V",
+            "L6 put more effort into",
+            "L7 so ... that ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w03",
+      "band": "WEAK",
+      "title": "A Person I Admire",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "CORRECTION_ONLY",
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E3-V1",
+              "kind": "CORRECTION_ONLY",
+              "detail": "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本",
+              "removed": {
+                "variant_ref": "E3-V1",
+                "rewrite_en": "When I was a child, I didn't understand why he always came home so late.",
+                "translation_zh": "小時候，我不了解為什麼他總是那麼晚回家。",
+                "teaching_point_zh": "修正 was a child 的冠詞、過去式 didn't understand 與 came；這是把時間對比敘述寫正確的基礎版本。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B1",
+                "usage_context_zh": "回憶童年、敘述過去與現在想法不同的經驗",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 work long hours",
+            "L2 Even when + 子句, S + V",
+            "L3 Adj + as + S + be, S + V",
+            "L4 make a living",
+            "L5 a bright future",
+            "L6 tell sb to + V",
+            "L7 deeply moved",
+            "L8 so that + S + can + V"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [],
+          "before": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 work long hours",
+            "L2 Even when + 子句, S + V",
+            "L3 Adj + as + S + be, S + V",
+            "L4 make a living",
+            "L5 a bright future",
+            "L6 tell sb to + V",
+            "L7 deeply moved",
+            "L8 so that + S + can + V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w04",
+      "band": "WEAK",
+      "title": "Online Shopping",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "INVALID_ENUM",
+            "CORRECTION_ONLY"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E7-V1",
+              "kind": "CORRECTION_ONLY",
+              "detail": "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本",
+              "removed": {
+                "variant_ref": "E7-V1",
+                "rewrite_en": "My mother once bought a dress online, but it was too small, and she could not return it.",
+                "translation_zh": "我媽媽曾經在網路上買了一件洋裝，但尺寸太小，而且她無法退貨。",
+                "teaching_point_zh": "將 can't 改為 could not 以配合過去式，並用逗號和 and 讓句子更清楚。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B1",
+                "usage_context_zh": "敘述個人經驗",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "COUNT_OUT_OF_RANGE",
+              "path": "items[6].variants",
+              "detail": "每一處需要 2–4 種改寫，實際 1"
+            },
+            {
+              "kind": "LABEL_REPAIRED",
+              "path": "items[1].variants[2].upgrade_type",
+              "detail": "類型標籤 PATTERN → STRUCTURAL 已自動修正，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 19,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 18,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 13,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E6-V1",
+            "E6-V2",
+            "E7-V2",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 do one's shopping online",
+            "L2 One major advantage of ... is that ...",
+            "L3 brick-and-mortar stores",
+            "L4 is not without its problems",
+            "L5 look different from",
+            "L6 Another drawback is that ...",
+            "L7 turn out to be",
+            "L8 when shopping online"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [],
+          "before": {
+            "items": 8,
+            "variants": 19,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 19,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 15,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E6-V1",
+            "E6-V2",
+            "E7-V1",
+            "E7-V2",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 do one's shopping online",
+            "L2 One major advantage of ... is that ...",
+            "L3 brick-and-mortar stores",
+            "L4 is not without its problems",
+            "L5 look different from",
+            "L6 Another drawback is that ...",
+            "L7 turn out to be",
+            "L8 when shopping online"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01",
+      "band": "MID",
+      "title": "The Importance of Reading",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "CORRECTION_ONLY",
+            "LEXICAL_OVERUSE",
+            "TRANSFER_EXAMPLE_INVALID",
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[6].variants[2]",
+              "detail": "只換了介系詞（with → of），請老師確認這是更自然的搭配，還是單純改錯"
+            },
+            {
+              "kind": "LEXICAL_OVERUSE",
+              "path": "items",
+              "detail": "LEXICAL 佔 9/21，超過 40%。困難字彙不是高品質表達的唯一標準"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[0].transfer_examples[1].example_en",
+              "detail": "程式無法確定例句是否用到「gain knowledge」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[5].text_en",
+              "detail": "程式無法確定學習單位「set aside time for」是否出自它的來源改寫，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 gain knowledge",
+            "L2 give sb access to",
+            "L3 step into other people's shoes",
+            "L4 fragmented information",
+            "L5 would rather A than B",
+            "L6 set aside time for",
+            "L7 make a habit of"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [],
+          "before": {
+            "items": 7,
+            "variants": 20,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 20,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2"
+          ],
+          "kept_learnables": [
+            "L1 gain knowledge",
+            "L2 give sb access to",
+            "L3 step into other people's shoes",
+            "L4 fragmented information",
+            "L5 would rather A than B",
+            "L6 set aside ... for",
+            "L7 make a habit of"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "band": "MID",
+      "title": "An Unforgettable Trip",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "MECHANICAL_SWAP",
+            "MEANING_FLAGS_INCONSISTENT",
+            "TRANSFER_EXAMPLE_INVALID"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E7-V1",
+              "kind": "MEANING_FLAGS_INCONSISTENT",
+              "detail": "IDEA_DEVELOPMENT 一定是發展了觀點，extends_idea 必須是 true",
+              "removed": {
+                "variant_ref": "E7-V1",
+                "rewrite_en": "This experience taught me that a small act of kindness from a stranger can turn a bad day into a good memory.",
+                "translation_zh": "這次經驗讓我學到，陌生人一個小小的善舉，就能把糟糕的一天變成美好的回憶。",
+                "teaching_point_zh": "a small act of kindness 比 kindness 更具體，強調「小小的善舉」，讓結論更有說服力。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "經驗型作文結尾，歸納從事件中學到的道理。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[4].variants[0]",
+              "detail": "只換了一個字（very → deeply），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[0]",
+              "detail": "只換了一個字（gave → offered），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 7,
+            "variants": 20,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 14,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 look back on ... as ...",
+            "L2 stay with sb",
+            "L3 so ... that ...",
+            "L4 be left speechless",
+            "L5 deeply relaxed",
+            "L6 on one's way to ...",
+            "L7 get in touch with",
+            "L8 turn ... into ..."
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[4].variants[0]",
+              "detail": "只換了一個字（very → deeply），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[0]",
+              "detail": "只換了一個字（gave → offered），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 15,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 look back on ... as ...",
+            "L2 stay with sb",
+            "L3 so ... that ...",
+            "L4 be left speechless",
+            "L5 deeply relaxed",
+            "L6 on one's way to ...",
+            "L7 get in touch with",
+            "L8 turn ... into ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "band": "MID",
+      "title": "Part-time Jobs for High School Students",
+      "official_status": "FAILED",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "CORRECTION_ONLY",
+            "LEXICAL_OVERUSE",
+            "TRANSFER_EXAMPLE_INVALID"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E8-V3",
+              "kind": "CORRECTION_ONLY",
+              "detail": "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本",
+              "removed": {
+                "variant_ref": "E8-V3",
+                "rewrite_en": "As long as they can balance work and study, a part-time job is a valuable experience for them.",
+                "translation_zh": "只要他們能平衡工作和學業，打工對他們來說就是寶貴的經驗。",
+                "teaching_point_zh": "在句尾加上「for them」，讓結論句的對象更明確，語氣也更完整。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B1",
+                "usage_context_zh": "議論文結論句，明確指出結論適用的對象。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[4].variants[0]",
+              "detail": "只換了一個字（improve → sharpen），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[2]",
+              "detail": "只換了一個字（requires → means），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "LEXICAL_OVERUSE",
+              "path": "items",
+              "detail": "LEXICAL 佔 10/23，超過 40%。困難字彙不是高品質表達的唯一標準"
+            },
+            {
+              "kind": "TRANSFER_EXAMPLE_OVERLAP",
+              "path": "learnables[2].transfer_examples[0].example_en",
+              "detail": "例句和學生作文共用一段文字（不含句型本身），請老師確認是否真的換了題目"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[0].example_en",
+              "detail": "程式無法確定例句是否用到「learn the value of」（可能換了說法或語序），請老師確認"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 9,
+            "examples": 18
+          },
+          "variants_without_flags": 18,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2"
+          ],
+          "kept_learnables": [
+            "L1 an increasing number of",
+            "L2 have become increasingly common among",
+            "L3 While some regard A as B, I believe ...",
+            "L4 dismiss A as B",
+            "L5 learn the value of",
+            "L6 hard to come by",
+            "L7 sharpen one's skills",
+            "L8 deal with a wide range of",
+            "L9 strike a balance between A and B"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "MECHANICAL_SWAP",
+            "TRANSFER_EXAMPLE_INVALID"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[4].variants[0]",
+              "detail": "只換了一個字（improve → sharpen），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[2]",
+              "detail": "只換了一個字（requires → means），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "TRANSFER_EXAMPLE_OVERLAP",
+              "path": "learnables[2].transfer_examples[0].example_en",
+              "detail": "例句和學生作文共用一段文字（不含句型本身），請老師確認是否真的換了題目"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 9,
+            "examples": 18
+          },
+          "variants_without_flags": 18,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2"
+          ],
+          "kept_learnables": [
+            "L1 an increasing number of",
+            "L2 have become increasingly common among",
+            "L3 While some regard A as B, I believe ...",
+            "L4 dismiss A as B",
+            "L5 learn the value of",
+            "L6 hard to come by",
+            "L7 sharpen one's skills",
+            "L8 deal with a wide range of",
+            "L9 strike a balance between A and B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "band": "MID",
+      "title": "A Letter to My Future Self",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "MEANING_FLAGS_INCONSISTENT"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E2-V3",
+              "kind": "MEANING_FLAGS_INCONSISTENT",
+              "detail": "IDEA_DEVELOPMENT 一定是發展了觀點，extends_idea 必須是 true",
+              "removed": {
+                "variant_ref": "E2-V3",
+                "rewrite_en": "Right now I am preparing for the GSAT, and my days are filled with one test after another and piles of homework.",
+                "translation_zh": "現在我正在準備學測，每天都被一個接一個的考試和成堆的作業填滿。",
+                "teaching_point_zh": "用「one test after another」和「piles of homework」把籠統的「tests and homework」具體化，讓畫面更生動，也示範了具體化寫作技巧。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "描述課業壓力或工作負擔時，用具體的數量詞和片語讓句子更有畫面。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E3-V3",
+              "kind": "MEANING_FLAGS_INCONSISTENT",
+              "detail": "IDEA_DEVELOPMENT 一定是發展了觀點，extends_idea 必須是 true",
+              "removed": {
+                "variant_ref": "E3-V3",
+                "rewrite_en": "Sometimes I feel stressed and want to give up, but I keep telling myself that all the hard work will be worth it in the long run.",
+                "translation_zh": "有時我感到有壓力、想放棄，但我一直告訴自己，所有的努力長期來看都會值得。",
+                "teaching_point_zh": "加上「in the long run」強調「長期來看」，讓「努力值得」的說法更有說服力，是議論文和經驗寫作都好用的片語。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "說明某件事長期下來會有好結果時使用。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E4-V1",
+              "kind": "MEANING_FLAGS_INCONSISTENT",
+              "detail": "IDEA_DEVELOPMENT 一定是發展了觀點，extends_idea 必須是 true",
+              "removed": {
+                "variant_ref": "E4-V1",
+                "rewrite_en": "I hope you still remember the promises we made to ourselves.",
+                "translation_zh": "我希望你還記得我們對自己許下的承諾。",
+                "teaching_point_zh": "加上「to ourselves」讓「承諾」的對象更清楚，也更有「對自己負責」的意味，是書信寫作中增加情感層次的小技巧。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B1",
+                "usage_context_zh": "寫信給自己或談論自我期許時，用 to ourselves 強調承諾的對象。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L7",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L7",
+                "kind": "PHRASE",
+                "text_en": "in the long run",
+                "meaning_zh": "長期來看；到頭來",
+                "reusable_pattern": "S + will + V + in the long run",
+                "pattern_explanation_zh": "強調「長期下來」的結果，常用在議論文說明某個做法的最終影響。",
+                "usage_constraints": [
+                  "通常放在句尾",
+                  "不要寫成 in the long term run"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "環境保護",
+                    "example_en": "Recycling saves money in the long run.",
+                    "translation_zh": "長期來看，回收能省錢。"
+                  },
+                  {
+                    "topic_zh": "健康",
+                    "example_en": "Regular exercise benefits your health in the long run.",
+                    "translation_zh": "規律運動長期來看對健康有益。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[1]",
+              "detail": "只換了一個字（getting → growing），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 18,
+            "learnables": 6,
+            "examples": 12
+          },
+          "variants_without_flags": 16,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E3-V1",
+            "E3-V2",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 be packed with",
+            "L2 pay off",
+            "L3 be passionate about",
+            "L4 be swamped with",
+            "L5 check in on",
+            "L6 too ... to ..."
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[1]",
+              "detail": "只換了一個字（getting → growing），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 be packed with",
+            "L2 pay off",
+            "L3 be passionate about",
+            "L4 be swamped with",
+            "L5 check in on",
+            "L6 too ... to ...",
+            "L7 in the long run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "band": "MID",
+      "title": "Pets in Apartments",
+      "official_status": "FAILED",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "SEMANTIC_SHIFT",
+            "REWRITE_SAME_AS_SOURCE",
+            "LEARNABLE_NOT_IN_SOURCE",
+            "TRANSFER_EXAMPLE_INVALID"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E2-V2",
+              "kind": "SEMANTIC_SHIFT",
+              "detail": "可能性與確定性變強了（改寫多了「undoubtedly」，把話說得更肯定），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明",
+              "removed": {
+                "variant_ref": "E2-V2",
+                "rewrite_en": "Noise is undoubtedly the biggest problem that pets bring to apartment living.",
+                "translation_zh": "噪音無疑是寵物為公寓生活帶來的最大問題。",
+                "teaching_point_zh": "把 Noise 移到句首，並用 undoubtedly 加強語氣，讓主題句更有力度；that pets bring to apartment living 讓句子更完整。",
+                "upgrade_type": "RHETORICAL",
+                "level": "B2",
+                "usage_context_zh": "段落開頭強調某個問題的重要性時使用。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E6-V3",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E6-V3",
+                "rewrite_en": "They can reduce loneliness and make people feel loved.",
+                "translation_zh": "牠們能減少孤獨感，並讓人感到被愛。",
+                "teaching_point_zh": "原句已經清楚自然，這個版本保留原句，作為對照。",
+                "upgrade_type": "CONCISION",
+                "level": "B1",
+                "usage_context_zh": "說明寵物的好處時使用。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[1].reusable_pattern",
+              "detail": "程式無法確定骨架「S + shoulder the responsibility for + N／V-ing」是否出自它的來源改寫，請老師確認"
+            },
+            {
+              "kind": "TRANSFER_EXAMPLE_OVERLAP",
+              "path": "learnables[2].transfer_examples[0].example_en",
+              "detail": "例句和學生作文共用一段文字（不含句型本身），請老師確認是否真的換了題目"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 19,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 15,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 take full responsibility for",
+            "L2 shoulder the responsibility",
+            "L3 not whether ... but whether ...",
+            "L4 it will not be long before ...",
+            "L5 ease loneliness",
+            "L6 on the flip side",
+            "L7 keep ... out of"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "TRANSFER_EXAMPLE_INVALID"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[2]",
+              "detail": "只換了一個字（reduce → lessen），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "TRANSFER_EXAMPLE_OVERLAP",
+              "path": "learnables[2].transfer_examples[0].example_en",
+              "detail": "例句和學生作文共用一段文字（不含句型本身），請老師確認是否真的換了題目"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 16,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 take full responsibility for",
+            "L2 shoulder the responsibility",
+            "L3 not whether ... but whether ...",
+            "L4 it will not be long before ...",
+            "L5 ease loneliness",
+            "L6 on the flip side",
+            "L7 keep ... out of"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "band": "STRONG",
+      "title": "Artificial Intelligence in the Classroom",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "TRANSFER_EXAMPLE_INVALID",
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[4].variants[0]",
+              "detail": "只換了一個字（but → whereas），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 16,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 8,
+            "variants": 16,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 15,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E2-V1",
+            "E2-V2",
+            "E3-V1",
+            "E3-V2",
+            "E4-V1",
+            "E4-V2",
+            "E5-V1",
+            "E5-V2",
+            "E6-V1",
+            "E6-V2",
+            "E7-V1",
+            "E7-V2",
+            "E8-V1",
+            "E8-V2"
+          ],
+          "kept_learnables": [
+            "L1 have ... at one's fingertips",
+            "L2 breed complacency",
+            "L3 tailored to each student",
+            "L4 lie in one's ability to",
+            "L5 run out of patience",
+            "L6 impose a blanket ban on",
+            "L7 shy away from"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[4].variants[0]",
+              "detail": "只換了一個字（but → whereas），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 16,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 8,
+            "variants": 16,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 15,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E2-V1",
+            "E2-V2",
+            "E3-V1",
+            "E3-V2",
+            "E4-V1",
+            "E4-V2",
+            "E5-V1",
+            "E5-V2",
+            "E6-V1",
+            "E6-V2",
+            "E7-V1",
+            "E7-V2",
+            "E8-V1",
+            "E8-V2"
+          ],
+          "kept_learnables": [
+            "L1 have ... at one's fingertips",
+            "L2 breed complacency",
+            "L3 tailored to each student",
+            "L4 lie in its ability to",
+            "L5 run out of patience",
+            "L6 impose a blanket ban on",
+            "L7 shy away from"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "band": "STRONG",
+      "title": "The Pressure of Exams",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "REWRITE_SAME_AS_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E7-V2",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E7-V2",
+                "rewrite_en": "Instead, schools could reduce the number of high-stakes tests and include more projects and presentations.",
+                "translation_zh": "相反地，學校可以減少高風險考試，並納入更多專案和報告。",
+                "teaching_point_zh": "原句已經不錯，改寫僅將 include 改為更精準的 incorporate，強調「納入」的動作，語意更清楚。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文建議句，用精準動詞提出建議。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[3].variants[0]",
+              "detail": "只換了一個字（remember → recall），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 22,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 work against",
+            "L2 translate into",
+            "L3 for weeks on end",
+            "L4 cut back on",
+            "L5 incorporate ... into",
+            "L6 What ... is that ...",
+            "L7 do away with",
+            "L8 rather than"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[3].variants[0]",
+              "detail": "只換了一個字（remember → recall），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[6].variants[1]",
+              "detail": "只換了一個字（include → incorporate），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 22,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 work against",
+            "L2 translate into",
+            "L3 for weeks on end",
+            "L4 cut back on",
+            "L5 incorporate ... into",
+            "L6 What ... is that ...",
+            "L7 do away with",
+            "L8 rather than"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "band": "STRONG",
+      "title": "Fast Fashion",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "TRANSFER_EXAMPLE_INVALID",
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[1].variants[1]",
+              "detail": "只換了一個字（and → while），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[3].variants[0]",
+              "detail": "只換了一個字（release → shed），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[2].transfer_examples[0].example_en",
+              "detail": "程式無法確定例句是否用到「shed ... into」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[2].transfer_examples[1].example_en",
+              "detail": "程式無法確定例句是否用到「shed ... into」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[2].transfer_examples[2].example_en",
+              "detail": "程式無法確定例句是否用到「shed ... into」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].reusable_pattern",
+              "detail": "程式無法確定骨架「S + make a real difference to + N／V-ing」是否出自它的來源改寫，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 6,
+            "examples": 18
+          },
+          "after": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 6,
+            "examples": 18
+          },
+          "variants_without_flags": 11,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3"
+          ],
+          "kept_learnables": [
+            "L1 take a heavy toll on",
+            "L2 be overflowing with",
+            "L3 shed ... into",
+            "L4 with every + N",
+            "L5 make a real difference",
+            "L6 , which means ..."
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[1].variants[1]",
+              "detail": "只換了一個字（and → while），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[3].variants[0]",
+              "detail": "只換了一個字（release → shed），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            }
+          ],
+          "before": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 6,
+            "examples": 18
+          },
+          "after": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 6,
+            "examples": 18
+          },
+          "variants_without_flags": 11,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3"
+          ],
+          "kept_learnables": [
+            "L1 take a heavy toll on",
+            "L2 be overflowing with",
+            "L3 shed ... into",
+            "L4 with every + N",
+            "L5 make a real difference",
+            "L6 , which means ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e01",
+      "band": "EDGE",
+      "title": "My Dream",
+      "official_status": "FAILED",
+      "min_items": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "COUNT_OUT_OF_RANGE",
+            "CORRECTION_ONLY",
+            "TRANSFER_EXAMPLE_INVALID",
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E1-V1",
+              "kind": "CORRECTION_ONLY",
+              "detail": "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本",
+              "removed": {
+                "variant_ref": "E1-V1",
+                "rewrite_en": "My dream is to become a doctor.",
+                "translation_zh": "我的夢想是成為一位醫生。",
+                "teaching_point_zh": "把 is become 改成 is to become：be 動詞後面接不定詞 to + 原形動詞，才是「夢想是去做某事」的正確句型。這是最基本、最安全的寫法，先把它寫對。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "A2",
+                "usage_context_zh": "作文開頭表明自己的夢想或目標",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[0].text_en",
+              "detail": "程式無法確定學習單位「My dream is to + V」是否出自它的來源改寫，請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[3].transfer_examples[0].example_en",
+              "detail": "程式無法確定例句是否用到「people who are + 形容詞」（可能換了說法或語序），請老師確認"
+            }
+          ],
+          "before": {
+            "items": 2,
+            "variants": 6,
+            "learnables": 4,
+            "examples": 8
+          },
+          "after": {
+            "items": 2,
+            "variants": 5,
+            "learnables": 4,
+            "examples": 8
+          },
+          "variants_without_flags": 4,
+          "kept_variants": [
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3"
+          ],
+          "kept_learnables": [
+            "L1 My dream is to + V",
+            "L2 dream of + V-ing",
+            "L3 The main reason is that + 子句",
+            "L4 people who are + 形容詞"
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "TRANSFER_EXAMPLE_INVALID"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[0].example_en",
+              "detail": "程式無法確定例句是否用到「people who are + 形容詞」（可能換了說法或語序），請老師確認"
+            }
+          ],
+          "before": {
+            "items": 3,
+            "variants": 9,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 3,
+            "variants": 9,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 8,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3"
+          ],
+          "kept_learnables": [
+            "L1 dream of + V-ing",
+            "L2 goal is to + 原形動詞",
+            "L3 It has long been my dream to + 原形動詞",
+            "L4 The main reason is that + 子句",
+            "L5 people who are + 形容詞",
+            "L6 take care of",
+            "L7 care for patients"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "band": "EDGE",
+      "title": "Using Public Transportation",
+      "official_status": "FAILED",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "LEARNABLE_NOT_IN_SOURCE",
+            "TRANSFER_EXAMPLE_INVALID"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[0]",
+              "detail": "只換了一個字（if → once），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[0].example_en",
+              "detail": "程式無法確定例句是否用到「..., V-ing ...」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[1].example_en",
+              "detail": "程式無法確定例句是否用到「..., V-ing ...」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].text_en",
+              "detail": "程式無法確定學習單位「..., V-ing ...」是否出自它的來源改寫，請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].reusable_pattern",
+              "detail": "程式無法確定骨架「S + V ..., V-ing + O」是否出自它的來源改寫，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 9,
+            "examples": 18
+          },
+          "variants_without_flags": 16,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3"
+          ],
+          "kept_learnables": [
+            "L1 take further steps to",
+            "L2 cut fares",
+            "L3 make ... more affordable",
+            "L4 one way to ... is to ...",
+            "L5 ..., V-ing ...",
+            "L6 win over",
+            "L7 ..., where ...",
+            "L8 choose ... over ...",
+            "L9 Only when ... will ..."
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "TRANSFER_EXAMPLE_INVALID",
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "SINGLE_WORD_VALUE",
+              "path": "items[5].variants[0]",
+              "detail": "只換了一個字（if → once），請老師確認是否帶來更精準的字義、更自然的搭配或更適合的語域"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[0].example_en",
+              "detail": "程式無法確定例句是否用到「..., V-ing ...」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[1].example_en",
+              "detail": "程式無法確定例句是否用到「..., V-ing ...」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].text_en",
+              "detail": "程式無法確定學習單位「..., V-ing ...」是否出自它的來源改寫，請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].reusable_pattern",
+              "detail": "程式無法確定骨架「..., V-ing + O」是否出自它的來源改寫，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 9,
+            "examples": 18
+          },
+          "variants_without_flags": 16,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3"
+          ],
+          "kept_learnables": [
+            "L1 take further steps to",
+            "L2 cut fares",
+            "L3 make ... more affordable",
+            "L4 one way to ... is to ...",
+            "L5 ..., V-ing ...",
+            "L6 win over",
+            "L7 ..., where ...",
+            "L8 choose ... over ...",
+            "L9 Only when ... will ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "band": "EDGE",
+      "title": "A Rainy Day",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": false,
+          "official_issue_kinds": [
+            "UNSUPPORTED_DATA",
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 9,
+            "examples": 18
+          },
+          "variants_without_flags": 23,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 get out of the rain",
+            "L2 have no choice but to",
+            "L3 come across",
+            "L4 Seeing that ...",
+            "L5 soaked",
+            "L6 only to find that",
+            "L7 nowhere to be seen",
+            "L8 be deeply touched by",
+            "L9 so ... that ..."
+          ]
+        },
+        {
+          "attempt": 2,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 9,
+            "examples": 18
+          },
+          "variants_without_flags": 24,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 get out of the rain",
+            "L2 have no choice but to",
+            "L3 come across",
+            "L4 Seeing that ...",
+            "L5 soaked",
+            "L6 only to find that",
+            "L7 nowhere to be seen",
+            "L8 be deeply touched by",
+            "L9 so ... that ..."
+          ]
+        }
+      ]
+    }
+  ]
+}

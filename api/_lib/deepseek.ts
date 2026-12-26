@@ -103,6 +103,10 @@ export interface AttemptRecord {
   responseChars?: number;
   /** 由呼叫端提供的體積指標，例如 error 這一支的 findings 筆數。 */
   shape?: Record<string, number>;
+  /** API 回傳的實際模型名稱（請求用的是別名時，用來確認實際版本） */
+  servedModel?: string;
+  /** API 回傳的 system_fingerprint（有提供時） */
+  systemFingerprint?: string;
   /** 這一次的驗證缺漏數 */
   issueCount?: number;
   /** 這一次的驗證缺漏清單。逐次保留，後面的嘗試不會蓋掉前面的。 */
@@ -173,6 +177,8 @@ export async function callDeepSeek(
   }
 
   const payload = (await res.json()) as {
+    model?: string;
+    system_fingerprint?: string;
     choices?: { message?: { content?: string } }[];
     usage?: {
       prompt_tokens?: number;
@@ -181,6 +187,10 @@ export async function callDeepSeek(
     };
   };
 
+  if (options.telemetry) {
+    if (typeof payload.model === "string") options.telemetry.servedModel = payload.model;
+    if (typeof payload.system_fingerprint === "string") options.telemetry.systemFingerprint = payload.system_fingerprint;
+  }
   if (options.telemetry && payload.usage) {
     options.telemetry.promptTokens = payload.usage.prompt_tokens;
     options.telemetry.completionTokens = payload.usage.completion_tokens;
