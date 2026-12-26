@@ -156,7 +156,7 @@ Branch：`claude/eloquent-franklin-tl13n6`（已 push；**未合併、未開 PR*
 | `3f83d3c` | migration（未執行）與本機 SQL 測試 |
 | `9a397b7` | 進階表達法原型頁 |
 | `de914aa` | Concierge 契約與審核佇列；文件 03、04 |
-| （最後一個） | 文件 05、06、PROGRESS、FINAL_REPORT |
+| `7a30ab6` | 文件 05、06、PROGRESS、FINAL_REPORT |
 
 ⚠️ 這個 branch 也包含前兩個與 M0 無關的 commit（staging 說明、浮水印）。若要分開合併，可以只挑 M0 的 commit。
 
