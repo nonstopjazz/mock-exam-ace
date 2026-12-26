@@ -6,6 +6,8 @@
 -- ⚠️ 會刪掉所有進階表達法教材與學生的表達筆記。先回滾 2_rpcs。
 -- =====================================================
 
+DROP TABLE IF EXISTS writing_expression_reviews;
+DROP TABLE IF EXISTS writing_expression_recommendations;
 DROP TABLE IF EXISTS writing_expression_bank_events;
 DROP TABLE IF EXISTS writing_expression_bank_items;
 DROP TABLE IF EXISTS writing_expression_learnables;
