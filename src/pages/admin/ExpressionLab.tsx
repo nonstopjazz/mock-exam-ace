@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   addTeacherVariant, buildInitialState, markLearnable, markVariant, practiceBankItem, publish,
   saveToBank, selectRecommended, studentView, unpublish, updateVariant, type LabState,
+  recommend, unrecommend, setRecommendationPriority, moveRecommendation, updateRecommendation, clearFactCheck,
 } from "@/lib/ai-teaching/expressionLabStore";
 import { MOCK_FOLLOWUP_ESSAY, MOCK_USAGE_JUDGEMENTS } from "@/lib/ai-teaching/mockExpressionData";
 import { TeacherExpressionReview, type TeacherActions } from "@/components/ai-teaching/expression/TeacherExpressionReview";
@@ -13,7 +14,7 @@ import { StudentExpressionView } from "@/components/ai-teaching/expression/Stude
 import { ExpressionBankPanel, UsageAnalysisPanel } from "@/components/ai-teaching/expression/ExpressionBankPanel";
 
 /**
- * /admin/ai-teaching/expression-lab —— 作文進階表達法 M0 原型
+ * /admin/ai-teaching/expression-lab —— 作文進階表達法原型（M0 建立、M1 加上教師推薦）
  *
  * 🛑 原型：全部是虛構資料，狀態只存在這個瀏覽器（localStorage），
  *    不連資料庫、不呼叫 AI、不傳送任何訊息。
@@ -21,7 +22,7 @@ import { ExpressionBankPanel, UsageAnalysisPanel } from "@/components/ai-teachin
  *    正式版只需把 expressionLabStore 換成 RPC 呼叫。
  */
 
-const STORAGE_KEY = "gsat.expressionLab.v1";
+const STORAGE_KEY = "gsat.expressionLab.v2";
 
 function load(): LabState {
   try {
@@ -55,6 +56,14 @@ export default function ExpressionLab() {
     selectRecommended: () => apply(selectRecommended),
     publish: (note) => apply((s) => publish(s, note)),
     unpublish: () => apply(unpublish),
+    recommend: (type, id, p) => apply((s) => recommend(s, type, id, p)),
+    recommendation: {
+      setPriority: (id, p) => apply((s) => setRecommendationPriority(s, id, p)),
+      unrecommend: (id) => apply((s) => unrecommend(s, id)),
+      move: (id, dir) => apply((s) => moveRecommendation(s, id, dir)),
+      update: (id, patch) => apply((s) => updateRecommendation(s, id, patch)),
+    },
+    clearFactCheck: (id, note) => apply((s) => clearFactCheck(s, id, note)),
   };
 
   const view = studentView(state);
@@ -80,7 +89,7 @@ export default function ExpressionLab() {
 
         <Alert className="mb-6 border-warning/30 bg-warning/10">
           <AlertDescription className="text-sm">
-            M0 原型：虛構作文與虛構的 AI 輸出，狀態只存在這個瀏覽器。不連資料庫、不呼叫 DeepSeek、不傳送 LINE。
+            M1 原型：虛構作文與虛構的 AI 輸出，狀態只存在這個瀏覽器。不連資料庫、不呼叫 DeepSeek、不傳送 LINE。
           </AlertDescription>
         </Alert>
 

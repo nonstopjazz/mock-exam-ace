@@ -4,7 +4,7 @@
  *   npx vite --config vite.ai-teaching.config.ts &
  *   node tests/ai-teaching/validate.mjs [截圖輸出資料夾]
  *
- * 流程：老師一鍵挑選 → 編輯一則 → 刪除一則 → 發布 → LINE 草稿
+ * 流程：老師一鍵挑選 → 編輯一則 → 刪除一則 → 推薦 3 項並標必學 → 編輯推薦說明 → 發布 → LINE 草稿
  *       → 學生展開解釋、比較版本、收藏、寫筆記 → 表達筆記 → 運用分析
  */
 import { chromium } from "playwright";
@@ -34,7 +34,7 @@ check("發布鍵在沒挑選時停用", await page.getByRole("button", { name: "
 await page.screenshot({ path: `${OUT}/01-teacher-draft.png` });
 
 await page.getByRole("button", { name: "一鍵挑選建議版本" }).click();
-check("一鍵挑選後發布鍵可用", await page.getByRole("button", { name: "確認並發布" }).isEnabled());
+check("一鍵挑選後仍不能發布（還沒推薦）", await page.getByRole("button", { name: "確認並發布" }).isDisabled());
 
 await page.getByRole("button", { name: "編輯" }).nth(3).click();
 const dialog = page.getByRole("dialog");
@@ -43,21 +43,41 @@ await dialog.getByRole("button", { name: "儲存" }).click();
 check("編輯後顯示 AI 原本的寫法", await page.getByText("AI 原本：phones can be a valuable tool for students").isVisible());
 await page.getByRole("button", { name: "刪除" }).nth(4).click();
 
+// M1：推薦三個學習單位（從最後面點，避免影響前面改寫的挑選）
+for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "推薦給學生" }).last().click();
+check("推薦 3 項", await page.getByText("已推薦 3 項").isVisible());
+await page.getByRole("button", { name: "必學", exact: true }).first().click();
+await page.getByRole("button", { name: "編輯說明與例句" }).first().click();
+await page.getByRole("dialog").getByLabel("繁中說明").fill("老師版：這個句型寫議論文開頭很好用，下一篇試試看。");
+await page.getByRole("dialog").getByRole("button", { name: "儲存" }).click();
+check("推薦項目標示老師改過說明", await page.getByText("老師改過說明").isVisible());
+await page.getByText("教師推薦", { exact: true }).scrollIntoViewIfNeeded();
+await page.screenshot({ path: `${OUT}/02a-teacher-recommend.png` });
+await page.getByRole("button", { name: "預覽學生的學習清單" }).click();
+check("預覽：必學出現在清單", await page.getByRole("dialog").getByText("必學").first().isVisible());
+await page.screenshot({ path: `${OUT}/02b-learning-list-preview.png` });
+await page.keyboard.press("Escape");
+
 await page.getByLabel("給學生的一句話（選填）").fill("這次先把搭配詞和銜接練熟。");
 await page.getByText("第 2 處").scrollIntoViewIfNeeded();
 await page.screenshot({ path: `${OUT}/02-teacher-edit-select.png` });
 await page.getByRole("button", { name: "確認並發布" }).click();
 check("發布後狀態變成已發布", await page.getByText("已發布", { exact: true }).isVisible());
 
-await page.getByRole("button", { name: "複製成 LINE 訊息" }).click();
-const lineText = await page.getByRole("dialog").getByRole("textbox").inputValue();
-check("LINE 草稿含稱呼與老師的話", lineText.includes("林小安 你好") && lineText.includes("這次先把搭配詞"));
+await page.getByRole("button", { name: "產生 LINE 訊息草稿" }).click();
+await page.getByRole("dialog").getByLabel(/稱呼/).fill("小安");
+const lineText = await page.getByRole("dialog").locator("textarea").inputValue();
+check("LINE 草稿含稱呼、老師的話與必學", lineText.includes("小安你好") && lineText.includes("這次先把搭配詞") && lineText.includes("【必學】"));
 await page.screenshot({ path: `${OUT}/03-line-draft.png` });
 await page.keyboard.press("Escape");
 
 // ── 學生 ──
 await page.getByRole("tab", { name: "學生頁面" }).click();
 check("學生看到老師的話", await page.getByText("這次先把搭配詞和銜接練熟。").isVisible());
+check("學生看到老師推薦的學習清單", await page.getByRole("heading", { name: "老師推薦的學習清單" }).isVisible());
+check("學生看到老師改過的說明", await page.getByText("老師版：這個句型寫議論文開頭很好用").isVisible());
+await page.getByRole("button", { name: "收藏到寫作筆記" }).first().click();
+await page.screenshot({ path: `${OUT}/04a-student-learning-list.png` });
 check("學生看得到老師編輯過的版本", await page.getByText("phones can be a truly valuable tool for students").isVisible());
 await page.getByRole("button", { name: /看解釋/ }).first().click();
 await page.getByRole("button", { name: "收藏這個表達" }).nth(1).click();
