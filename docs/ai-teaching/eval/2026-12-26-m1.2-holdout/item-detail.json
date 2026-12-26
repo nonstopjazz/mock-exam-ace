@@ -1,0 +1,2045 @@
+{
+  "summary": {
+    "label": "重新驗證（非正式）——只用已保存的輸出，沒有新的 API 呼叫；正式 v3 數據見 results.json",
+    "source_file": "docs/ai-teaching/eval/2026-12-26-m1.2-holdout/results.json",
+    "validator_files_hash": "49e32efe63d7",
+    "git_commit_at_run": "b11d1f1",
+    "essays": 15,
+    "first_attempt_pass": "15/15",
+    "within_two_pass": "15/15",
+    "item_stats_first_attempt": {
+      "variants_before": 351,
+      "variants_kept": 327,
+      "learnables_before": 122,
+      "learnables_kept": 112,
+      "examples_before": 258,
+      "examples_kept": 235
+    },
+    "per_essay": [
+      {
+        "id": "hw01",
+        "band": "WEAK",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "21/24",
+        "variants_without_flags": 19,
+        "learnables": "8/9",
+        "rejected": 4,
+        "review": 1
+      },
+      {
+        "id": "hw02",
+        "band": "WEAK",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "24/24",
+        "variants_without_flags": 21,
+        "learnables": "8/8",
+        "rejected": 0,
+        "review": 0
+      },
+      {
+        "id": "hw03",
+        "band": "WEAK",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "23/24",
+        "variants_without_flags": 16,
+        "learnables": "8/8",
+        "rejected": 1,
+        "review": 3
+      },
+      {
+        "id": "hw04",
+        "band": "WEAK",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "20/21",
+        "variants_without_flags": 18,
+        "learnables": "7/7",
+        "rejected": 1,
+        "review": 1
+      },
+      {
+        "id": "hm01",
+        "band": "MID",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "23/24",
+        "variants_without_flags": 21,
+        "learnables": "8/8",
+        "rejected": 1,
+        "review": 2
+      },
+      {
+        "id": "hm02",
+        "band": "MID",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "26/27",
+        "variants_without_flags": 23,
+        "learnables": "9/9",
+        "rejected": 1,
+        "review": 1
+      },
+      {
+        "id": "hm03",
+        "band": "MID",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "21/24",
+        "variants_without_flags": 21,
+        "learnables": "5/8",
+        "rejected": 6,
+        "review": 2
+      },
+      {
+        "id": "hm04",
+        "band": "MID",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "28/30",
+        "variants_without_flags": 24,
+        "learnables": "6/6",
+        "rejected": 2,
+        "review": 1
+      },
+      {
+        "id": "hm05",
+        "band": "MID",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "28/30",
+        "variants_without_flags": 27,
+        "learnables": "6/8",
+        "rejected": 4,
+        "review": 1
+      },
+      {
+        "id": "hs01",
+        "band": "STRONG",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "21/21",
+        "variants_without_flags": 20,
+        "learnables": "10/10",
+        "rejected": 0,
+        "review": 2
+      },
+      {
+        "id": "hs02",
+        "band": "STRONG",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "17/24",
+        "variants_without_flags": 15,
+        "learnables": "7/9",
+        "rejected": 9,
+        "review": 2
+      },
+      {
+        "id": "hs03",
+        "band": "STRONG",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "22/24",
+        "variants_without_flags": 19,
+        "learnables": "10/12",
+        "rejected": 4,
+        "review": 1
+      },
+      {
+        "id": "he01",
+        "band": "EDGE",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "11/12",
+        "variants_without_flags": 9,
+        "learnables": "8/8",
+        "rejected": 1,
+        "review": 0
+      },
+      {
+        "id": "he02",
+        "band": "EDGE",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "18/18",
+        "variants_without_flags": 16,
+        "learnables": "6/6",
+        "rejected": 0,
+        "review": 1
+      },
+      {
+        "id": "he03",
+        "band": "EDGE",
+        "official": "OK",
+        "first_attempt": "PASS",
+        "used_attempt": 1,
+        "variants": "24/24",
+        "variants_without_flags": 22,
+        "learnables": "6/6",
+        "rejected": 0,
+        "review": 1
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "hw01",
+      "band": "WEAK",
+      "title": "My Best Friend",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E8-V1",
+              "kind": "SEMANTIC_SHIFT",
+              "detail": "可能性與確定性變強了（原句「can」→ 改寫「will」），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明",
+              "removed": {
+                "variant_ref": "E8-V1",
+                "rewrite_en": "I hope our friendship will last forever.",
+                "translation_zh": "我希望我們的友誼能永遠持續。",
+                "teaching_point_zh": "用 our friendship will last forever 代替 we can be friends forever，主詞從人變成「友誼」，句子更有層次，last 是「持續」的自然動詞。",
+                "upgrade_type": "LEXICAL",
+                "level": "B1",
+                "usage_context_zh": "經驗題或人物介紹題的結尾句",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E8-V2",
+              "kind": "SEMANTIC_SHIFT",
+              "detail": "可能性與確定性變強了（原句「can」→ 改寫「will」），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明",
+              "removed": {
+                "variant_ref": "E8-V2",
+                "rewrite_en": "I hope we will stay friends for many years to come.",
+                "translation_zh": "我希望我們在未來的許多年裡都能一直是朋友。",
+                "teaching_point_zh": "for years to come 是「在未來的歲月裡」的進階片語，比 forever 更有時間感，適合當結尾。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "結尾表達對未來的期望",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E8-V3",
+              "kind": "SEMANTIC_SHIFT",
+              "detail": "可能性與確定性變強了（原句「can」→ 改寫「will」），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明",
+              "removed": {
+                "variant_ref": "E8-V3",
+                "rewrite_en": "I hope Kevin and I will remain close friends for the rest of our lives.",
+                "translation_zh": "我希望我和 Kevin 在往後的人生裡都能一直是好朋友。",
+                "teaching_point_zh": "remain close friends 是「一直是好朋友」的自然搭配；for the rest of our lives 讓結尾更有感情與畫面。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "人物介紹題的結尾句",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L9",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L9",
+                "kind": "PHRASE",
+                "text_en": "for years to come",
+                "meaning_zh": "在未來的許多年裡",
+                "reusable_pattern": "for years to come",
+                "pattern_explanation_zh": "比 forever 更有時間感，適合放在結尾表達對未來的期望。",
+                "usage_constraints": [
+                  "常放在句尾",
+                  "前面可接 stay、last、continue 等動詞"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "環境保護",
+                    "example_en": "We must protect this forest for years to come.",
+                    "translation_zh": "我們必須為未來的許多年保護這片森林。"
+                  },
+                  {
+                    "topic_zh": "學校生活",
+                    "example_en": "These memories will stay with me for years to come.",
+                    "translation_zh": "這些回憶會在未來的許多年裡陪伴著我。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[5].reusable_pattern",
+              "detail": "程式無法確定骨架「S + be + deeply touched + by + N」是否出自它的來源改寫，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 have known each other since",
+            "L2 go back to",
+            "L3 with a passion for",
+            "L4 go out of one's way to",
+            "L5 help sb with",
+            "L6 be deeply touched",
+            "L7 make up",
+            "L8 play an important role in"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hw02",
+      "band": "WEAK",
+      "title": "Should Junior High Students Have Homework on Weekends?",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 21,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 be worn out",
+            "L2 be meant for",
+            "L3 put sb under stress",
+            "L4 strike a balance between ... and ...",
+            "L5 While this may be true, ...",
+            "L6 keep ... to a minimum",
+            "L7 It is often said that ...",
+            "L8 spend time with one's family"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hw03",
+      "band": "WEAK",
+      "title": "My Hometown",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E8-V1",
+              "kind": "SEMANTIC_SHIFT",
+              "detail": "可能性與確定性變強了（原句「can」→ 改寫「will」），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明",
+              "removed": {
+                "variant_ref": "E8-V1",
+                "rewrite_en": "I hope my hometown will attract more visitors and that young people will return.",
+                "translation_zh": "我希望我的家鄉能吸引更多訪客，年輕人也會回來。",
+                "teaching_point_zh": "attract more visitors 比 become more popular 更具體；return 比 come back 更正式，適合結尾。",
+                "upgrade_type": "LEXICAL",
+                "level": "B1",
+                "usage_context_zh": "作文結尾表達期望或願景時使用。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "TOO_FEW_TYPES",
+              "path": "items[7].variants",
+              "detail": "每一處至少要有 2 種不同的改寫類型，避免只是換字"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[1].example_en",
+              "detail": "程式無法確定例句是否用到「job opportunities are limited」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[2].example_en",
+              "detail": "程式無法確定例句是否用到「job opportunities are limited」（可能換了說法或語序），請老師確認"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 24
+          },
+          "after": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 8,
+            "examples": 24
+          },
+          "variants_without_flags": 16,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 be best known for",
+            "L2 flock to",
+            "L3 What strikes ... most is ...",
+            "L4 Walk ..., and you will ...",
+            "L5 job opportunities are limited",
+            "L6 be surrounded by",
+            "L7 warm and welcoming",
+            "L8 melt in your mouth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hw04",
+      "band": "WEAK",
+      "title": "Playing Mobile Games",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E2-V1",
+              "kind": "MEANING_FLAGS_INCONSISTENT",
+              "detail": "IDEA_DEVELOPMENT 一定是發展了觀點，extends_idea 必須是 true",
+              "removed": {
+                "variant_ref": "E2-V1",
+                "rewrite_en": "It helps us relax after a long day of studying, and it also lets us make friends with other players.",
+                "translation_zh": "它能幫我們在讀了一整天書之後放鬆，也讓我們和其他玩家交朋友。",
+                "teaching_point_zh": "把 after studying 具體化成 after a long day of studying，畫面更清楚；再用 and it also lets us ... 把第二個好處拉出來，兩個理由的層次就分明了。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B1",
+                "usage_context_zh": "列舉兩個好處時，把其中一個說得更具體",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[4].transfer_examples[1].example_en",
+              "detail": "程式無法確定例句是否用到「eyesight gets worse」（可能換了說法或語序），請老師確認"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 7,
+            "examples": 14
+          },
+          "after": {
+            "items": 7,
+            "variants": 20,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 18,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 be harmful to",
+            "L2 spend too much time on",
+            "L3 Not only does it ..., but it also ...",
+            "L4 stay up until midnight",
+            "L5 eyesight gets worse",
+            "L6 strike a balance between ... and ...",
+            "L7 as long as"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hm01",
+      "band": "MID",
+      "title": "The Value of Learning a Second Language",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E3-V3",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E3-V3",
+                "rewrite_en": "Many companies want employees who can speak English or Japanese, because they need to do business with foreign customers.",
+                "translation_zh": "許多公司想要會說英文或日文的員工，因為他們需要與外國客戶做生意。",
+                "teaching_point_zh": "原句已經正確且清楚，這裡保留原句作為對照，提醒學生這個句子本身沒有問題，重點是前後句的升級。",
+                "upgrade_type": "CONCISION",
+                "level": "B1",
+                "usage_context_zh": "議論文舉例說明語言能力在職場上的用途。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[3].transfer_examples[0].example_en",
+              "detail": "程式無法確定例句是否用到「gain insight into」（可能換了說法或語序），請老師確認"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[3].transfer_examples[1].example_en",
+              "detail": "程式無法確定例句是否用到「gain insight into」（可能換了說法或語序），請老師確認"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 8,
+            "variants": 23,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 21,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 play an increasingly vital role in",
+            "L2 increase one's chances of + V-ing",
+            "L3 open up job opportunities",
+            "L4 gain insight into",
+            "L5 broaden one's horizons",
+            "L6 What ... was ...",
+            "L7 pay off",
+            "L8 require a great deal of"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hm02",
+      "band": "MID",
+      "title": "A Time I Failed",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E7-V2",
+              "kind": "MECHANICAL_SWAP",
+              "detail": "只換了一個字（suggested → advised）卻標成 COLLOCATION。單字替換只能標 LEXICAL，而且要說明為什麼這個字更精準",
+              "removed": {
+                "variant_ref": "E7-V2",
+                "rewrite_en": "She advised me to practice in front of my family and classmates.",
+                "translation_zh": "她建議我在家人和同學面前練習。",
+                "teaching_point_zh": "「advise sb to V」才是「建議某人做某事」的正確搭配；suggest 不能這樣用。這則同時改正錯誤並換成正確動詞。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B1",
+                "usage_context_zh": "表達「建議某人做某事」時，用 advise / encourage sb to V。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[6].text_en",
+              "detail": "程式無法確定學習單位「advise sb to V」是否出自它的來源改寫，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 9,
+            "variants": 27,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 9,
+            "variants": 26,
+            "learnables": 9,
+            "examples": 18
+          },
+          "variants_without_flags": 23,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3",
+            "E9-V1",
+            "E9-V2",
+            "E9-V3"
+          ],
+          "kept_learnables": [
+            "L1 my mind went blank",
+            "L2 win a prize",
+            "L3 walk away empty-handed",
+            "L4 so ... that ...",
+            "L5 too ... to ...",
+            "L6 suggest that + S + (should) + V",
+            "L7 advise sb to V",
+            "L8 not ... but ...",
+            "L9 a stepping stone to"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hm03",
+      "band": "MID",
+      "title": "Should Schools Ban Sugary Drinks?",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E5-V2",
+              "kind": "SEMANTIC_SHIFT",
+              "detail": "可能性與確定性變強了（原句「can」→ 改寫「will」），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明",
+              "removed": {
+                "variant_ref": "E5-V2",
+                "rewrite_en": "They also argue that even if schools ban these drinks, students will still have access to them outside school.",
+                "translation_zh": "他們也主張，即使學校禁止這些飲料，學生在校外仍然買得到。",
+                "teaching_point_zh": "用 have access to 取代 can buy，是「取得管道」的進階搭配，比 can buy 更正式且涵蓋「買得到」的語意。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "議論文說明某物的取得管道",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E5-V3",
+              "kind": "SEMANTIC_SHIFT",
+              "detail": "可能性與確定性變強了（原句「can」→ 改寫「will」），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明",
+              "removed": {
+                "variant_ref": "E5-V3",
+                "rewrite_en": "They also say that banning these drinks at school will not stop students from buying them outside.",
+                "translation_zh": "他們也說，在學校禁止這些飲料並不能阻止學生在校外購買。",
+                "teaching_point_zh": "用 stop sb from + V-ing 的句型把「即使禁止也買得到」改寫成「禁止並不能阻止」，語氣更直接，是議論文反駁讓步的常見句型。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文表達某措施無法阻止某行為",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E8-V1",
+              "kind": "MECHANICAL_SWAP",
+              "detail": "只換了一個字（build → develop）卻標成 COLLOCATION。單字替換只能標 LEXICAL，而且要說明為什麼這個字更精準",
+              "removed": {
+                "variant_ref": "E8-V1",
+                "rewrite_en": "In my opinion, a healthy environment will help students develop good habits.",
+                "translation_zh": "我認為，健康的環境會幫助學生養成好習慣。",
+                "teaching_point_zh": "用 develop good habits 取代 build good habits，是「養成習慣」更自然的搭配，develop 比 build 更常用於習慣的養成。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B1",
+                "usage_context_zh": "議論文結論，說明環境對習慣的影響",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L4",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L4",
+                "kind": "PHRASE",
+                "text_en": "have access to",
+                "meaning_zh": "能夠取得、使用……",
+                "reusable_pattern": "S + have access to + N",
+                "pattern_explanation_zh": "比 can buy／can use 更正式，表達「有管道取得」，常用於科技、教育、資源等議論文。",
+                "usage_constraints": [
+                  "to 是介系詞，後面接名詞",
+                  "主語通常是需要取得某物的人"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "科技",
+                    "example_en": "Today, most students have access to the internet at home.",
+                    "translation_zh": "如今，大多數學生在家都能使用網路。"
+                  },
+                  {
+                    "topic_zh": "教育",
+                    "example_en": "Rural children should have access to the same learning resources as city children.",
+                    "translation_zh": "鄉村孩子應該能取得和城市孩子一樣的學習資源。"
+                  },
+                  {
+                    "topic_zh": "旅行",
+                    "example_en": "Travelers can have access to free Wi-Fi in many public places.",
+                    "translation_zh": "旅客在許多公共場所都能使用免費無線網路。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L5",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L5",
+                "kind": "PATTERN",
+                "text_en": "stop sb from + V-ing",
+                "meaning_zh": "阻止某人做某事",
+                "reusable_pattern": "S + stop + sb + from + V-ing",
+                "pattern_explanation_zh": "比 can still do 的反面說法更直接，常用於議論文說明某措施無法阻止某行為。",
+                "usage_constraints": [
+                  "from 後面接 V-ing，不接原形動詞",
+                  "主語通常是措施、規定或政策"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "環境保護",
+                    "example_en": "Higher fines may not stop people from littering.",
+                    "translation_zh": "提高罰款可能無法阻止人們亂丟垃圾。"
+                  },
+                  {
+                    "topic_zh": "科技",
+                    "example_en": "Parents cannot stop teenagers from using social media completely.",
+                    "translation_zh": "父母無法完全阻止青少年使用社群媒體。"
+                  },
+                  {
+                    "topic_zh": "學校生活",
+                    "example_en": "Strict rules cannot stop students from cheating in exams.",
+                    "translation_zh": "嚴格的規定無法阻止學生考試作弊。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L8",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L8",
+                "kind": "COLLOCATION",
+                "text_en": "develop good habits",
+                "meaning_zh": "養成好習慣",
+                "reusable_pattern": "develop + good／healthy habits",
+                "pattern_explanation_zh": "比 build good habits 更自然，develop 是「養成習慣」的標準搭配，常用於結論句。",
+                "usage_constraints": [
+                  "habit 可數，常用複數 habits",
+                  "可加 early in life、that last a lifetime 等修飾語"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "運動",
+                    "example_en": "Playing sports helps children develop good habits that last a lifetime.",
+                    "translation_zh": "運動能幫助孩子養成終身受用的好習慣。"
+                  },
+                  {
+                    "topic_zh": "學校生活",
+                    "example_en": "Reading every day helps students develop good study habits.",
+                    "translation_zh": "每天閱讀能幫助學生養成良好的讀書習慣。"
+                  },
+                  {
+                    "topic_zh": "環境保護",
+                    "example_en": "Recycling at home helps children develop good habits for the future.",
+                    "translation_zh": "在家回收能幫助孩子為未來養成好習慣。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "COUNT_OUT_OF_RANGE",
+              "path": "items[4].variants",
+              "detail": "每一處需要 2–4 種改寫，實際 1"
+            },
+            {
+              "kind": "TOO_FEW_TYPES",
+              "path": "items[7].variants",
+              "detail": "每一處至少要有 2 種不同的改寫類型，避免只是換字"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 8,
+            "examples": 22
+          },
+          "after": {
+            "items": 8,
+            "variants": 21,
+            "learnables": 5,
+            "examples": 13
+          },
+          "variants_without_flags": 21,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 take a toll on",
+            "L2 tooth decay",
+            "L3 be responsible for + V-ing",
+            "L6 cut down on",
+            "L7 sugar intake"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hm04",
+      "band": "MID",
+      "title": "My Grandfather's Garden",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E4-V1",
+              "kind": "CORRECTION_ONLY",
+              "detail": "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本",
+              "removed": {
+                "variant_ref": "E4-V1",
+                "rewrite_en": "Every morning, I would help him water the plants and pick the vegetables.",
+                "translation_zh": "每天早上，我都會幫他澆花和摘菜。",
+                "teaching_point_zh": "would 表示過去反覆的動作，比 helped 更能帶出日常規律感，是回憶文常用的時態技巧。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B1",
+                "usage_context_zh": "描述過去規律性的日常活動",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E10-V1",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E10-V1",
+                "rewrite_en": "They remind me to be patient with myself.",
+                "translation_zh": "它們提醒我要對自己有耐心。",
+                "teaching_point_zh": "原句已正確，但可升級為 They serve as a reminder to be patient with myself. 更正式。",
+                "upgrade_type": "LEXICAL",
+                "level": "B1",
+                "usage_context_zh": "表達某事物提醒自己某件事",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "TRANSFER_EXAMPLE_OVERLAP",
+              "path": "learnables[0].transfer_examples[0].example_en",
+              "detail": "例句和學生作文共用一段文字（不含句型本身），請老師確認是否真的換了題目"
+            }
+          ],
+          "before": {
+            "items": 10,
+            "variants": 30,
+            "learnables": 6,
+            "examples": 12
+          },
+          "after": {
+            "items": 10,
+            "variants": 28,
+            "learnables": 6,
+            "examples": 12
+          },
+          "variants_without_flags": 24,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3",
+            "E9-V1",
+            "E9-V2",
+            "E9-V3",
+            "E10-V2",
+            "E10-V3"
+          ],
+          "kept_learnables": [
+            "L1 be under a lot of pressure",
+            "L2 think back to",
+            "L3 It was only later that ...",
+            "L4 serve as a reminder",
+            "L5 a wide range of",
+            "L6 Just behind ... lay ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hm05",
+      "band": "MID",
+      "title": "Volunteering",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E1-V2",
+              "kind": "SEMANTIC_SHIFT",
+              "detail": "論述強度變強了（原句「i think、i think」→ 改寫「firmly believe」），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明",
+              "removed": {
+                "variant_ref": "E1-V2",
+                "rewrite_en": "I firmly believe that high school students should get involved in volunteer work.",
+                "translation_zh": "我堅信高中生應該投入志工服務。",
+                "teaching_point_zh": "get involved in 是「投入、參與」的自然片語，比 do 更具體；firmly believe 讓立場更明確，適合議論文開頭。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文開頭表明立場",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E9-V1",
+              "kind": "MECHANICAL_SWAP",
+              "detail": "只換了一個字（plan → manage）卻標成 COLLOCATION。單字替換只能標 LEXICAL，而且要說明為什麼這個字更精準",
+              "removed": {
+                "variant_ref": "E9-V1",
+                "rewrite_en": "But if students manage their time well, they can do both.",
+                "translation_zh": "但如果學生好好管理時間，他們可以兩者兼顧。",
+                "teaching_point_zh": "manage their time 是「管理時間」的自然搭配，比 plan their time 更精準，manage 強調有效運用時間。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B1",
+                "usage_context_zh": "議論文反駁反方觀點",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L2",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L2",
+                "kind": "COLLOCATION",
+                "text_en": "get involved in",
+                "meaning_zh": "投入、參與",
+                "reusable_pattern": "get involved in + N／V-ing",
+                "pattern_explanation_zh": "比 join 更能表達「主動投入」的意味，適合描述參與活動或社區事務。",
+                "usage_constraints": [
+                  "後面接名詞或 V-ing",
+                  "involved 不可寫成 involving"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "社區服務",
+                    "example_en": "More young people should get involved in community service.",
+                    "translation_zh": "更多年輕人應該投入社區服務。"
+                  },
+                  {
+                    "topic_zh": "運動",
+                    "example_en": "She got involved in the basketball team last year.",
+                    "translation_zh": "她去年加入了籃球隊。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L6",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L6",
+                "kind": "COLLOCATION",
+                "text_en": "manage one's time",
+                "meaning_zh": "管理時間",
+                "reusable_pattern": "manage one's time well／poorly",
+                "pattern_explanation_zh": "比 plan one's time 更精準，強調有效運用時間，適合議論文討論時間分配。",
+                "usage_constraints": [
+                  "manage 後面接時間、金錢、資源等名詞",
+                  "不可寫成 manage time well 時漏掉所有格"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "學校生活",
+                    "example_en": "Students who manage their time well often feel less stressed.",
+                    "translation_zh": "善於管理時間的學生通常壓力較小。"
+                  },
+                  {
+                    "topic_zh": "工作",
+                    "example_en": "Learning to manage your time is a key skill for the future.",
+                    "translation_zh": "學會管理時間是未來的重要技能。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "DEVICE_OVERUSE",
+              "path": "items",
+              "detail": "句尾補充的 , which … 3 則，每一種整份最多 2 則。高級句型要用在最適合的地方，其他版本改用搭配詞、精準用字或銜接"
+            }
+          ],
+          "before": {
+            "items": 10,
+            "variants": 30,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 10,
+            "variants": 28,
+            "learnables": 6,
+            "examples": 12
+          },
+          "variants_without_flags": 27,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3",
+            "E9-V2",
+            "E9-V3",
+            "E10-V1",
+            "E10-V2",
+            "E10-V3"
+          ],
+          "kept_learnables": [
+            "L1 take part in",
+            "L3 a sense of fulfillment",
+            "L4 take time away from",
+            "L5 eat into",
+            "L7 give something a try",
+            "L8 which is why"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hs01",
+      "band": "STRONG",
+      "title": "Social Media and Self-Esteem",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "DEVICE_OVERUSE",
+              "path": "items",
+              "detail": "句尾補充的 , which … 3 則，每一種整份最多 2 則。高級句型要用在最適合的地方，其他版本改用搭配詞、精準用字或銜接"
+            },
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[5].reusable_pattern",
+              "detail": "程式無法確定骨架「N + be a yardstick for + N」是否出自它的來源改寫，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 10,
+            "examples": 20
+          },
+          "after": {
+            "items": 7,
+            "variants": 21,
+            "learnables": 10,
+            "examples": 20
+          },
+          "variants_without_flags": 20,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 take a serious toll on",
+            "L2 undermine",
+            "L3 the highlights of",
+            "L4 measure oneself against",
+            "L5 fall short",
+            "L6 a yardstick for",
+            "L7 fail to attract",
+            "L8 part of the story",
+            "L9 cut back on",
+            "L10 invest in"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hs02",
+      "band": "STRONG",
+      "title": "Should Cities Build More Bike Lanes?",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E3-V1",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E3-V1",
+                "rewrite_en": "If cities provide safe and connected bike lanes, more people will be willing to leave their cars at home.",
+                "translation_zh": "如果城市提供安全且連貫的自行車道，會有更多人願意把車留在家裡。",
+                "teaching_point_zh": "原句已正確，這裡保留原句作為基準；重點在下一則改寫示範如何把 be willing to 換成更自然的表達。",
+                "upgrade_type": "CONCISION",
+                "level": "B1",
+                "usage_context_zh": "議論文條件句",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E4-V1",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E4-V1",
+                "rewrite_en": "However, building bike lanes is not as simple as painting lines on the road.",
+                "translation_zh": "然而，增設自行車道並不像在路面上畫線那麼簡單。",
+                "teaching_point_zh": "原句已自然，保留作為基準；下一則改寫示範如何用更精準的動詞強化比喻。",
+                "upgrade_type": "RHETORICAL",
+                "level": "B1",
+                "usage_context_zh": "議論文轉折句",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E6-V2",
+              "kind": "DUPLICATE_REWRITE",
+              "detail": "同一處出現重複的改寫",
+              "removed": {
+                "variant_ref": "E6-V2",
+                "rewrite_en": "Moreover, if bike lanes are not separated from car lanes, cyclists will still feel unsafe.",
+                "translation_zh": "此外，如果自行車道沒有與汽車道分隔，騎車的人仍會感到不安全。",
+                "teaching_point_zh": "保留原句結構，只把 Besides 換成 Moreover，示範最簡單的銜接升級；注意 Moreover 後面通常加逗號。",
+                "upgrade_type": "COHERENCE",
+                "level": "B1",
+                "usage_context_zh": "議論文補充論點",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E7-V2",
+              "kind": "MECHANICAL_SWAP",
+              "detail": "只換了一個字（combine → integrate）卻標成 COLLOCATION。單字替換只能標 LEXICAL，而且要說明為什麼這個字更精準",
+              "removed": {
+                "variant_ref": "E7-V2",
+                "rewrite_en": "Therefore, I believe cities should build bike lanes step by step, starting from areas near schools and MRT stations, and integrate them with public bike-sharing systems.",
+                "translation_zh": "因此，我認為城市應該逐步增設自行車道，從學校和捷運站附近開始，並將其與公共自行車系統整合。",
+                "teaching_point_zh": "把 combine them with 換成 integrate them with，更精準表達「整合」的概念，是政策類議論文的高頻搭配詞；integrate A with B 是固定用法。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "議論文提出政策整合建議",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E8-V1",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E8-V1",
+                "rewrite_en": "Only when cycling becomes safe and convenient will people truly change their habits.",
+                "translation_zh": "只有當騎自行車變得安全又方便時，人們才會真正改變習慣。",
+                "teaching_point_zh": "原句倒裝正確，保留作為基準；下一則改寫示範如何把 change their habits 換成更精準的搭配詞。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文結論用倒裝句強調條件",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E8-V2",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E8-V2",
+                "rewrite_en": "Only when cycling becomes safe and convenient will people truly change their habits.",
+                "translation_zh": "只有當騎自行車變得安全又方便時，人們才會真正改變習慣。",
+                "teaching_point_zh": "保留原句倒裝，重點在下一則改寫示範如何升級 change their habits。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文結論用倒裝句強調條件",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E8-V3",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E8-V3",
+                "rewrite_en": "Only when cycling becomes safe and convenient will people truly change their habits.",
+                "translation_zh": "只有當騎自行車變得安全又方便時，人們才會真正改變習慣。",
+                "teaching_point_zh": "原句倒裝正確，保留作為基準；下一則改寫示範如何把 change their habits 換成更精準的搭配詞。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文結論用倒裝句強調條件",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L8",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L8",
+                "kind": "COLLOCATION",
+                "text_en": "integrate A with B",
+                "meaning_zh": "將 A 與 B 整合",
+                "reusable_pattern": "integrate + N + with + N",
+                "pattern_explanation_zh": "比 combine A with B 更精準表達「整合」的概念，是政策類議論文的高頻搭配詞。",
+                "usage_constraints": [
+                  "with 後面接名詞",
+                  "可換成 integrate A into B（整合進 B）"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "學校生活",
+                    "example_en": "Schools should integrate technology with classroom teaching.",
+                    "translation_zh": "學校應該將科技與課堂教學整合。"
+                  },
+                  {
+                    "topic_zh": "城市交通",
+                    "example_en": "The city plans to integrate bike lanes with public transport.",
+                    "translation_zh": "該城市計畫將自行車道與大眾運輸整合。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L9",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L9",
+                "kind": "PATTERN",
+                "text_en": "Only when ... will ...",
+                "meaning_zh": "只有當……才會……",
+                "reusable_pattern": "Only when + 子句 + will + S + V",
+                "pattern_explanation_zh": "倒裝句型，用來強調條件，適合議論文結論。",
+                "usage_constraints": [
+                  "Only when 後面的子句用正常語序，主要子句倒裝",
+                  "倒裝時助動詞 will 放在主詞前"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "環境保護",
+                    "example_en": "Only when people change their habits will the environment improve.",
+                    "translation_zh": "只有當人們改變習慣，環境才會改善。"
+                  },
+                  {
+                    "topic_zh": "學習",
+                    "example_en": "Only when students enjoy learning will they make real progress.",
+                    "translation_zh": "只有當學生享受學習，他們才會真正進步。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "TOO_FEW_TYPES",
+              "path": "items[5].variants",
+              "detail": "每一處至少要有 2 種不同的改寫類型，避免只是換字"
+            },
+            {
+              "kind": "TOO_FEW_TYPES",
+              "path": "items[6].variants",
+              "detail": "每一處至少要有 2 種不同的改寫類型，避免只是換字"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 9,
+            "examples": 18
+          },
+          "after": {
+            "items": 7,
+            "variants": 17,
+            "learnables": 7,
+            "examples": 14
+          },
+          "variants_without_flags": 15,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V2",
+            "E3-V3",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V3",
+            "E7-V1",
+            "E7-V3"
+          ],
+          "kept_learnables": [
+            "L1 traffic congestion",
+            "L2 be beneficial to",
+            "L3 promote physical health",
+            "L4 be inclined to",
+            "L5 far from simply",
+            "L6 add to traffic congestion",
+            "L7 What is more"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hs03",
+      "band": "STRONG",
+      "title": "The Meaning of Success",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E3-V1",
+              "kind": "MECHANICAL_SWAP",
+              "detail": "只換了連接詞（although → while）卻標成 STRUCTURAL。換連接詞請標 COHERENCE，並說明邏輯關係怎麼變",
+              "removed": {
+                "variant_ref": "E3-V1",
+                "rewrite_en": "While these achievements are certainly valuable, I believe that success should be measured by more than money and status.",
+                "translation_zh": "雖然這些成就確實有價值，但我認為成功不該只用金錢和地位來衡量。",
+                "teaching_point_zh": "While 放在句首引導讓步，比 Although 更常見於書面議論文，語氣較中性、流暢，是學測作文開頭表明立場的標準句型。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文開頭先承認對方有理，再提出自己的立場。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "variant",
+              "ref": "E5-V1",
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "detail": "改寫與原句相同",
+              "removed": {
+                "variant_ref": "E5-V1",
+                "rewrite_en": "A teacher who inspires her students, or a nurse who comforts patients at night, may never become rich, but they are successful in a deeper sense.",
+                "translation_zh": "啟發學生的老師，或夜裡安慰病人的護士，也許永遠不會富有，但他們在某種更深的意義上是成功的。",
+                "teaching_point_zh": "原句已經很好，這裡保留原句作為基準，重點在於「in a deeper sense」這個片語值得記下來，用來說明「表面看不出、但更重要」的成功。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "用具體例子說明抽象概念，並以 in a deeper sense 點出更深層的意義。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L4",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L4",
+                "kind": "PATTERN",
+                "text_en": "While ..., I believe that ...",
+                "meaning_zh": "雖然……，但我認為……",
+                "reusable_pattern": "While + 子句, I believe that + 子句",
+                "pattern_explanation_zh": "議論文開頭先承認對方有理，再提出自己的立場，是學測作文表明立場的標準句型。",
+                "usage_constraints": [
+                  "While 引導讓步子句，前後主詞可以不同",
+                  "後面子句用逗號隔開",
+                  "比 Although 更常見於書面議論文"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "科技",
+                    "example_en": "While smartphones are convenient, I believe that students should limit their screen time.",
+                    "translation_zh": "雖然智慧型手機很方便，但我認為學生應該限制螢幕使用時間。"
+                  },
+                  {
+                    "topic_zh": "家庭",
+                    "example_en": "While parents want the best for their children, I believe that children need room to make mistakes.",
+                    "translation_zh": "雖然父母想給孩子最好的，但我認為孩子需要犯錯的空間。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            },
+            {
+              "unit": "learnable",
+              "ref": "L7",
+              "kind": "SOURCE_REMOVED",
+              "detail": "它的來源改寫都已被退回",
+              "removed": {
+                "learnable_ref": "L7",
+                "kind": "EXPRESSION",
+                "text_en": "in a deeper sense",
+                "meaning_zh": "在某種更深的意義上",
+                "reusable_pattern": "S + be + Adj + in a deeper sense",
+                "pattern_explanation_zh": "用來說明「表面看不出、但更重要」的成功或價值，適合議論文例子句。",
+                "usage_constraints": [
+                  "通常放在句尾",
+                  "前面常接 successful、meaningful 等形容詞",
+                  "語域中性偏正式"
+                ],
+                "transfer_examples": [
+                  {
+                    "topic_zh": "家庭",
+                    "example_en": "A parent who listens patiently is a hero in a deeper sense.",
+                    "translation_zh": "耐心傾聽的父母，在某種更深的意義上是英雄。"
+                  },
+                  {
+                    "topic_zh": "運動",
+                    "example_en": "Finishing last in the race, she was a winner in a deeper sense.",
+                    "translation_zh": "雖然比賽最後一名，她在某種更深的意義上是贏家。"
+                  }
+                ],
+                "source_variant_refs": []
+              }
+            }
+          ],
+          "review": [
+            {
+              "kind": "TOO_FEW_TYPES",
+              "path": "items[2].variants",
+              "detail": "每一處至少要有 2 種不同的改寫類型，避免只是換字"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 12,
+            "examples": 24
+          },
+          "after": {
+            "items": 8,
+            "variants": 22,
+            "learnables": 10,
+            "examples": 20
+          },
+          "variants_without_flags": 19,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 equate A with B",
+            "L2 be synonymous with",
+            "L3 the key to + N",
+            "L5 Adjective + as + S + be, ...",
+            "L6 make a positive impact on",
+            "L8 run deeper than",
+            "L9 an ongoing process",
+            "L10 not ... but ...",
+            "L11 edge closer to",
+            "L12 If ..., we may ... but still ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he01",
+      "band": "EDGE",
+      "title": "My Weekend",
+      "official_status": "OK",
+      "min_items": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [
+            {
+              "unit": "variant",
+              "ref": "E1-V1",
+              "kind": "MECHANICAL_SWAP",
+              "detail": "只換了一個字（go → went）卻標成 STRUCTURAL。單字替換只能標 LEXICAL，而且要說明為什麼這個字更精準",
+              "removed": {
+                "variant_ref": "E1-V1",
+                "rewrite_en": "Last weekend, I went to the beach with my family.",
+                "translation_zh": "上個週末，我和家人一起去了海邊。",
+                "teaching_point_zh": "把時間副詞放句首並加逗號，句子節奏更清楚；動詞改為過去式 went，是敘述過去經驗的基本要求。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "A2",
+                "usage_context_zh": "經驗類作文開頭交代時間、地點與同行者。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            }
+          ],
+          "review": [],
+          "before": {
+            "items": 4,
+            "variants": 12,
+            "learnables": 8,
+            "examples": 16
+          },
+          "after": {
+            "items": 4,
+            "variants": 11,
+            "learnables": 8,
+            "examples": 16
+          },
+          "variants_without_flags": 9,
+          "kept_variants": [
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3"
+          ],
+          "kept_learnables": [
+            "L1 go on a trip to",
+            "L2 be perfect for",
+            "L3 be in a great mood",
+            "L4 which made us",
+            "L5 be all smiles",
+            "L6 With + N + 形容詞",
+            "L7 spend the day + V-ing",
+            "L8 be in high spirits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he02",
+      "band": "EDGE",
+      "title": "Reducing Food Waste",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "DEVICE_OVERUSE",
+              "path": "items",
+              "detail": "句尾補充的 , which … 3 則，每一種整份最多 2 則。高級句型要用在最適合的地方，其他版本改用搭配詞、精準用字或銜接"
+            }
+          ],
+          "before": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 6,
+            "examples": 12
+          },
+          "after": {
+            "items": 6,
+            "variants": 18,
+            "learnables": 6,
+            "examples": 12
+          },
+          "variants_without_flags": 16,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3"
+          ],
+          "kept_learnables": [
+            "L1 cut down on",
+            "L2 have a role to play in",
+            "L3 plan ... in advance",
+            "L4 turn ... into ...",
+            "L5 follow suit",
+            "L6 , which helps ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he03",
+      "band": "EDGE",
+      "title": "A Lost Wallet",
+      "official_status": "OK",
+      "min_items": 5,
+      "attempts": [
+        {
+          "attempt": 1,
+          "official_valid": true,
+          "official_issue_kinds": [],
+          "revalidated_ok": true,
+          "blockers": [],
+          "rejected": [],
+          "review": [
+            {
+              "kind": "PATTERN_UNCERTAIN",
+              "path": "learnables[1].reusable_pattern",
+              "detail": "程式無法確定骨架「turn + sth + in + to + 地點／人」是否出自它的來源改寫，請老師確認"
+            }
+          ],
+          "before": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 6,
+            "examples": 12
+          },
+          "after": {
+            "items": 8,
+            "variants": 24,
+            "learnables": 6,
+            "examples": 12
+          },
+          "variants_without_flags": 22,
+          "kept_variants": [
+            "E1-V1",
+            "E1-V2",
+            "E1-V3",
+            "E2-V1",
+            "E2-V2",
+            "E2-V3",
+            "E3-V1",
+            "E3-V2",
+            "E3-V3",
+            "E4-V1",
+            "E4-V2",
+            "E4-V3",
+            "E5-V1",
+            "E5-V2",
+            "E5-V3",
+            "E6-V1",
+            "E6-V2",
+            "E6-V3",
+            "E7-V1",
+            "E7-V2",
+            "E7-V3",
+            "E8-V1",
+            "E8-V2",
+            "E8-V3"
+          ],
+          "kept_learnables": [
+            "L1 be tempted to",
+            "L2 turn ... in",
+            "L3 catch one's eye",
+            "L4 turn out to be",
+            "L5 a strong sense of pride",
+            "L6 V-ing + was tempting, but ..."
+          ]
+        }
+      ]
+    }
+  ]
+}

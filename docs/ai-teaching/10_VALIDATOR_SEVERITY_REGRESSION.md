@@ -4,6 +4,7 @@
 > ⚠️ **本文件全部是「重新驗證（非正式）」的結果。** 沒有新的 API 呼叫，只用 M1.1 已保存的 30 份模型原始輸出重新跑驗證器。
 > **正式 v3 數據不變**：首次 0/15、兩次內 10/15，見 `08_V3_QUALITY_EVALUATION.md` 與 `eval/2026-12-26-m1.1-v3/results.json`（該檔未修改）。
 > 重新驗證的逐項結果：`eval/2026-12-26-m1.1-v3/revalidated-m1.1-severity.json`（驗證器檔案雜湊 `49e32efe63d7`）
+> **後續**：新驗證器已用保留組作文做正式測試（首次 15/15），見 `11_HOLDOUT_VALIDATION.md`。
 > 重跑指令：`npx tsx scripts/revalidate-expression-eval.ts docs/ai-teaching/eval/2026-12-26-m1.1-v3/results.json`
 
 ## 0. 結論

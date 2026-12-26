@@ -34,6 +34,12 @@ if (!apiKey) {
   console.error("需要 DEEPSEEK_API_KEY");
   process.exit(2);
 }
+// 雲端環境的 API 金鑰由 HTTPS proxy 注入；Node 內建 fetch 預設不走 proxy，會直接連線而得到 401。
+// 發出任何呼叫前先擋下（2026-12-26 保留組測試曾因此浪費 30 次未計費的 401 請求）
+if (!MOCK && (process.env.HTTPS_PROXY || process.env.https_proxy) && process.env.NODE_USE_ENV_PROXY !== "1") {
+  console.error("偵測到 HTTPS proxy，但 Node 不會使用它（金鑰不會被注入）。請加上 NODE_USE_ENV_PROXY=1 再執行。");
+  process.exit(2);
+}
 const args = process.argv.slice(2);
 // mock 預設寫到暫存資料夾，不會蓋到 docs/ 底下的正式結果
 const outDir = args.find((a) => !a.startsWith("--"))

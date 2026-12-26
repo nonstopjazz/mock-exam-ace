@@ -1,0 +1,310 @@
+{
+  "summary": {
+    "controls": {
+      "prompt_version": "expr-v2-616294ae89e5",
+      "prompt_files_hash": "29b109626746",
+      "validator_files_hash": "f75af1bd41d5",
+      "model_requested": "deepseek-chat",
+      "call_options": {
+        "temperature": 0.4,
+        "maxTokens": 12000
+      },
+      "essay_set": "holdout",
+      "essay_set_hash": "4c9cfd758191",
+      "max_attempts_per_essay": 2,
+      "max_calls": 30,
+      "git_commit": "b11d1f15633ddc501f58b849fbc49698cd53580e",
+      "mock": false
+    },
+    "served_models": [],
+    "system_fingerprints": [],
+    "retry_pass": 0,
+    "budget_hit": false,
+    "prompt_version": "expr-v2-616294ae89e5",
+    "model": "deepseek-chat",
+    "run_at": "2026-12-26T14:35:42.099Z",
+    "wall_seconds": 2,
+    "essays": 15,
+    "ok": 0,
+    "failed": 15,
+    "first_attempt_valid": 0,
+    "total_calls": 15,
+    "tokens": {
+      "prompt": 0,
+      "completion": 0,
+      "per_essay_avg": 0
+    },
+    "latency_ms": {
+      "p50": 328,
+      "p90": 422,
+      "max": 427
+    },
+    "issue_kind_counts": {},
+    "type_totals": {},
+    "level_totals": {},
+    "near_mechanical_total": 0,
+    "which_tail_total": 0,
+    "long_learnables_total": 0,
+    "variants_total": 0,
+    "learnables_total": 0,
+    "flags_total": 0,
+    "estimated_cost": null
+  },
+  "results": [
+    {
+      "id": "hw01",
+      "band": "WEAK",
+      "title": "My Best Friend",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 422,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hw02",
+      "band": "WEAK",
+      "title": "Should Junior High Students Have Homework on Weekends?",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 427,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hw03",
+      "band": "WEAK",
+      "title": "My Hometown",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 374,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hw04",
+      "band": "WEAK",
+      "title": "Playing Mobile Games",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 373,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hm01",
+      "band": "MID",
+      "title": "The Value of Learning a Second Language",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 305,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hm02",
+      "band": "MID",
+      "title": "A Time I Failed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 308,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hm03",
+      "band": "MID",
+      "title": "Should Schools Ban Sugary Drinks?",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 313,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hm04",
+      "band": "MID",
+      "title": "My Grandfather's Garden",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 326,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hm05",
+      "band": "MID",
+      "title": "Volunteering",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 320,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hs01",
+      "band": "STRONG",
+      "title": "Social Media and Self-Esteem",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 344,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hs02",
+      "band": "STRONG",
+      "title": "Should Cities Build More Bike Lanes?",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 391,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "hs03",
+      "band": "STRONG",
+      "title": "The Meaning of Success",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 322,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "he01",
+      "band": "EDGE",
+      "title": "My Weekend",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 313,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "he02",
+      "band": "EDGE",
+      "title": "Reducing Food Waste",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 328,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    },
+    {
+      "id": "he03",
+      "band": "EDGE",
+      "title": "A Lost Wallet",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 333,
+          "valid": null,
+          "issueKinds": [],
+          "error": "DeepSeek 回應 401"
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "MODEL_ERROR: DeepSeek 回應 401",
+      "finalIssues": []
+    }
+  ]
+}
