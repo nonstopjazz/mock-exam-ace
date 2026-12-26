@@ -1,0 +1,3894 @@
+{
+  "summary": {
+    "prompt_version": "expr-v1-47ae5327bee4",
+    "model": "deepseek-chat",
+    "run_at": "2026-12-26T10:03:18.304Z",
+    "wall_seconds": 82,
+    "essays": 5,
+    "ok": 3,
+    "failed": 2,
+    "first_attempt_valid": 2,
+    "total_calls": 8,
+    "tokens": {
+      "prompt": 34823,
+      "completion": 45734,
+      "per_essay_avg": 16111
+    },
+    "latency_ms": {
+      "p50": 25142,
+      "p90": 38345,
+      "max": 38345
+    },
+    "issue_kind_counts": {
+      "LEARNABLE_NOT_IN_SOURCE": 5,
+      "QUOTE_NOT_IN_ESSAY": 1,
+      "REWRITE_SAME_AS_SOURCE": 1
+    },
+    "type_totals": {
+      "LEXICAL": 16,
+      "COLLOCATION": 10,
+      "STRUCTURAL": 15,
+      "RHETORICAL": 6,
+      "IDEA_DEVELOPMENT": 9,
+      "CONCISION": 3,
+      "COHERENCE": 5
+    },
+    "level_totals": {
+      "A2": 0,
+      "B1": 0,
+      "B2": 51,
+      "C1": 13
+    },
+    "near_mechanical_total": 5,
+    "which_tail_total": 3,
+    "long_learnables_total": 1,
+    "variants_total": 64,
+    "learnables_total": 33,
+    "flags_total": 0,
+    "estimated_cost": null
+  },
+  "results": [
+    {
+      "id": "m03",
+      "band": "MID",
+      "title": "Part-time Jobs for High School Students",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 38345,
+          "valid": false,
+          "issueKinds": [
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "raw": {
+            "schema_version": "expr-v1",
+            "items": [
+              {
+                "item_ref": "E1",
+                "source_quote": "More and more high school students in Taiwan have part-time jobs.",
+                "why_selected_zh": "開頭句用「More and more」和「have part-time jobs」都偏平淡，是學測作文最常見的起手式，值得升級成更有畫面的趨勢描述。",
+                "variants": [
+                  {
+                    "variant_ref": "E1-V1",
+                    "rewrite_en": "An increasing number of high school students in Taiwan are taking on part-time jobs.",
+                    "translation_zh": "越來越多台灣高中生正在從事打工。",
+                    "teaching_point_zh": "把 More and more 換成 An increasing number of，並用 take on a job 取代 have a job，語氣更正式、更有「開始承擔」的動作感，適合議論文開頭。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭描述社會趨勢",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V2",
+                    "rewrite_en": "Part-time jobs have become increasingly common among high school students in Taiwan.",
+                    "translation_zh": "打工在台灣高中生之間已變得越來越普遍。",
+                    "teaching_point_zh": "把主詞從「學生」改成「打工」，用 have become increasingly common among 這個搭配詞，句子重心更清楚，也避免和下一句主詞重複。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭點出普遍現象",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V3",
+                    "rewrite_en": "Nowadays, it is not uncommon to see high school students in Taiwan holding part-time jobs.",
+                    "translation_zh": "現今，在台灣看到高中生打工並不罕見。",
+                    "teaching_point_zh": "用虛主詞 it is not uncommon to see ... 的句型，比直述句更有「觀察到的現象」的味道，是學測作文開頭的好用句型。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭描述普遍現象",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E2",
+                "source_quote": "Some people think it is a waste of time, but I believe working part-time can bring many benefits to students.",
+                "why_selected_zh": "這是表明立場的關鍵句，但 bring many benefits 太籠統，Some people think 也很口語，值得示範如何把「對立觀點＋立場」寫得更有力。",
+                "variants": [
+                  {
+                    "variant_ref": "E2-V1",
+                    "rewrite_en": "While some regard part-time work as a waste of time, I believe it offers students far more than a paycheck.",
+                    "translation_zh": "雖然有些人把打工視為浪費時間，但我相信它給學生的遠不只是一份薪水。",
+                    "teaching_point_zh": "用 While ... , I believe ... 的讓步句型取代 but，並把籠統的 many benefits 具體化成 far more than a paycheck，立場更有說服力。",
+                    "upgrade_type": "RHETORICAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭表明立場、回應反方",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把「帶來許多好處」具體化為「不只是薪水」，多了一層說明，但沒有新增事實。"
+                  },
+                  {
+                    "variant_ref": "E2-V2",
+                    "rewrite_en": "Some people dismiss part-time work as a waste of time; I, however, see it as a valuable opportunity for students to grow.",
+                    "translation_zh": "有些人把打工貶為浪費時間；然而我把它視為學生寶貴的成長機會。",
+                    "teaching_point_zh": "用 dismiss ... as ... 精準表達「貶為、斥為」，並用分號＋however 連接兩個對立觀點，比 but 更有轉折張力。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "C1",
+                    "usage_context_zh": "議論文表明立場、對比正反觀點",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E2-V3",
+                    "rewrite_en": "It is not a waste of time but a valuable chance for students to learn skills that textbooks cannot teach.",
+                    "translation_zh": "這不是浪費時間，而是學生學習課本教不到的技能的寶貴機會。",
+                    "teaching_point_zh": "用 not A but B 的分裂式對比句型，把「不是浪費時間」和「是寶貴機會」並列，語氣更堅定，也順便預告後文的技能論點。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文反駁反方觀點",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把「帶來許多好處」具體化為「學到課本教不到的技能」，多了一層說明。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E3",
+                "source_quote": "First of all, students can learn how to manage money.",
+                "why_selected_zh": "這是第一個論點的主題句，但 learn how to manage money 偏籠統，且 First of all 之後的句子太短，值得示範如何把主題句寫得更具體、更有力。",
+                "variants": [
+                  {
+                    "variant_ref": "E3-V1",
+                    "rewrite_en": "To begin with, a part-time job teaches students to manage their own money wisely.",
+                    "translation_zh": "首先，打工教會學生明智地管理自己的金錢。",
+                    "teaching_point_zh": "用 To begin with 取代 First of all 更自然，並把 learn how to 改成 teach sb. to do sth.，主詞從「學生」換成「打工」，讓論點更主動。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B1",
+                    "usage_context_zh": "議論文列舉第一個論點",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V2",
+                    "rewrite_en": "First and foremost, working part-time equips students with basic money-management skills.",
+                    "translation_zh": "最重要的是，打工讓學生具備基本的金錢管理技能。",
+                    "teaching_point_zh": "用 equip sb. with sth. 這個進階搭配詞取代 learn how to，並把 manage money 名詞化成 money-management skills，句子更精簡、更專業。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文列舉論點、強調重要性",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V3",
+                    "rewrite_en": "First of all, by earning and spending their own money, students learn to budget wisely.",
+                    "translation_zh": "首先，透過自己賺錢和花錢，學生學會明智地編列預算。",
+                    "teaching_point_zh": "用 by + V-ing 的分詞構句把「賺錢、花錢」的過程寫出來，並用 budget 這個更精準的動詞取代 manage money，畫面更具體。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文說明論點的做法",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E4",
+                "source_quote": "When they earn money by themselves, they will understand that money is not easy to get, so they will not spend it carelessly.",
+                "why_selected_zh": "這句用 when ... they will ... so they will ... 的直線因果，句子偏長且重複主詞 they，是學測作文常見的「流水句」，值得示範如何用分詞構句和進階片語重整。",
+                "variants": [
+                  {
+                    "variant_ref": "E4-V1",
+                    "rewrite_en": "Having earned the money themselves, they come to realize how hard it is to make a living and therefore spend it more carefully.",
+                    "translation_zh": "自己賺過錢之後，他們體會到謀生有多不容易，因此花錢更謹慎。",
+                    "teaching_point_zh": "用 Having + p.p. 的分詞構句取代 When they ...，並用 come to realize 和 make a living 兩個進階表達，句子更緊湊、更有層次。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "描述經驗帶來的體悟",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E4-V2",
+                    "rewrite_en": "Only when they earn the money themselves do they realize its true value and stop spending it carelessly.",
+                    "translation_zh": "唯有自己賺錢時，他們才體會到錢的真正價值，並停止隨意花費。",
+                    "teaching_point_zh": "用 Only when ... do they ... 的倒裝句型強調「唯有親身經歷才會體會」，是學測作文拿高分的進階句型。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "C1",
+                    "usage_context_zh": "強調條件或體悟的關鍵時刻",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E4-V3",
+                    "rewrite_en": "Earning money on their own makes them realize that money does not come easily, which in turn keeps them from spending it carelessly.",
+                    "translation_zh": "自己賺錢讓他們體會到錢得來不易，進而避免隨意花費。",
+                    "teaching_point_zh": "用動名詞主詞 Earning money on their own 開頭，並用 which in turn 連接結果，避免重複主詞 they，因果關係更清楚。",
+                    "upgrade_type": "COHERENCE",
+                    "level": "B2",
+                    "usage_context_zh": "說明因果關係、避免重複主詞",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E5",
+                "source_quote": "Second, a part-time job can improve students' communication skills.",
+                "why_selected_zh": "第二個論點的主題句，improve communication skills 是學生最常寫的籠統搭配，值得示範更精準的動詞與搭配詞。",
+                "variants": [
+                  {
+                    "variant_ref": "E5-V1",
+                    "rewrite_en": "Second, working part-time sharpens students' communication skills.",
+                    "translation_zh": "第二，打工磨練學生的溝通技巧。",
+                    "teaching_point_zh": "用 sharpen 取代 improve，表達「磨練、使更敏銳」，比 improve 更有畫面，也更精準。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文列舉論點、描述能力提升",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E5-V2",
+                    "rewrite_en": "Second, a part-time job helps students develop strong interpersonal skills.",
+                    "translation_zh": "第二，打工幫助學生培養良好的人際技巧。",
+                    "teaching_point_zh": "用 develop strong interpersonal skills 這個道地搭配詞取代 improve communication skills，interpersonal skills 更精準地指「與人互動的能力」。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文列舉論點、描述人際能力",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E5-V3",
+                    "rewrite_en": "Second, a part-time job gives students plenty of chances to practice communicating with others.",
+                    "translation_zh": "第二，打工給學生很多機會練習與他人溝通。",
+                    "teaching_point_zh": "把籠統的 improve 改成 give sb. chances to practice V-ing，具體說明「如何」提升溝通能力，論點更有說服力。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B1",
+                    "usage_context_zh": "議論文說明論點的做法",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把「提升溝通技巧」具體化為「提供練習溝通的機會」，多了一層說明。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E6",
+                "source_quote": "For instance, working in a convenience store requires talking to many different customers every day.",
+                "why_selected_zh": "這是全文唯一的具體例子，但 requires talking to many different customers 偏平淡，值得示範如何把例子寫得更有畫面、更有說服力。",
+                "variants": [
+                  {
+                    "variant_ref": "E6-V1",
+                    "rewrite_en": "For instance, a convenience store clerk has to deal with all kinds of customers every day.",
+                    "translation_zh": "例如，便利商店店員每天必須應付各式各樣的顧客。",
+                    "teaching_point_zh": "用 a convenience store clerk 取代 working in a convenience store，並用 deal with all kinds of customers 這個更道地的搭配詞，畫面更具體。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "舉例說明論點",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E6-V2",
+                    "rewrite_en": "For instance, working in a convenience store means serving dozens of customers with different needs every day.",
+                    "translation_zh": "例如，在便利商店工作意味著每天服務數十位需求各異的顧客。",
+                    "teaching_point_zh": "用 means serving 取代 requires talking to，並用 dozens of customers with different needs 把「許多不同顧客」寫得更具體，例子更有說服力。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B2",
+                    "usage_context_zh": "舉例說明論點、增加具體細節",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把「和許多不同顧客說話」具體化為「服務數十位需求各異的顧客」，多了一層細節。"
+                  },
+                  {
+                    "variant_ref": "E6-V3",
+                    "rewrite_en": "For instance, a convenience store clerk must communicate with customers of all ages and backgrounds every day.",
+                    "translation_zh": "例如，便利商店店員每天必須與各年齡層、各種背景的顧客溝通。",
+                    "teaching_point_zh": "用 customers of all ages and backgrounds 取代 many different customers，把「不同」具體化，並用 communicate with 取代 talking to，語氣更正式。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "舉例說明論點、描述顧客群",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E7",
+                "source_quote": "Of course, students should not work too many hours, or their grades may go down.",
+                "why_selected_zh": "這是讓步句，但 work too many hours 和 grades may go down 都偏口語、籠統，值得示範更精準的搭配詞與句型。",
+                "variants": [
+                  {
+                    "variant_ref": "E7-V1",
+                    "rewrite_en": "Of course, students should not work excessive hours, or their academic performance may suffer.",
+                    "translation_zh": "當然，學生不應工作過多時數，否則學業表現可能受損。",
+                    "teaching_point_zh": "用 work excessive hours 和 academic performance may suffer 兩個進階搭配詞取代 too many hours 和 grades may go down，語氣更正式、更精準。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文讓步、提醒可能的負面後果",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V2",
+                    "rewrite_en": "Of course, students should not take on too many working hours, or their grades may suffer as a result.",
+                    "translation_zh": "當然，學生不應承擔過多工時，否則成績可能因此受損。",
+                    "teaching_point_zh": "用 take on too many working hours 取代 work too many hours，並用 suffer as a result 取代 go down，表達更道地。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文讓步、提醒負面後果",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V3",
+                    "rewrite_en": "Of course, if students work too many hours, their grades may suffer.",
+                    "translation_zh": "當然，如果學生工作時數過多，成績可能受損。",
+                    "teaching_point_zh": "把 or 的並列句改成 if 條件句，因果關係更清楚，也避免 or 在正式寫作中略顯口語。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B1",
+                    "usage_context_zh": "議論文讓步、說明條件與後果",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E8",
+                "source_quote": "As long as they can balance work and study, a part-time job is a valuable experience.",
+                "why_selected_zh": "這是結論句，balance work and study 是學測作文高頻搭配，但整句偏平淡，值得示範如何用進階句型收尾。",
+                "variants": [
+                  {
+                    "variant_ref": "E8-V1",
+                    "rewrite_en": "As long as they strike a balance between work and study, a part-time job can be a rewarding experience.",
+                    "translation_zh": "只要他們能在工作與學業之間取得平衡，打工可以是一段有收穫的經驗。",
+                    "teaching_point_zh": "用 strike a balance between A and B 這個高頻進階搭配詞取代 balance A and B，並用 rewarding 取代 valuable，語氣更有溫度。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "結論句、強調條件與正面結果",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E8-V2",
+                    "rewrite_en": "Only by striking a balance between work and study can students turn a part-time job into a truly valuable experience.",
+                    "translation_zh": "唯有在工作與學業之間取得平衡，學生才能把打工變成真正寶貴的經驗。",
+                    "teaching_point_zh": "用 Only by + V-ing ... can ... 的倒裝句型收尾，強調條件，是學測作文結論段的高分句型。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "C1",
+                    "usage_context_zh": "結論句、強調必要條件",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E8-V3",
+                    "rewrite_en": "As long as they keep work and study in balance, a part-time job is well worth the effort.",
+                    "translation_zh": "只要他們讓工作與學業保持平衡，打工就很值得付出。",
+                    "teaching_point_zh": "用 keep A and B in balance 和 be well worth the effort 兩個道地表達取代 balance 和 valuable experience，結論更有力。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "結論句、表達值得",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              }
+            ],
+            "learnables": [
+              {
+                "learnable_ref": "L1",
+                "kind": "COLLOCATION",
+                "text_en": "an increasing number of",
+                "meaning_zh": "越來越多……",
+                "example_en": "An increasing number of people are choosing to work from home.",
+                "source_variant_refs": [
+                  "E1-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L2",
+                "kind": "COLLOCATION",
+                "text_en": "become increasingly common among",
+                "meaning_zh": "在……之間變得越來越普遍",
+                "example_en": "Online shopping has become increasingly common among teenagers.",
+                "source_variant_refs": [
+                  "E1-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L3",
+                "kind": "PATTERN",
+                "text_en": "it is not uncommon to ...",
+                "meaning_zh": "……並不罕見",
+                "example_en": "It is not uncommon to see students using smartphones in class.",
+                "source_variant_refs": [
+                  "E1-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L4",
+                "kind": "PATTERN",
+                "text_en": "While ..., I believe ...",
+                "meaning_zh": "雖然……，但我相信……",
+                "example_en": "While some people prefer city life, I believe living in the countryside is healthier.",
+                "source_variant_refs": [
+                  "E2-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L5",
+                "kind": "PHRASE",
+                "text_en": "dismiss ... as ...",
+                "meaning_zh": "把……貶為／斥為……",
+                "example_en": "Many people dismiss video games as a waste of time.",
+                "source_variant_refs": [
+                  "E2-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L6",
+                "kind": "PATTERN",
+                "text_en": "not A but B",
+                "meaning_zh": "不是A而是B",
+                "example_en": "Success is not a matter of luck but a result of hard work.",
+                "source_variant_refs": [
+                  "E2-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L7",
+                "kind": "COLLOCATION",
+                "text_en": "equip sb. with sth.",
+                "meaning_zh": "使某人具備某能力／裝備",
+                "example_en": "The course equips students with practical skills for the workplace.",
+                "source_variant_refs": [
+                  "E3-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L8",
+                "kind": "PATTERN",
+                "text_en": "Having + p.p., ...",
+                "meaning_zh": "做過……之後（分詞構句）",
+                "example_en": "Having finished his homework, he went out to play basketball.",
+                "source_variant_refs": [
+                  "E4-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L9",
+                "kind": "PATTERN",
+                "text_en": "Only when ... do they ...",
+                "meaning_zh": "唯有……時，他們才……（倒裝）",
+                "example_en": "Only when we lose something do we realize how precious it was.",
+                "source_variant_refs": [
+                  "E4-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L10",
+                "kind": "PHRASE",
+                "text_en": "which in turn",
+                "meaning_zh": "進而、反過來",
+                "example_en": "Regular exercise reduces stress, which in turn improves sleep quality.",
+                "source_variant_refs": [
+                  "E4-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L11",
+                "kind": "COLLOCATION",
+                "text_en": "develop strong interpersonal skills",
+                "meaning_zh": "培養良好的人際技巧",
+                "example_en": "Team sports help children develop strong interpersonal skills.",
+                "source_variant_refs": [
+                  "E5-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L12",
+                "kind": "COLLOCATION",
+                "text_en": "deal with all kinds of ...",
+                "meaning_zh": "應付各式各樣的……",
+                "example_en": "Teachers have to deal with all kinds of problems every day.",
+                "source_variant_refs": [
+                  "E6-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L13",
+                "kind": "COLLOCATION",
+                "text_en": "academic performance may suffer",
+                "meaning_zh": "學業表現可能受損",
+                "example_en": "Without enough sleep, students' academic performance may suffer.",
+                "source_variant_refs": [
+                  "E7-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L14",
+                "kind": "COLLOCATION",
+                "text_en": "strike a balance between ... and ...",
+                "meaning_zh": "在……與……之間取得平衡",
+                "example_en": "It is important to strike a balance between exercise and rest.",
+                "source_variant_refs": [
+                  "E8-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L15",
+                "kind": "PATTERN",
+                "text_en": "Only by ... can ...",
+                "meaning_zh": "唯有透過……才能……（倒裝）",
+                "example_en": "Only by working together can we solve this problem.",
+                "source_variant_refs": [
+                  "E8-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L16",
+                "kind": "PHRASE",
+                "text_en": "be well worth the effort",
+                "meaning_zh": "很值得付出",
+                "example_en": "Learning a second language is well worth the effort.",
+                "source_variant_refs": [
+                  "E8-V3"
+                ]
+              }
+            ],
+            "notes_for_teacher_zh": "這位 B1 學生的結構清楚、論點完整，最值得練的是「把籠統的動詞與搭配詞換成更精準的表達」（如 improve → sharpen、balance → strike a balance between），以及「用分詞構句、倒裝句和讓步句型重整流水句」。建議下次寫作時，每個論點至少補一個具體例子或後果說明，並在結論段用一個進階句型收尾。"
+          },
+          "issues": [
+            {
+              "kind": "LEARNABLE_NOT_IN_SOURCE",
+              "path": "learnables[5].text_en",
+              "detail": "「not A but B」沒有出現在它宣稱的來源改寫中"
+            },
+            {
+              "kind": "LEARNABLE_NOT_IN_SOURCE",
+              "path": "learnables[7].text_en",
+              "detail": "「Having + p.p., ...」沒有出現在它宣稱的來源改寫中"
+            }
+          ],
+          "promptTokens": 2391,
+          "completionTokens": 6508
+        },
+        {
+          "attempt": 2,
+          "latencyMs": 13028,
+          "valid": false,
+          "issueKinds": [
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "raw": {
+            "schema_version": "expr-v1",
+            "items": [
+              {
+                "item_ref": "E1",
+                "source_quote": "More and more high school students in Taiwan have part-time jobs.",
+                "why_selected_zh": "開頭句用「More and more」和「have part-time jobs」都偏平淡，是學測作文最常見的起手式，值得升級成更有畫面的趨勢描述。",
+                "variants": [
+                  {
+                    "variant_ref": "E1-V1",
+                    "rewrite_en": "An increasing number of high school students in Taiwan are taking on part-time jobs.",
+                    "translation_zh": "越來越多台灣高中生正在從事打工。",
+                    "teaching_point_zh": "把 More and more 換成 An increasing number of，並用 take on a job 取代 have a job，語氣更正式、更有「開始承擔」的動作感，適合議論文開頭。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭描述社會趨勢",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V2",
+                    "rewrite_en": "Part-time jobs have become increasingly common among high school students in Taiwan.",
+                    "translation_zh": "打工在台灣高中生之間已變得越來越普遍。",
+                    "teaching_point_zh": "把主詞從「學生」改成「打工」，用 have become increasingly common among 這個搭配詞，句子重心更清楚，也避免和下一句主詞重複。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭點出普遍現象",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V3",
+                    "rewrite_en": "Nowadays, it is not uncommon to see high school students in Taiwan holding part-time jobs.",
+                    "translation_zh": "現今，在台灣看到高中生打工並不罕見。",
+                    "teaching_point_zh": "用虛主詞 it is not uncommon to see ... 的句型，比直述句更有「觀察到的現象」的味道，是學測作文開頭的好用句型。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭描述普遍現象",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E2",
+                "source_quote": "Some people think it is a waste of time, but I believe working part-time can bring many benefits to students.",
+                "why_selected_zh": "這是表明立場的關鍵句，但 bring many benefits 太籠統，Some people think 也很口語，值得示範如何把「對立觀點＋立場」寫得更有力。",
+                "variants": [
+                  {
+                    "variant_ref": "E2-V1",
+                    "rewrite_en": "While some regard part-time work as a waste of time, I believe it offers students far more than a paycheck.",
+                    "translation_zh": "雖然有些人把打工視為浪費時間，但我相信它給學生的遠不只是一份薪水。",
+                    "teaching_point_zh": "用 While ... , I believe ... 的讓步句型取代 but，並把籠統的 many benefits 具體化成 far more than a paycheck，立場更有說服力。",
+                    "upgrade_type": "RHETORICAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭表明立場、回應反方",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把「帶來許多好處」具體化為「不只是薪水」，多了一層說明，但沒有新增事實。"
+                  },
+                  {
+                    "variant_ref": "E2-V2",
+                    "rewrite_en": "Some people dismiss part-time work as a waste of time; I, however, see it as a valuable opportunity for students to grow.",
+                    "translation_zh": "有些人把打工貶為浪費時間；然而我把它視為學生寶貴的成長機會。",
+                    "teaching_point_zh": "用 dismiss ... as ... 精準表達「貶為、斥為」，並用分號＋however 連接兩個對立觀點，比 but 更有轉折張力。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "C1",
+                    "usage_context_zh": "議論文表明立場、對比正反觀點",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E2-V3",
+                    "rewrite_en": "It is not a waste of time but a valuable chance for students to learn skills that textbooks cannot teach.",
+                    "translation_zh": "這不是浪費時間，而是學生學習課本教不到的技能的寶貴機會。",
+                    "teaching_point_zh": "用 not A but B 的分裂式對比句型，把「不是浪費時間」和「是寶貴機會」並列，語氣更堅定，也順便預告後文的技能論點。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文反駁反方觀點",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把「帶來許多好處」具體化為「學到課本教不到的技能」，多了一層說明。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E3",
+                "source_quote": "First of all, students can learn how to manage money.",
+                "why_selected_zh": "這是第一個論點的主題句，但 learn how to manage money 偏籠統，且 First of all 之後的句子太短，值得示範如何把主題句寫得更具體、更有力。",
+                "variants": [
+                  {
+                    "variant_ref": "E3-V1",
+                    "rewrite_en": "To begin with, a part-time job teaches students to manage their own money wisely.",
+                    "translation_zh": "首先，打工教會學生明智地管理自己的金錢。",
+                    "teaching_point_zh": "用 To begin with 取代 First of all 更自然，並把 learn how to 改成 teach sb. to do sth.，主詞從「學生」換成「打工」，讓論點更主動。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B1",
+                    "usage_context_zh": "議論文列舉第一個論點",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V2",
+                    "rewrite_en": "First and foremost, working part-time equips students with basic money-management skills.",
+                    "translation_zh": "最重要的是，打工讓學生具備基本的金錢管理技能。",
+                    "teaching_point_zh": "用 equip sb. with sth. 這個進階搭配詞取代 learn how to，並把 manage money 名詞化成 money-management skills，句子更精簡、更專業。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文列舉論點、強調重要性",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V3",
+                    "rewrite_en": "First of all, by earning and spending their own money, students learn to budget wisely.",
+                    "translation_zh": "首先，透過自己賺錢和花錢，學生學會明智地編列預算。",
+                    "teaching_point_zh": "用 by + V-ing 的分詞構句把「賺錢、花錢」的過程寫出來，並用 budget 這個更精準的動詞取代 manage money，畫面更具體。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文說明論點的做法",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E4",
+                "source_quote": "When they earn money by themselves, they will understand that money is not easy to get, so they will not spend it carelessly.",
+                "why_selected_zh": "這句用 when ... they will ... so they will ... 的直線因果，句子偏長且重複主詞 they，是學測作文常見的「流水句」，值得示範如何用分詞構句和進階片語重整。",
+                "variants": [
+                  {
+                    "variant_ref": "E4-V1",
+                    "rewrite_en": "Having earned the money themselves, they come to realize how hard it is to make a living and therefore spend it more carefully.",
+                    "translation_zh": "自己賺過錢之後，他們體會到謀生有多不容易，因此花錢更謹慎。",
+                    "teaching_point_zh": "用 Having + p.p. 的分詞構句取代 When they ...，並用 come to realize 和 make a living 兩個進階表達，句子更緊湊、更有層次。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "描述經驗帶來的體悟",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E4-V2",
+                    "rewrite_en": "Only when they earn the money themselves do they realize its true value and stop spending it carelessly.",
+                    "translation_zh": "唯有自己賺錢時，他們才體會到錢的真正價值，並停止隨意花費。",
+                    "teaching_point_zh": "用 Only when ... do they ... 的倒裝句型強調「唯有親身經歷才會體會」，是學測作文拿高分的進階句型。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "C1",
+                    "usage_context_zh": "強調條件或體悟的關鍵時刻",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E4-V3",
+                    "rewrite_en": "Earning money on their own makes them realize that money does not come easily, which in turn keeps them from spending it carelessly.",
+                    "translation_zh": "自己賺錢讓他們體會到錢得來不易，進而避免隨意花費。",
+                    "teaching_point_zh": "用動名詞主詞 Earning money on their own 開頭，並用 which in turn 連接結果，避免重複主詞 they，因果關係更清楚。",
+                    "upgrade_type": "COHERENCE",
+                    "level": "B2",
+                    "usage_context_zh": "說明因果關係、避免重複主詞",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E5",
+                "source_quote": "Second, a part-time job can improve students' communication skills.",
+                "why_selected_zh": "第二個論點的主題句，improve communication skills 是學生最常寫的籠統搭配，值得示範更精準的動詞與搭配詞。",
+                "variants": [
+                  {
+                    "variant_ref": "E5-V1",
+                    "rewrite_en": "Second, working part-time sharpens students' communication skills.",
+                    "translation_zh": "第二，打工磨練學生的溝通技巧。",
+                    "teaching_point_zh": "用 sharpen 取代 improve，表達「磨練、使更敏銳」，比 improve 更有畫面，也更精準。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文列舉論點、描述能力提升",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E5-V2",
+                    "rewrite_en": "Second, a part-time job helps students develop strong interpersonal skills.",
+                    "translation_zh": "第二，打工幫助學生培養良好的人際技巧。",
+                    "teaching_point_zh": "用 develop strong interpersonal skills 這個道地搭配詞取代 improve communication skills，interpersonal skills 更精準地指「與人互動的能力」。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文列舉論點、描述人際能力",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E5-V3",
+                    "rewrite_en": "Second, a part-time job gives students plenty of chances to practice communicating with others.",
+                    "translation_zh": "第二，打工給學生很多機會練習與他人溝通。",
+                    "teaching_point_zh": "把籠統的 improve 改成 give sb. chances to practice V-ing，具體說明「如何」提升溝通能力，論點更有說服力。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B1",
+                    "usage_context_zh": "議論文說明論點的做法",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把「提升溝通技巧」具體化為「提供練習溝通的機會」，多了一層說明。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E6",
+                "source_quote": "For instance, working in a convenience store requires talking to many different customers every day.",
+                "why_selected_zh": "這是全文唯一的具體例子，但 requires talking to many different customers 偏平淡，值得示範如何把例子寫得更有畫面、更有說服力。",
+                "variants": [
+                  {
+                    "variant_ref": "E6-V1",
+                    "rewrite_en": "For instance, a convenience store clerk has to deal with all kinds of customers every day.",
+                    "translation_zh": "例如，便利商店店員每天必須應付各式各樣的顧客。",
+                    "teaching_point_zh": "用 a convenience store clerk 取代 working in a convenience store，並用 deal with all kinds of customers 這個更道地的搭配詞，畫面更具體。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "舉例說明論點",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E6-V2",
+                    "rewrite_en": "For instance, working in a convenience store means serving dozens of customers with different needs every day.",
+                    "translation_zh": "例如，在便利商店工作意味著每天服務數十位需求各異的顧客。",
+                    "teaching_point_zh": "用 means serving 取代 requires talking to，並用 dozens of customers with different needs 把「許多不同顧客」寫得更具體，例子更有說服力。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B2",
+                    "usage_context_zh": "舉例說明論點、增加具體細節",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把「和許多不同顧客說話」具體化為「服務數十位需求各異的顧客」，多了一層細節。"
+                  },
+                  {
+                    "variant_ref": "E6-V3",
+                    "rewrite_en": "For instance, a convenience store clerk must communicate with customers of all ages and backgrounds every day.",
+                    "translation_zh": "例如，便利商店店員每天必須與各年齡層、各種背景的顧客溝通。",
+                    "teaching_point_zh": "用 customers of all ages and backgrounds 取代 many different customers，把「不同」具體化，並用 communicate with 取代 talking to，語氣更正式。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "舉例說明論點、描述顧客群",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E7",
+                "source_quote": "Of course, students should not work too many hours, or their grades may go down.",
+                "why_selected_zh": "這是讓步句，但 work too many hours 和 grades may go down 都偏口語、籠統，值得示範更精準的搭配詞與句型。",
+                "variants": [
+                  {
+                    "variant_ref": "E7-V1",
+                    "rewrite_en": "Of course, students should not work excessive hours, or their academic performance may suffer.",
+                    "translation_zh": "當然，學生不應工作過多時數，否則學業表現可能受損。",
+                    "teaching_point_zh": "用 work excessive hours 和 academic performance may suffer 兩個進階搭配詞取代 too many hours 和 grades may go down，語氣更正式、更精準。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文讓步、提醒可能的負面後果",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V2",
+                    "rewrite_en": "Of course, students should not take on too many working hours, or their grades may suffer as a result.",
+                    "translation_zh": "當然，學生不應承擔過多工時，否則成績可能因此受損。",
+                    "teaching_point_zh": "用 take on too many working hours 取代 work too many hours，並用 suffer as a result 取代 go down，表達更道地。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文讓步、提醒負面後果",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V3",
+                    "rewrite_en": "Of course, if students work too many hours, their grades may suffer.",
+                    "translation_zh": "當然，如果學生工作時數過多，成績可能受損。",
+                    "teaching_point_zh": "把 or 的並列句改成 if 條件句，因果關係更清楚，也避免 or 在正式寫作中略顯口語。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B1",
+                    "usage_context_zh": "議論文讓步、說明條件與後果",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E8",
+                "source_quote": "As long as they can balance work and study, a part-time job is a valuable experience.",
+                "why_selected_zh": "這是結論句，balance work and study 是學測作文高頻搭配，但整句偏平淡，值得示範如何用進階句型收尾。",
+                "variants": [
+                  {
+                    "variant_ref": "E8-V1",
+                    "rewrite_en": "As long as they strike a balance between work and study, a part-time job can be a rewarding experience.",
+                    "translation_zh": "只要他們能在工作與學業之間取得平衡，打工可以是一段有收穫的經驗。",
+                    "teaching_point_zh": "用 strike a balance between A and B 這個高頻進階搭配詞取代 balance A and B，並用 rewarding 取代 valuable，語氣更有溫度。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "結論句、強調條件與正面結果",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E8-V2",
+                    "rewrite_en": "Only by striking a balance between work and study can students turn a part-time job into a truly valuable experience.",
+                    "translation_zh": "唯有在工作與學業之間取得平衡，學生才能把打工變成真正寶貴的經驗。",
+                    "teaching_point_zh": "用 Only by + V-ing ... can ... 的倒裝句型收尾，強調條件，是學測作文結論段的高分句型。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "C1",
+                    "usage_context_zh": "結論句、強調必要條件",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E8-V3",
+                    "rewrite_en": "As long as they keep work and study in balance, a part-time job is well worth the effort.",
+                    "translation_zh": "只要他們讓工作與學業保持平衡，打工就很值得付出。",
+                    "teaching_point_zh": "用 keep A and B in balance 和 be well worth the effort 兩個道地表達取代 balance 和 valuable experience，結論更有力。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "結論句、表達值得",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              }
+            ],
+            "learnables": [
+              {
+                "learnable_ref": "L1",
+                "kind": "COLLOCATION",
+                "text_en": "an increasing number of",
+                "meaning_zh": "越來越多……",
+                "example_en": "An increasing number of people are choosing to work from home.",
+                "source_variant_refs": [
+                  "E1-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L2",
+                "kind": "COLLOCATION",
+                "text_en": "become increasingly common among",
+                "meaning_zh": "在……之間變得越來越普遍",
+                "example_en": "Online shopping has become increasingly common among teenagers.",
+                "source_variant_refs": [
+                  "E1-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L3",
+                "kind": "PATTERN",
+                "text_en": "it is not uncommon to ...",
+                "meaning_zh": "……並不罕見",
+                "example_en": "It is not uncommon to see students using smartphones in class.",
+                "source_variant_refs": [
+                  "E1-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L4",
+                "kind": "PATTERN",
+                "text_en": "While ..., I believe ...",
+                "meaning_zh": "雖然……，但我相信……",
+                "example_en": "While some people prefer city life, I believe living in the countryside is healthier.",
+                "source_variant_refs": [
+                  "E2-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L5",
+                "kind": "PHRASE",
+                "text_en": "dismiss ... as ...",
+                "meaning_zh": "把……貶為／斥為……",
+                "example_en": "Many people dismiss video games as a waste of time.",
+                "source_variant_refs": [
+                  "E2-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L6",
+                "kind": "PATTERN",
+                "text_en": "not ... but ...",
+                "meaning_zh": "不是……而是……",
+                "example_en": "Success is not a matter of luck but a result of hard work.",
+                "source_variant_refs": [
+                  "E2-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L7",
+                "kind": "COLLOCATION",
+                "text_en": "equip sb. with sth.",
+                "meaning_zh": "使某人具備某能力／裝備",
+                "example_en": "The course equips students with practical skills for the workplace.",
+                "source_variant_refs": [
+                  "E3-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L8",
+                "kind": "PATTERN",
+                "text_en": "Having + p.p. ...",
+                "meaning_zh": "做過……之後（分詞構句）",
+                "example_en": "Having finished his homework, he went out to play basketball.",
+                "source_variant_refs": [
+                  "E4-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L9",
+                "kind": "PATTERN",
+                "text_en": "Only when ... do they ...",
+                "meaning_zh": "唯有……時，他們才……（倒裝）",
+                "example_en": "Only when we lose something do we realize how precious it was.",
+                "source_variant_refs": [
+                  "E4-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L10",
+                "kind": "PHRASE",
+                "text_en": "which in turn",
+                "meaning_zh": "進而、反過來",
+                "example_en": "Regular exercise reduces stress, which in turn improves sleep quality.",
+                "source_variant_refs": [
+                  "E4-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L11",
+                "kind": "COLLOCATION",
+                "text_en": "develop strong interpersonal skills",
+                "meaning_zh": "培養良好的人際技巧",
+                "example_en": "Team sports help children develop strong interpersonal skills.",
+                "source_variant_refs": [
+                  "E5-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L12",
+                "kind": "COLLOCATION",
+                "text_en": "deal with all kinds of ...",
+                "meaning_zh": "應付各式各樣的……",
+                "example_en": "Teachers have to deal with all kinds of problems every day.",
+                "source_variant_refs": [
+                  "E6-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L13",
+                "kind": "COLLOCATION",
+                "text_en": "academic performance may suffer",
+                "meaning_zh": "學業表現可能受損",
+                "example_en": "Without enough sleep, students' academic performance may suffer.",
+                "source_variant_refs": [
+                  "E7-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L14",
+                "kind": "COLLOCATION",
+                "text_en": "strike a balance between ... and ...",
+                "meaning_zh": "在……與……之間取得平衡",
+                "example_en": "It is important to strike a balance between exercise and rest.",
+                "source_variant_refs": [
+                  "E8-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L15",
+                "kind": "PATTERN",
+                "text_en": "Only by ... can ...",
+                "meaning_zh": "唯有透過……才能……（倒裝）",
+                "example_en": "Only by working together can we solve this problem.",
+                "source_variant_refs": [
+                  "E8-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L16",
+                "kind": "PHRASE",
+                "text_en": "be well worth the effort",
+                "meaning_zh": "很值得付出",
+                "example_en": "Learning a second language is well worth the effort.",
+                "source_variant_refs": [
+                  "E8-V3"
+                ]
+              }
+            ],
+            "notes_for_teacher_zh": "這位 B1 學生的結構清楚、論點完整，最值得練的是「把籠統的動詞與搭配詞換成更精準的表達」（如 improve → sharpen、balance → strike a balance between），以及「用分詞構句、倒裝句和讓步句型重整流水句」。建議下次寫作時，每個論點至少補一個具體例子或後果說明，並在結論段用一個進階句型收尾。"
+          },
+          "issues": [
+            {
+              "kind": "LEARNABLE_NOT_IN_SOURCE",
+              "path": "learnables[7].text_en",
+              "detail": "「Having + p.p. ...」沒有出現在它宣稱的來源改寫中"
+            }
+          ],
+          "promptTokens": 7885,
+          "completionTokens": 5348
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "VALIDATION: 驗證失敗（1 項）",
+      "finalIssues": [
+        {
+          "kind": "LEARNABLE_NOT_IN_SOURCE",
+          "path": "learnables[7].text_en",
+          "detail": "「Having + p.p. ...」沒有出現在它宣稱的來源改寫中"
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "band": "MID",
+      "title": "A Letter to My Future Self",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 36628,
+          "valid": false,
+          "issueKinds": [
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "raw": {
+            "schema_version": "expr-v1",
+            "items": [
+              {
+                "item_ref": "E1",
+                "source_quote": "I wonder if you have become an engineer like I dream now.",
+                "why_selected_zh": "「like I dream now」是典型的中式英文，介系詞 like 後面接子句不自然；而且「dream」當動詞在這裡搭配不完整。這句是書信開頭表達期待的核心句，值得升級成道地的假設語氣與搭配詞。",
+                "variants": [
+                  {
+                    "variant_ref": "E1-V1",
+                    "rewrite_en": "I wonder whether you have become the engineer you once dreamed of becoming.",
+                    "translation_zh": "我想知道你是否已經成為你當年夢想成為的工程師。",
+                    "teaching_point_zh": "把「like I dream now」改成關係子句「you once dreamed of becoming」，用 dream of becoming 這個正確搭配，並用 once 點出「當年的夢想」，比原句自然道地。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B1",
+                    "usage_context_zh": "書信或日記開頭，向未來的自己確認是否實現夢想。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V2",
+                    "rewrite_en": "I wonder if you have fulfilled your dream of becoming an engineer.",
+                    "translation_zh": "我想知道你是否已經實現了成為工程師的夢想。",
+                    "teaching_point_zh": "用 fulfill one's dream of + V-ing 這個高頻搭配取代「like I dream」，把「夢想」名詞化，句子更精準、更像母語人士的寫法。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "談論夢想、目標是否達成時。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V3",
+                    "rewrite_en": "Have you become the engineer I am working so hard to be?",
+                    "translation_zh": "你已經成為我現在這麼努力想成為的工程師了嗎？",
+                    "teaching_point_zh": "改成直接問句，並用「I am working so hard to be」把現在的努力和未來的自己連起來，呼應下一句準備學測的內容，銜接更緊密。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "書信開頭用問句拉近與未來自己的距離。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E2",
+                "source_quote": "Right now I am preparing for the GSAT, and every day is full of tests and homework.",
+                "why_selected_zh": "「every day is full of」意思對但很平淡，是學測作文描述生活壓力時最常出現的籠統寫法。這句是全文背景句，升級後能立刻提升整段的質感。",
+                "variants": [
+                  {
+                    "variant_ref": "E2-V1",
+                    "rewrite_en": "Right now I am preparing for the GSAT, and my days are packed with tests and homework.",
+                    "translation_zh": "現在我正在準備學測，每天都被考試和作業塞滿。",
+                    "teaching_point_zh": "用 be packed with 取代 be full of，更有「塞滿、排得密密麻麻」的畫面感，是描述忙碌生活的道地搭配。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B1",
+                    "usage_context_zh": "描述課業或工作繁忙的日常。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E2-V2",
+                    "rewrite_en": "Right now, as I prepare for the GSAT, my days are filled with one test after another and endless homework.",
+                    "translation_zh": "現在，在我準備學測的同時，我的日子被一場接一場的考試和無止盡的作業填滿。",
+                    "teaching_point_zh": "用 as I prepare for 把兩個短句合併，再用 one test after another 和 endless 具體化「很多考試和作業」，比 full of 更有畫面。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "描述重複而繁重的日常。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E2-V3",
+                    "rewrite_en": "Right now I am preparing for the GSAT, and tests and homework seem to pile up every single day.",
+                    "translation_zh": "現在我正在準備學測，考試和作業似乎每天都堆積起來。",
+                    "teaching_point_zh": "用 pile up 這個動詞片語取代靜態的 be full of，把「作業堆積」的動態畫面寫出來，句型也從主詞＋be動詞改成主詞＋動詞，更有力。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "描述壓力或工作量不斷累積。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E3",
+                "source_quote": "Sometimes I feel stressed and want to give up, but I keep telling myself that all the hard work will be worth it.",
+                "why_selected_zh": "這句是全文最有情感的一句，但「feel stressed and want to give up」兩個短句並列略顯平淡；「keep telling myself」可以升級成更有畫面的表達。這是學測作文談挫折與堅持時必用的句型。",
+                "variants": [
+                  {
+                    "variant_ref": "E3-V1",
+                    "rewrite_en": "Sometimes stress makes me want to give up, but I keep reminding myself that all the hard work will pay off.",
+                    "translation_zh": "有時候壓力讓我想放棄，但我一直提醒自己，所有的努力都會有回報。",
+                    "teaching_point_zh": "用「stress makes me want to give up」把「感到壓力」和「想放棄」的因果關係寫清楚；並用 pay off 取代 be worth it，是「努力有回報」更道地的說法。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B1",
+                    "usage_context_zh": "描述面對挫折時自我鼓勵。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V2",
+                    "rewrite_en": "There are times when I feel overwhelmed and want to give up, but I keep telling myself that all the hard work will eventually pay off.",
+                    "translation_zh": "有些時候我感到不堪負荷、想放棄，但我一直告訴自己，所有的努力最終都會有回報。",
+                    "teaching_point_zh": "用 There are times when ... 取代 Sometimes，句型更有層次；overwhelmed 比 stressed 更能表達「被壓得喘不過氣」的程度。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "描述情緒起伏、低潮時刻。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V3",
+                    "rewrite_en": "Sometimes I feel stressed and want to give up, but I keep telling myself that all the hard work will be worth it in the end.",
+                    "translation_zh": "有時候我感到壓力、想放棄，但我一直告訴自己，所有的努力最後都會值得。",
+                    "teaching_point_zh": "原句已經不錯，這裡只加上 in the end 點出「最終」的時間感，讓「現在辛苦、未來值得」的對比更清楚，是收尾時很實用的小升級。",
+                    "upgrade_type": "RHETORICAL",
+                    "level": "B1",
+                    "usage_context_zh": "在句尾強調時間對比、加強說服力。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E4",
+                "source_quote": "I hope you still remember the promises we made.",
+                "why_selected_zh": "這句是第二段的開頭，功能是「承接上文、開啟下文」，但「I hope you still remember」太平淡，沒有把「當年立下的承諾」和「現在的提醒」之間的關係點出來。",
+                "variants": [
+                  {
+                    "variant_ref": "E4-V1",
+                    "rewrite_en": "I hope the promises we made back then still mean something to you.",
+                    "translation_zh": "我希望我們當年立下的承諾對你來說仍然有意義。",
+                    "teaching_point_zh": "用 mean something to you 取代 remember，把「記得」升級成「仍然重視」，語氣更溫暖，也更能帶出下一句的提醒。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "書信中用來承接承諾、提醒對方。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "原句只說「記得」，改寫多了「仍然重視、有意義」的意味。"
+                  },
+                  {
+                    "variant_ref": "E4-V2",
+                    "rewrite_en": "I hope you have kept the promises we made to each other.",
+                    "translation_zh": "我希望你一直遵守著我們彼此立下的承諾。",
+                    "teaching_point_zh": "用 keep a promise 這個正確搭配取代 remember，並加上 to each other 強調是「彼此」的約定，語氣更親密。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B1",
+                    "usage_context_zh": "提醒對方遵守約定時。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "原句是「記得」，改寫是「遵守」，動作的強度不同。"
+                  },
+                  {
+                    "variant_ref": "E4-V3",
+                    "rewrite_en": "I hope you still remember the promises we made — and that you have kept them.",
+                    "translation_zh": "我希望你還記得我們立下的承諾——而且你一直遵守著它們。",
+                    "teaching_point_zh": "用破折號補上「and that you have kept them」，把「記得」推進到「做到」，讓第二段的提醒更有力，也自然引出後面的三個 Please。",
+                    "upgrade_type": "COHERENCE",
+                    "level": "B2",
+                    "usage_context_zh": "段落開頭承接上文並預告下文。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "原句只提到「記得」，改寫多加了「有做到」這一層，並為後面的提醒鋪路。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E5",
+                "source_quote": "Please keep exercising, because you always say you are too busy.",
+                "why_selected_zh": "「keep exercising」和「you always say you are too busy」都是很口語、很平淡的寫法。這句是「提醒未來自己」的典型句型，學測作文談健康、習慣時常用，值得升級成更有說服力的表達。",
+                "variants": [
+                  {
+                    "variant_ref": "E5-V1",
+                    "rewrite_en": "Please keep exercising, even though you always say you are too busy.",
+                    "translation_zh": "請繼續運動，即使你總是說自己太忙。",
+                    "teaching_point_zh": "把 because 改成 even though，從「因為你忙」轉成「即使你忙也要運動」，邏輯更合理，也更能表達「提醒」的語氣。",
+                    "upgrade_type": "COHERENCE",
+                    "level": "B1",
+                    "usage_context_zh": "提醒別人克服藉口、堅持習慣。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "原句用 because 說明原因，改寫用 even though 表達讓步，邏輯關係改變。"
+                  },
+                  {
+                    "variant_ref": "E5-V2",
+                    "rewrite_en": "Please keep exercising, even if you always claim that you are too busy.",
+                    "translation_zh": "請繼續運動，即使你總是聲稱自己太忙。",
+                    "teaching_point_zh": "用 claim 取代 say，帶出「嘴上說忙」的意味，比 say 更精準；even if 也讓語氣從解釋變成勸告。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "勸告別人不要拿藉口當理由。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "claim 帶有「聲稱、未必是事實」的語氣，原句的 say 是中性的。"
+                  },
+                  {
+                    "variant_ref": "E5-V3",
+                    "rewrite_en": "Please keep exercising; don't let being busy become your excuse.",
+                    "translation_zh": "請繼續運動；別讓忙碌成為你的藉口。",
+                    "teaching_point_zh": "把 because 子句改成分號後的祈使句「don't let ... become your excuse」，句型更有力，也把「忙」從原因變成「藉口」，說服力更強。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "用祈使句加強勸告的語氣。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "原句只是陳述「你總說自己忙」，改寫多了「不要拿忙碌當藉口」的勸告。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E6",
+                "source_quote": "Please call Mom and Dad more often, because they are getting older.",
+                "why_selected_zh": "「they are getting older」意思對但很籠統，沒有把「為什麼要常打電話」說清楚。這句是學測作文談家人、孝順時的高頻句型，值得示範如何把理由說得更具體。",
+                "variants": [
+                  {
+                    "variant_ref": "E6-V1",
+                    "rewrite_en": "Please call Mom and Dad more often, because they are getting older and need to hear your voice.",
+                    "translation_zh": "請更常打電話給爸媽，因為他們年紀漸長，需要聽到你的聲音。",
+                    "teaching_point_zh": "在「getting older」後面補上「need to hear your voice」，把籠統的理由具體化，讓「常打電話」的意義更具體、更有溫度。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B1",
+                    "usage_context_zh": "說明關心家人的具體理由。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "原句只說「他們年紀漸長」，改寫多加了「需要聽到你的聲音」這個理由。"
+                  },
+                  {
+                    "variant_ref": "E6-V2",
+                    "rewrite_en": "Please call Mom and Dad more often; they are getting older, and time with them is precious.",
+                    "translation_zh": "請更常打電話給爸媽；他們年紀漸長，而與他們相處的時間很珍貴。",
+                    "teaching_point_zh": "用分號取代 because，並補上「time with them is precious」，把理由從「年紀大」提升到「時間珍貴」，語氣更有感。",
+                    "upgrade_type": "RHETORICAL",
+                    "level": "B2",
+                    "usage_context_zh": "談親情、珍惜時間時。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "改寫多加了「與他們相處的時間很珍貴」這一層意思。"
+                  },
+                  {
+                    "variant_ref": "E6-V3",
+                    "rewrite_en": "Please call Mom and Dad more often, because they are getting older and would love to hear from you.",
+                    "translation_zh": "請更常打電話給爸媽，因為他們年紀漸長，而且會很希望接到你的電話。",
+                    "teaching_point_zh": "用 would love to hear from you 這個道地片語取代籠統的敘述，既保留原意，又讓理由更貼近父母的心情。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "表達對家人的關心與體貼。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "改寫多加了「他們會很希望接到你的電話」這個理由。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E7",
+                "source_quote": "Most importantly, I hope you are doing something you really love, not just something that makes money.",
+                "why_selected_zh": "這句是全文的收尾重點，用「not just ...」做對比很好，但「something you really love」和「something that makes money」重複了兩次 something，句型略顯鬆散。這是學測作文表達價值觀時的高頻句型，值得升級。",
+                "variants": [
+                  {
+                    "variant_ref": "E7-V1",
+                    "rewrite_en": "Most importantly, I hope you are doing something you really love rather than something that merely makes money.",
+                    "translation_zh": "最重要的是，我希望你做的是你真正熱愛的事，而不只是賺錢的事。",
+                    "teaching_point_zh": "用 rather than 取代 not just，並加上 merely 強調「只是」，對比更清楚，語氣也更堅定。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "表達價值選擇、對比兩種做法。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V2",
+                    "rewrite_en": "Most importantly, I hope you are doing something you really love, not just something that pays the bills.",
+                    "translation_zh": "最重要的是，我希望你做的是你真正熱愛的事，而不只是能付帳單的事。",
+                    "teaching_point_zh": "用 pay the bills 這個道地片語取代 makes money，把「賺錢」說得更具體、更有生活感，是母語人士常用的說法。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "談工作與興趣的取捨。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V3",
+                    "rewrite_en": "Most importantly, I hope you are doing something you really love, not just something that makes money — because a job you love is worth more than a paycheck.",
+                    "translation_zh": "最重要的是，我希望你做的是你真正熱愛的事，而不只是賺錢的事——因為一份你熱愛的工作，比一張薪水支票更有價值。",
+                    "teaching_point_zh": "用破折號補上「a job you love is worth more than a paycheck」，把原本只有結論的句子發展成「結論＋理由」，論述更完整。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B2",
+                    "usage_context_zh": "在段落結尾補上理由，強化論點。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "改寫多加了「熱愛的工作比薪水更有價值」這個理由。"
+                  }
+                ]
+              }
+            ],
+            "learnables": [
+              {
+                "learnable_ref": "L1",
+                "kind": "COLLOCATION",
+                "text_en": "fulfill one's dream of ...",
+                "meaning_zh": "實現……的夢想",
+                "example_en": "She worked hard for years to fulfill her dream of becoming a doctor.",
+                "source_variant_refs": [
+                  "E1-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L2",
+                "kind": "COLLOCATION",
+                "text_en": "be packed with",
+                "meaning_zh": "塞滿、排滿……",
+                "example_en": "The week before the festival was packed with rehearsals and meetings.",
+                "source_variant_refs": [
+                  "E2-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L3",
+                "kind": "PHRASE",
+                "text_en": "one ... after another",
+                "meaning_zh": "一個接一個的……",
+                "example_en": "We faced one problem after another during the project.",
+                "source_variant_refs": [
+                  "E2-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L4",
+                "kind": "PHRASE",
+                "text_en": "pile up",
+                "meaning_zh": "堆積、累積",
+                "example_en": "If you ignore your problems, they will only pile up.",
+                "source_variant_refs": [
+                  "E2-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L5",
+                "kind": "PHRASE",
+                "text_en": "pay off",
+                "meaning_zh": "（努力）有回報、值得",
+                "example_en": "All those late nights finally paid off when she passed the exam.",
+                "source_variant_refs": [
+                  "E3-V1",
+                  "E3-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L6",
+                "kind": "PATTERN",
+                "text_en": "There are times when ...",
+                "meaning_zh": "有些時候……",
+                "example_en": "There are times when silence says more than words.",
+                "source_variant_refs": [
+                  "E3-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L7",
+                "kind": "COLLOCATION",
+                "text_en": "keep a promise",
+                "meaning_zh": "遵守承諾",
+                "example_en": "He always keeps his promises, so you can trust him.",
+                "source_variant_refs": [
+                  "E4-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L8",
+                "kind": "PHRASE",
+                "text_en": "hear from ...",
+                "meaning_zh": "接到……的消息、電話",
+                "example_en": "I was so glad to hear from my old friend after all these years.",
+                "source_variant_refs": [
+                  "E6-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L9",
+                "kind": "PHRASE",
+                "text_en": "pay the bills",
+                "meaning_zh": "付帳單、賺錢維生",
+                "example_en": "Many young people take a part-time job just to pay the bills.",
+                "source_variant_refs": [
+                  "E7-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L10",
+                "kind": "PATTERN",
+                "text_en": "rather than ...",
+                "meaning_zh": "而不是……",
+                "example_en": "We should solve the problem rather than complain about it.",
+                "source_variant_refs": [
+                  "E7-V1"
+                ]
+              }
+            ],
+            "notes_for_teacher_zh": "這位學生句子結構基本正確、情感真摯，但表達偏口語、籠統（full of、feel stressed、getting older），且理由常只有一句結論。最值得練的方向是：把籠統的形容詞換成有畫面的搭配詞（be packed with、pile up、pay off），並在結論後補一句理由或具體說明，讓論述更完整。另外，書信體的開頭與承接句（I wonder if ...、I hope ...）可以升級成更道地的句型，這在學測作文的書信題型中很實用。"
+          },
+          "issues": [
+            {
+              "kind": "LEARNABLE_NOT_IN_SOURCE",
+              "path": "learnables[6].text_en",
+              "detail": "「keep a promise」沒有出現在它宣稱的來源改寫中"
+            }
+          ],
+          "promptTokens": 2427,
+          "completionTokens": 5706
+        },
+        {
+          "attempt": 2,
+          "latencyMs": 21383,
+          "valid": false,
+          "issueKinds": [
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "raw": {
+            "schema_version": "expr-v1",
+            "items": [
+              {
+                "item_ref": "E1",
+                "source_quote": "I wonder if you have become an engineer like I dream now.",
+                "why_selected_zh": "「like I dream now」是典型的中式英文，介系詞 like 後面接子句不自然；而且「dream」當動詞在這裡搭配不完整。這句是書信開頭表達期待的核心句，值得升級成道地的假設語氣與搭配詞。",
+                "variants": [
+                  {
+                    "variant_ref": "E1-V1",
+                    "rewrite_en": "I wonder whether you have become the engineer you once dreamed of becoming.",
+                    "translation_zh": "我想知道你是否已經成為你當年夢想成為的工程師。",
+                    "teaching_point_zh": "把「like I dream now」改成關係子句「you once dreamed of becoming」，用 dream of becoming 這個正確搭配，並用 once 點出「當年的夢想」，比原句自然道地。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B1",
+                    "usage_context_zh": "書信或日記開頭，向未來的自己確認是否實現夢想。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V2",
+                    "rewrite_en": "I wonder if you have fulfilled your dream of becoming an engineer.",
+                    "translation_zh": "我想知道你是否已經實現了成為工程師的夢想。",
+                    "teaching_point_zh": "用 fulfill one's dream of + V-ing 這個高頻搭配取代「like I dream」，把「夢想」名詞化，句子更精準、更像母語人士的寫法。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "談論夢想、目標是否達成時。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V3",
+                    "rewrite_en": "Have you become the engineer I am working so hard to be?",
+                    "translation_zh": "你已經成為我現在這麼努力想成為的工程師了嗎？",
+                    "teaching_point_zh": "改成直接問句，並用「I am working so hard to be」把現在的努力和未來的自己連起來，呼應下一句準備學測的內容，銜接更緊密。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "書信開頭用問句拉近與未來自己的距離。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E2",
+                "source_quote": "Right now I am preparing for the GSAT, and every day is full of tests and homework.",
+                "why_selected_zh": "「every day is full of」意思對但很平淡，是學測作文描述生活壓力時最常出現的籠統寫法。這句是全文背景句，升級後能立刻提升整段的質感。",
+                "variants": [
+                  {
+                    "variant_ref": "E2-V1",
+                    "rewrite_en": "Right now I am preparing for the GSAT, and my days are packed with tests and homework.",
+                    "translation_zh": "現在我正在準備學測，每天都被考試和作業塞滿。",
+                    "teaching_point_zh": "用 be packed with 取代 be full of，更有「塞滿、排得密密麻麻」的畫面感，是描述忙碌生活的道地搭配。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B1",
+                    "usage_context_zh": "描述課業或工作繁忙的日常。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E2-V2",
+                    "rewrite_en": "Right now, as I prepare for the GSAT, my days are filled with one test after another and endless homework.",
+                    "translation_zh": "現在，在我準備學測的同時，我的日子被一場接一場的考試和無止盡的作業填滿。",
+                    "teaching_point_zh": "用 as I prepare for 把兩個短句合併，再用 one test after another 和 endless 具體化「很多考試和作業」，比 full of 更有畫面。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "描述重複而繁重的日常。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E2-V3",
+                    "rewrite_en": "Right now I am preparing for the GSAT, and tests and homework seem to pile up every single day.",
+                    "translation_zh": "現在我正在準備學測，考試和作業似乎每天都堆積起來。",
+                    "teaching_point_zh": "用 pile up 這個動詞片語取代靜態的 be full of，把「作業堆積」的動態畫面寫出來，句型也從主詞＋be動詞改成主詞＋動詞，更有力。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "描述壓力或工作量不斷累積。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E3",
+                "source_quote": "Sometimes I feel stressed and want to give up, but I keep telling myself that all the hard work will be worth it.",
+                "why_selected_zh": "這句是全文最有情感的一句，但「feel stressed and want to give up」兩個短句並列略顯平淡；「keep telling myself」可以升級成更有畫面的表達。這是學測作文談挫折與堅持時必用的句型。",
+                "variants": [
+                  {
+                    "variant_ref": "E3-V1",
+                    "rewrite_en": "Sometimes stress makes me want to give up, but I keep reminding myself that all the hard work will pay off.",
+                    "translation_zh": "有時候壓力讓我想放棄，但我一直提醒自己，所有的努力都會有回報。",
+                    "teaching_point_zh": "用「stress makes me want to give up」把「感到壓力」和「想放棄」的因果關係寫清楚；並用 pay off 取代 be worth it，是「努力有回報」更道地的說法。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B1",
+                    "usage_context_zh": "描述面對挫折時自我鼓勵。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V2",
+                    "rewrite_en": "There are times when I feel overwhelmed and want to give up, but I keep telling myself that all the hard work will eventually pay off.",
+                    "translation_zh": "有些時候我感到不堪負荷、想放棄，但我一直告訴自己，所有的努力最終都會有回報。",
+                    "teaching_point_zh": "用 There are times when ... 取代 Sometimes，句型更有層次；overwhelmed 比 stressed 更能表達「被壓得喘不過氣」的程度。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "描述情緒起伏、低潮時刻。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V3",
+                    "rewrite_en": "Sometimes I feel stressed and want to give up, but I keep telling myself that all the hard work will be worth it in the end.",
+                    "translation_zh": "有時候我感到壓力、想放棄，但我一直告訴自己，所有的努力最後都會值得。",
+                    "teaching_point_zh": "原句已經不錯，這裡只加上 in the end 點出「最終」的時間感，讓「現在辛苦、未來值得」的對比更清楚，是收尾時很實用的小升級。",
+                    "upgrade_type": "RHETORICAL",
+                    "level": "B1",
+                    "usage_context_zh": "在句尾強調時間對比、加強說服力。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E4",
+                "source_quote": "I hope you still remember the promises we made.",
+                "why_selected_zh": "這句是第二段的開頭，功能是「承接上文、開啟下文」，但「I hope you still remember」太平淡，沒有把「當年立下的承諾」和「現在的提醒」之間的關係點出來。",
+                "variants": [
+                  {
+                    "variant_ref": "E4-V1",
+                    "rewrite_en": "I hope the promises we made back then still mean something to you.",
+                    "translation_zh": "我希望我們當年立下的承諾對你來說仍然有意義。",
+                    "teaching_point_zh": "用 mean something to you 取代 remember，把「記得」升級成「仍然重視」，語氣更溫暖，也更能帶出下一句的提醒。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "書信中用來承接承諾、提醒對方。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "原句只說「記得」，改寫多了「仍然重視、有意義」的意味。"
+                  },
+                  {
+                    "variant_ref": "E4-V2",
+                    "rewrite_en": "I hope you have kept the promises we made to each other.",
+                    "translation_zh": "我希望你一直遵守著我們彼此立下的承諾。",
+                    "teaching_point_zh": "用 keep a promise 這個正確搭配取代 remember，並加上 to each other 強調是「彼此」的約定，語氣更親密。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B1",
+                    "usage_context_zh": "提醒對方遵守約定時。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "原句是「記得」，改寫是「遵守」，動作的強度不同。"
+                  },
+                  {
+                    "variant_ref": "E4-V3",
+                    "rewrite_en": "I hope you still remember the promises we made — and that you have kept them.",
+                    "translation_zh": "我希望你還記得我們立下的承諾——而且你一直遵守著它們。",
+                    "teaching_point_zh": "用破折號補上「and that you have kept them」，把「記得」推進到「做到」，讓第二段的提醒更有力，也自然引出後面的三個 Please。",
+                    "upgrade_type": "COHERENCE",
+                    "level": "B2",
+                    "usage_context_zh": "段落開頭承接上文並預告下文。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "原句只提到「記得」，改寫多加了「有做到」這一層，並為後面的提醒鋪路。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E5",
+                "source_quote": "Please keep exercising, because you always say you are too busy.",
+                "why_selected_zh": "「keep exercising」和「you always say you are too busy」都是很口語、很平淡的寫法。這句是「提醒未來自己」的典型句型，學測作文談健康、習慣時常用，值得升級成更有說服力的表達。",
+                "variants": [
+                  {
+                    "variant_ref": "E5-V1",
+                    "rewrite_en": "Please keep exercising, even though you always say you are too busy.",
+                    "translation_zh": "請繼續運動，即使你總是說自己太忙。",
+                    "teaching_point_zh": "把 because 改成 even though，從「因為你忙」轉成「即使你忙也要運動」，邏輯更合理，也更能表達「提醒」的語氣。",
+                    "upgrade_type": "COHERENCE",
+                    "level": "B1",
+                    "usage_context_zh": "提醒別人克服藉口、堅持習慣。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "原句用 because 說明原因，改寫用 even though 表達讓步，邏輯關係改變。"
+                  },
+                  {
+                    "variant_ref": "E5-V2",
+                    "rewrite_en": "Please keep exercising, even if you always claim that you are too busy.",
+                    "translation_zh": "請繼續運動，即使你總是聲稱自己太忙。",
+                    "teaching_point_zh": "用 claim 取代 say，帶出「嘴上說忙」的意味，比 say 更精準；even if 也讓語氣從解釋變成勸告。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "勸告別人不要拿藉口當理由。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "claim 帶有「聲稱、未必是事實」的語氣，原句的 say 是中性的。"
+                  },
+                  {
+                    "variant_ref": "E5-V3",
+                    "rewrite_en": "Please keep exercising; don't let being busy become your excuse.",
+                    "translation_zh": "請繼續運動；別讓忙碌成為你的藉口。",
+                    "teaching_point_zh": "把 because 子句改成分號後的祈使句「don't let ... become your excuse」，句型更有力，也把「忙」從原因變成「藉口」，說服力更強。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "用祈使句加強勸告的語氣。",
+                    "preserves_meaning": false,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": "原句只是陳述「你總說自己忙」，改寫多了「不要拿忙碌當藉口」的勸告。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E6",
+                "source_quote": "Please call Mom and Dad more often, because they are getting older.",
+                "why_selected_zh": "「they are getting older」意思對但很籠統，沒有把「為什麼要常打電話」說清楚。這句是學測作文談家人、孝順時的高頻句型，值得示範如何把理由說得更具體。",
+                "variants": [
+                  {
+                    "variant_ref": "E6-V1",
+                    "rewrite_en": "Please call Mom and Dad more often, because they are getting older and need to hear your voice.",
+                    "translation_zh": "請更常打電話給爸媽，因為他們年紀漸長，需要聽到你的聲音。",
+                    "teaching_point_zh": "在「getting older」後面補上「need to hear your voice」，把籠統的理由具體化，讓「常打電話」的意義更具體、更有溫度。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B1",
+                    "usage_context_zh": "說明關心家人的具體理由。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "原句只說「他們年紀漸長」，改寫多加了「需要聽到你的聲音」這個理由。"
+                  },
+                  {
+                    "variant_ref": "E6-V2",
+                    "rewrite_en": "Please call Mom and Dad more often; they are getting older, and time with them is precious.",
+                    "translation_zh": "請更常打電話給爸媽；他們年紀漸長，而與他們相處的時間很珍貴。",
+                    "teaching_point_zh": "用分號取代 because，並補上「time with them is precious」，把理由從「年紀大」提升到「時間珍貴」，語氣更有感。",
+                    "upgrade_type": "RHETORICAL",
+                    "level": "B2",
+                    "usage_context_zh": "談親情、珍惜時間時。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "改寫多加了「與他們相處的時間很珍貴」這一層意思。"
+                  },
+                  {
+                    "variant_ref": "E6-V3",
+                    "rewrite_en": "Please call Mom and Dad more often, because they are getting older and would love to hear from you.",
+                    "translation_zh": "請更常打電話給爸媽，因為他們年紀漸長，而且會很希望接到你的電話。",
+                    "teaching_point_zh": "用 would love to hear from you 這個道地片語取代籠統的敘述，既保留原意，又讓理由更貼近父母的心情。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "表達對家人的關心與體貼。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "改寫多加了「他們會很希望接到你的電話」這個理由。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E7",
+                "source_quote": "Most importantly, I hope you are doing something you really love, not just something that makes money.",
+                "why_selected_zh": "這句是全文的收尾重點，用「not just ...」做對比很好，但「something you really love」和「something that makes money」重複了兩次 something，句型略顯鬆散。這是學測作文表達價值觀時的高頻句型，值得升級。",
+                "variants": [
+                  {
+                    "variant_ref": "E7-V1",
+                    "rewrite_en": "Most importantly, I hope you are doing something you really love rather than something that merely makes money.",
+                    "translation_zh": "最重要的是，我希望你做的是你真正熱愛的事，而不只是賺錢的事。",
+                    "teaching_point_zh": "用 rather than 取代 not just，並加上 merely 強調「只是」，對比更清楚，語氣也更堅定。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "表達價值選擇、對比兩種做法。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V2",
+                    "rewrite_en": "Most importantly, I hope you are doing something you really love, not just something that pays the bills.",
+                    "translation_zh": "最重要的是，我希望你做的是你真正熱愛的事，而不只是能付帳單的事。",
+                    "teaching_point_zh": "用 pay the bills 這個道地片語取代 makes money，把「賺錢」說得更具體、更有生活感，是母語人士常用的說法。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "談工作與興趣的取捨。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V3",
+                    "rewrite_en": "Most importantly, I hope you are doing something you really love, not just something that makes money — because a job you love is worth more than a paycheck.",
+                    "translation_zh": "最重要的是，我希望你做的是你真正熱愛的事，而不只是賺錢的事——因為一份你熱愛的工作，比一張薪水支票更有價值。",
+                    "teaching_point_zh": "用破折號補上「a job you love is worth more than a paycheck」，把原本只有結論的句子發展成「結論＋理由」，論述更完整。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B2",
+                    "usage_context_zh": "在段落結尾補上理由，強化論點。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "改寫多加了「熱愛的工作比薪水更有價值」這個理由。"
+                  }
+                ]
+              }
+            ],
+            "learnables": [
+              {
+                "learnable_ref": "L1",
+                "kind": "COLLOCATION",
+                "text_en": "fulfill one's dream of ...",
+                "meaning_zh": "實現……的夢想",
+                "example_en": "She worked hard for years to fulfill her dream of becoming a doctor.",
+                "source_variant_refs": [
+                  "E1-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L2",
+                "kind": "COLLOCATION",
+                "text_en": "be packed with",
+                "meaning_zh": "塞滿、排滿……",
+                "example_en": "The week before the festival was packed with rehearsals and meetings.",
+                "source_variant_refs": [
+                  "E2-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L3",
+                "kind": "PHRASE",
+                "text_en": "one ... after another",
+                "meaning_zh": "一個接一個的……",
+                "example_en": "We faced one problem after another during the project.",
+                "source_variant_refs": [
+                  "E2-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L4",
+                "kind": "PHRASE",
+                "text_en": "pile up",
+                "meaning_zh": "堆積、累積",
+                "example_en": "If you ignore your problems, they will only pile up.",
+                "source_variant_refs": [
+                  "E2-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L5",
+                "kind": "PHRASE",
+                "text_en": "pay off",
+                "meaning_zh": "（努力）有回報、值得",
+                "example_en": "All those late nights finally paid off when she passed the exam.",
+                "source_variant_refs": [
+                  "E3-V1",
+                  "E3-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L6",
+                "kind": "PATTERN",
+                "text_en": "There are times when ...",
+                "meaning_zh": "有些時候……",
+                "example_en": "There are times when silence says more than words.",
+                "source_variant_refs": [
+                  "E3-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L7",
+                "kind": "PHRASE",
+                "text_en": "keep a promise",
+                "meaning_zh": "遵守承諾",
+                "example_en": "He always keeps his promises, so you can trust him.",
+                "source_variant_refs": [
+                  "E4-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L8",
+                "kind": "PHRASE",
+                "text_en": "hear from ...",
+                "meaning_zh": "接到……的消息、電話",
+                "example_en": "I was so glad to hear from my old friend after all these years.",
+                "source_variant_refs": [
+                  "E6-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L9",
+                "kind": "PHRASE",
+                "text_en": "pay the bills",
+                "meaning_zh": "付帳單、賺錢維生",
+                "example_en": "Many young people take a part-time job just to pay the bills.",
+                "source_variant_refs": [
+                  "E7-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L10",
+                "kind": "PATTERN",
+                "text_en": "rather than ...",
+                "meaning_zh": "而不是……",
+                "example_en": "We should solve the problem rather than complain about it.",
+                "source_variant_refs": [
+                  "E7-V1"
+                ]
+              }
+            ],
+            "notes_for_teacher_zh": "這位學生句子結構基本正確、情感真摯，但表達偏口語、籠統（full of、feel stressed、getting older），且理由常只有一句結論。最值得練的方向是：把籠統的形容詞換成有畫面的搭配詞（be packed with、pile up、pay off），並在結論後補一句理由或具體說明，讓論述更完整。另外，書信體的開頭與承接句（I wonder if ...、I hope ...）可以升級成更道地的句型，這在學測作文的書信題型中很實用。"
+          },
+          "issues": [
+            {
+              "kind": "LEARNABLE_NOT_IN_SOURCE",
+              "path": "learnables[6].text_en",
+              "detail": "「keep a promise」沒有出現在它宣稱的來源改寫中"
+            }
+          ],
+          "promptTokens": 7290,
+          "completionTokens": 4755
+        }
+      ],
+      "status": "FAILED",
+      "failReason": "VALIDATION: 驗證失敗（1 項）",
+      "finalIssues": [
+        {
+          "kind": "LEARNABLE_NOT_IN_SOURCE",
+          "path": "learnables[6].text_en",
+          "detail": "「keep a promise」沒有出現在它宣稱的來源改寫中"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "band": "STRONG",
+      "title": "Artificial Intelligence in the Classroom",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 19514,
+          "valid": false,
+          "issueKinds": [
+            "QUOTE_NOT_IN_ESSAY",
+            "REWRITE_SAME_AS_SOURCE",
+            "LEARNABLE_NOT_IN_SOURCE"
+          ],
+          "raw": {
+            "schema_version": "expr-v1",
+            "items": [
+              {
+                "item_ref": "E1",
+                "source_quote": "students today have access to tools that previous generations could only imagine",
+                "why_selected_zh": "「have access to」是學測常見基本片語，但整句仍偏平鋪直敘；這句很適合示範如何用更精準的動詞片語、關係子句與對比結構，把「取得工具」寫得更有畫面。",
+                "variants": [
+                  {
+                    "variant_ref": "E1-V1",
+                    "rewrite_en": "students today have tools that previous generations could only dream of at their fingertips",
+                    "translation_zh": "今天的學生手邊就有前幾代人只能夢想得到的工具。",
+                    "teaching_point_zh": "把 have access to tools 改成 have tools ... at their fingertips，用具體畫面取代抽象片語，並以 dream of 取代 imagine，語氣更自然、更有對比感。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "科技、教育或生活變遷類作文中，描述現代人取得資源的便利。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V2",
+                    "rewrite_en": "tools that previous generations could only imagine are now within easy reach of today's students",
+                    "translation_zh": "前幾代人只能想像的工具，如今已是今天學生唾手可得的東西。",
+                    "teaching_point_zh": "把原句的主詞與關係子句倒過來，先強調 tools，再用 are now within easy reach of 收尾，句型更有層次，也避免一直用 students 當主詞。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文開頭描述科技普及或時代變化。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E1-V3",
+                    "rewrite_en": "today's students can lay their hands on tools that would have seemed like science fiction to previous generations",
+                    "translation_zh": "今天的學生能取得前幾代人眼中宛如科幻小說的工具。",
+                    "teaching_point_zh": "用 lay their hands on 取代 have access to，並以 would have seemed like science fiction 加強對比與畫面感；假設語氣也讓句子更高級。",
+                    "upgrade_type": "RHETORICAL",
+                    "level": "C1",
+                    "usage_context_zh": "需要生動描述科技進步、世代差異的段落。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E2",
+                "source_quote": "While some teachers worry that AI will make students lazy, I believe that, when used properly, it can be a a powerful learning partner.",
+                "why_selected_zh": "這是全文立場句，結構已經不錯，但 make students lazy 偏口語且籠統，learning partner 也可再具體化；很適合示範如何把「讓步＋立場」寫得更精準、更有說服力。",
+                "variants": [
+                  {
+                    "variant_ref": "E2-V1",
+                    "rewrite_en": "While some teachers worry that AI will breed complacency, I believe that, when used properly, it can be a powerful learning partner.",
+                    "translation_zh": "雖然有些老師擔心 AI 會養成學生的怠惰心態，但我相信，只要使用得當，它可以成為強大的學習夥伴。",
+                    "teaching_point_zh": "把 make students lazy 改成 breed complacency，用「養成自滿、怠惰」的搭配取代籠統的 lazy，語意更精準，也更符合議論文語域。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "C1",
+                    "usage_context_zh": "議論文開頭表明立場，先承認反方疑慮再提出主張。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E2-V2",
+                    "rewrite_en": "While some teachers worry that AI will foster dependence, I believe that, when used properly, it can serve as a powerful learning partner.",
+                    "translation_zh": "雖然有些老師擔心 AI 會助長依賴，但我相信，只要使用得當，它可以扮演強大的學習夥伴。",
+                    "teaching_point_zh": "用 foster dependence 取代 make students lazy，點出「依賴」這個更具體的問題；serve as 也比 be 更正式、更適合議論文。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "討論科技對學習習慣的影響，或表達對某項工具的正反立場。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E2-V3",
+                    "rewrite_en": "Some teachers worry that AI will make students lazy; I believe, however, that it can be a powerful learning partner when used properly.",
+                    "translation_zh": "有些老師擔心 AI 會讓學生變懶；然而我相信，只要使用得當，它可以成為強大的學習夥伴。",
+                    "teaching_point_zh": "把 While 引導的讓步子句改成兩個獨立句，並用 however 插入句中，讓立場轉折更清楚，也避免原句逗號過多、重心不清。",
+                    "upgrade_type": "COHERENCE",
+                    "level": "B2",
+                    "usage_context_zh": "需要在段落開頭清楚區分反方觀點與自己立場時。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E3",
+                "source_quote": "The greatest advantage of AI is that it offers personalized help.",
+                "why_selected_zh": "這是第二段的主題句，意思清楚但偏短、偏籠統；很適合教學生如何用更精準的動詞與名詞化，把主題句寫得更有份量。",
+                "variants": [
+                  {
+                    "variant_ref": "E3-V1",
+                    "rewrite_en": "The greatest advantage of AI lies in its ability to provide personalized support.",
+                    "translation_zh": "AI 最大的優勢在於它能提供個人化的協助。",
+                    "teaching_point_zh": "用 lies in its ability to 取代 is that it offers，句型更正式；personalized support 也比 personalized help 更常出現在教育與服務語境。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "B2",
+                    "usage_context_zh": "議論文段落主題句，說明某項科技或政策的優點。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E3-V2",
+                    "rewrite_en": "What makes AI most valuable is its capacity to tailor learning to each student's needs.",
+                    "translation_zh": "AI 最有價值的地方，是它能依每位學生的需求調整學習內容。",
+                    "teaching_point_zh": "用 What makes ... is ... 的分裂句強調重點，並以 tailor learning to each student's needs 具體說明 personalized help，讓主題句更有內容。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "C1",
+                    "usage_context_zh": "教育科技類作文中，具體說明個人化學習的好處。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "把籠統的 personalized help 具體化為「依每位學生需求調整學習」，多了說明，但沒有新增具體事實。"
+                  },
+                  {
+                    "variant_ref": "E3-V3",
+                    "rewrite_en": "AI's greatest strength is its ability to offer personalized help.",
+                    "translation_zh": "AI 最大的強項是能提供個人化協助。",
+                    "teaching_point_zh": "把 The greatest advantage of AI is that it offers 精簡為 AI's greatest strength is its ability to offer，減少子句、主詞更集中，句子更俐落。",
+                    "upgrade_type": "CONCISION",
+                    "level": "B2",
+                    "usage_context_zh": "需要精簡主題句、避免 that 子句過長時。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E4",
+                "source_quote": "In a class of forty students, a teacher cannot answer every question, but an AI tutor is available at any time and never loses patience.",
+                "why_selected_zh": "這句已用具體人數和對比支撐論點，是全文較好的句子；但「available at any time and never loses patience」仍可再升級，示範如何用分詞構句與更精準的對比句型。",
+                "variants": [
+                  {
+                    "variant_ref": "E4-V1",
+                    "rewrite_en": "In a class of forty students, a teacher cannot answer every question, whereas an AI tutor is available around the clock and never loses patience.",
+                    "translation_zh": "在四十人的班級裡，老師無法回答每個問題，而 AI 家教則全天候待命，而且從不失去耐心。",
+                    "teaching_point_zh": "用 whereas 取代 but，讓兩個對比子句的關係更正式；around the clock 是自然搭配，比 at any time 更有「全天候」的畫面。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "B2",
+                    "usage_context_zh": "比較人工服務與科技工具的效率或可用性。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E4-V2",
+                    "rewrite_en": "In a class of forty students, a teacher cannot answer every question, but an AI tutor, available at any time and never losing patience, can fill that gap.",
+                    "translation_zh": "在四十人的班級裡，老師無法回答每個問題，但隨時可用且從不失去耐心的 AI 家教能補上這個缺口。",
+                    "teaching_point_zh": "把兩個形容詞子句改成同位語式的分詞片語，並用 fill that gap 收尾，讓句子重心更清楚，也避免 and 連接兩個鬆散敘述。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "C1",
+                    "usage_context_zh": "描述某項工具如何補足人力不足或制度缺口。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E4-V3",
+                    "rewrite_en": "In a class of forty students, a teacher cannot answer every question; an AI tutor, by contrast, is available at any time and never loses patience.",
+                    "translation_zh": "在四十人的班級裡，老師無法回答每個問題；相較之下，AI 家教隨時可用，而且從不失去耐心。",
+                    "teaching_point_zh": "用分號和 by contrast 取代 but，讓兩個對比句的層次更分明，也提升段落內的銜接感。",
+                    "upgrade_type": "COHERENCE",
+                    "level": "B2",
+                    "usage_context_zh": "段落中需要清楚對比兩種對象的差異時。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E5",
+                "source_quote": "Nevertheless, there is a real danger that students will simply copy answers without thinking.",
+                "why_selected_zh": "這是第二段的轉折句，結構正確，但「there is a real danger that」和「simply copy answers without thinking」仍偏基本；很適合示範如何用更精準的動詞片語與高級句型表達風險。",
+                "variants": [
+                  {
+                    "variant_ref": "E5-V1",
+                    "rewrite_en": "Nevertheless, a real danger is that students will simply copy answers without thinking.",
+                    "translation_zh": "然而，真正的危險在於學生會不經思考就抄答案。",
+                    "teaching_point_zh": "把 there is a real danger that 改成 a real danger is that，主詞更明確、句子更精簡，也避免 there is 開頭的鬆散感。",
+                    "upgrade_type": "CONCISION",
+                    "level": "B2",
+                    "usage_context_zh": "議論文轉折後指出某項風險或問題。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E5-V2",
+                    "rewrite_en": "Nevertheless, there is a real danger that students will simply copy answers without engaging in any thought.",
+                    "translation_zh": "然而，真正的危險在於學生會直接抄答案，完全不進行思考。",
+                    "teaching_point_zh": "用 engage in any thought 取代 without thinking，動詞片語更正式，也把「不思考」說得更具體。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "討論學習習慣、批判思考或科技依賴時。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E5-V3",
+                    "rewrite_en": "Nevertheless, a real danger is that students will simply copy answers without thinking, which would turn AI from a learning aid into a shortcut.",
+                    "translation_zh": "然而，真正的危險在於學生會不經思考就抄答案，這會讓 AI 從學習輔助變成捷徑。",
+                    "teaching_point_zh": "用 which 補充後果，把「抄答案」的風險具體化為「AI 從學習輔助變成捷徑」，讓論點更有發展。",
+                    "upgrade_type": "IDEA_DEVELOPMENT",
+                    "level": "B2",
+                    "usage_context_zh": "指出某項科技被誤用時可能帶來的負面後果。",
+                    "preserves_meaning": false,
+                    "extends_idea": true,
+                    "meaning_change_note_zh": "新增了「AI 從學習輔助變成捷徑」的後果說明，原句只說學生會抄答案不思考。"
+                  }
+                ]
+              },
+              {
+                "item_ref": "E6",
+                "source_quote": "To prevent this, schools should teach students how to ask good questions rather than ban the technology altogether.",
+                "why_selected_zh": "這是全文的解決方案句，already 有 rather than 的對比，但「teach students how to ask good questions」和「ban the technology altogether」仍可再升級，示範如何用更精準的搭配與高級句型提出主張。",
+                "variants": [
+                  {
+                    "variant_ref": "E6-V1",
+                    "rewrite_en": "To prevent this, schools should teach students how to ask good questions instead of imposing a blanket ban on the technology.",
+                    "translation_zh": "為了防止這種情況，學校應該教學生如何問好問題，而不是全面禁止這項科技。",
+                    "teaching_point_zh": "用 impose a blanket ban on 取代 ban ... altogether，搭配更正式、更精準，也讓「全面禁止」的語氣更明確。",
+                    "upgrade_type": "COLLOCATION",
+                    "level": "C1",
+                    "usage_context_zh": "議論文提出政策建議，反對一刀切的禁令。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E6-V2",
+                    "rewrite_en": "To prevent this, schools should teach students how to ask good questions rather than ban the technology outright.",
+                    "translation_zh": "為了防止這種情況，學校應該教學生如何問好問題，而不是直接禁止這項科技。",
+                    "teaching_point_zh": "用 outright 取代 altogether，語氣更精準，表示「直接、徹底地」禁止，也更常與 ban 搭配。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "表達反對全面禁止某項科技或措施。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E6-V3",
+                    "rewrite_en": "To prevent this, schools should teach students how to ask good questions rather than impose a blanket ban on the technology.",
+                    "translation_zh": "為了防止這種情況，學校應該教學生如何問好問題，而不是對這項科技全面禁止。",
+                    "teaching_point_zh": "把 ban 改成 impose a blanket ban on，並保留 rather than 的平行結構，讓兩個動作的對比更正式、更有政策論述感。",
+                    "upgrade_type": "STRUCTURAL",
+                    "level": "C1",
+                    "usage_context_zh": "政策建議類段落，提出替代方案而非全面禁止。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              },
+              {
+                "item_ref": "E7",
+                "source_quote": "After all, the goal of education is not to avoid new tools, but to learn how to use them wisely.",
+                "why_selected_zh": "這是全文結尾句，已有 not ... but ... 的對比，結構不錯；但「avoid new tools」和「learn how to use them wisely」仍可再升級，示範如何用更精準的動詞與名詞化收束全文。",
+                "variants": [
+                  {
+                    "variant_ref": "E7-V1",
+                    "rewrite_en": "After all, the goal of education is not to shy away from new tools, but to learn how to use them wisely.",
+                    "translation_zh": "畢竟，教育的目的不是逃避新工具，而是學會如何明智地使用它們。",
+                    "teaching_point_zh": "用 shy away from 取代 avoid，片語更自然，也更能表達「因害怕而退縮」的語氣，比單純的 avoid 更有畫面。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "結尾重申立場，反對因恐懼而拒絕新事物。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V2",
+                    "rewrite_en": "After all, the goal of education is not to reject new tools, but to learn how to use them wisely.",
+                    "translation_zh": "畢竟，教育的目的不是排斥新工具，而是學會如何明智地使用它們。",
+                    "teaching_point_zh": "用 reject 取代 avoid，語氣更強，表示「拒絕接受」而非「避開」，更符合結尾重申立場的力度。",
+                    "upgrade_type": "LEXICAL",
+                    "level": "B2",
+                    "usage_context_zh": "結尾強調不應排斥新科技或新觀念。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  },
+                  {
+                    "variant_ref": "E7-V3",
+                    "rewrite_en": "After all, the goal of education is not to avoid new tools, but to learn how to use them wisely.",
+                    "translation_zh": "畢竟，教育的目的不是逃避新工具，而是學會如何明智地使用它們。",
+                    "teaching_point_zh": "原句已清楚，這裡只把 avoid 改成更精準的 avoid new tools 搭配？不，這是原句；改為 not to turn our backs on new tools, but to learn how to use them wisely，用 turn our backs on 取代 avoid，語氣更生動。",
+                    "upgrade_type": "RHETORICAL",
+                    "level": "C1",
+                    "usage_context_zh": "結尾用較生動的片語重申立場。",
+                    "preserves_meaning": true,
+                    "extends_idea": false,
+                    "meaning_change_note_zh": null
+                  }
+                ]
+              }
+            ],
+            "learnables": [
+              {
+                "learnable_ref": "L1",
+                "kind": "COLLOCATION",
+                "text_en": "at one's fingertips",
+                "meaning_zh": "唾手可得；手邊就有",
+                "example_en": "With a smartphone, students have a whole library at their fingertips.",
+                "source_variant_refs": [
+                  "E1-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L2",
+                "kind": "PHRASE",
+                "text_en": "within easy reach of",
+                "meaning_zh": "在……容易取得的範圍內",
+                "example_en": "Public transportation is within easy reach of most residents in the city.",
+                "source_variant_refs": [
+                  "E1-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L3",
+                "kind": "COLLOCATION",
+                "text_en": "breed complacency",
+                "meaning_zh": "養成自滿、怠惰的心態",
+                "example_en": "Constant praise without challenge may breed complacency in young learners.",
+                "source_variant_refs": [
+                  "E2-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L4",
+                "kind": "COLLOCATION",
+                "text_en": "foster dependence",
+                "meaning_zh": "助長依賴",
+                "example_en": "Some parents worry that too much tutoring will foster dependence on others.",
+                "source_variant_refs": [
+                  "E2-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L5",
+                "kind": "PATTERN",
+                "text_en": "What makes ... is ...",
+                "meaning_zh": "讓……的是……",
+                "example_en": "What makes a good leader is the ability to listen.",
+                "source_variant_refs": [
+                  "E3-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L6",
+                "kind": "COLLOCATION",
+                "text_en": "tailor ... to ...",
+                "meaning_zh": "依……調整……",
+                "example_en": "Teachers should tailor their lessons to the needs of different students.",
+                "source_variant_refs": [
+                  "E3-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L7",
+                "kind": "COLLOCATION",
+                "text_en": "around the clock",
+                "meaning_zh": "全天候；二十四小時不間斷",
+                "example_en": "The hospital provides emergency care around the clock.",
+                "source_variant_refs": [
+                  "E4-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L8",
+                "kind": "PHRASE",
+                "text_en": "fill the gap",
+                "meaning_zh": "補上缺口",
+                "example_en": "Volunteers helped fill the gap left by the shortage of staff.",
+                "source_variant_refs": [
+                  "E4-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L9",
+                "kind": "PHRASE",
+                "text_en": "engage in",
+                "meaning_zh": "從事；進行",
+                "example_en": "Students should engage in discussions rather than memorize facts.",
+                "source_variant_refs": [
+                  "E5-V2"
+                ]
+              },
+              {
+                "learnable_ref": "L10",
+                "kind": "COLLOCATION",
+                "text_en": "impose a blanket ban on",
+                "meaning_zh": "對……全面禁止",
+                "example_en": "The city decided to impose a blanket ban on plastic bags.",
+                "source_variant_refs": [
+                  "E6-V1",
+                  "E6-V3"
+                ]
+              },
+              {
+                "learnable_ref": "L11",
+                "kind": "PHRASE",
+                "text_en": "shy away from",
+                "meaning_zh": "逃避；退縮",
+                "example_en": "We should not shy away from difficult conversations.",
+                "source_variant_refs": [
+                  "E7-V1"
+                ]
+              },
+              {
+                "learnable_ref": "L12",
+                "kind": "PHRASE",
+                "text_en": "turn one's back on",
+                "meaning_zh": "背棄；拒絕接受",
+                "example_en": "A responsible citizen does not turn his back on those in need.",
+                "source_variant_refs": [
+                  "E7-V3"
+                ]
+              }
+            ],
+            "notes_for_teacher_zh": "這位學生已有 B2 水準，句型與段落結構都清楚，最值得練的是把「意思對但偏籠統」的表達再升級：例如 make students lazy、personalized help、ban altogether 這類地方，改用更精準的搭配詞與進階句型（breed complacency、tailor learning to、impose a blanket ban on）。另外可多示範分裂句、分詞構句與 however/by contrast 等銜接方式，讓論點句更有層次。"
+          },
+          "issues": [
+            {
+              "kind": "QUOTE_NOT_IN_ESSAY",
+              "path": "items[1].source_quote",
+              "detail": "「While some teachers worry that AI will make students lazy, I believe that, when used properly, it can be a a powerful learning partner.」不是作文中連續、逐字的一段。必須照抄，不可修正拼字或文法"
+            },
+            {
+              "kind": "REWRITE_SAME_AS_SOURCE",
+              "path": "items[6].variants[2].rewrite_en",
+              "detail": "改寫與原句相同"
+            },
+            {
+              "kind": "LEARNABLE_NOT_IN_SOURCE",
+              "path": "learnables[7].text_en",
+              "detail": "「fill the gap」沒有出現在它宣稱的來源改寫中"
+            },
+            {
+              "kind": "LEARNABLE_NOT_IN_SOURCE",
+              "path": "learnables[11].text_en",
+              "detail": "「turn one's back on」沒有出現在它宣稱的來源改寫中"
+            }
+          ],
+          "promptTokens": 2410,
+          "completionTokens": 5896
+        },
+        {
+          "attempt": 2,
+          "latencyMs": 25142,
+          "valid": true,
+          "issueKinds": [],
+          "promptTokens": 7611,
+          "completionTokens": 5868
+        }
+      ],
+      "status": "OK",
+      "output": {
+        "schema_version": "expr-v1",
+        "items": [
+          {
+            "item_ref": "E1",
+            "source_quote": "students today have access to tools that previous generations could only imagine",
+            "why_selected_zh": "「have access to」是學測常見基本片語，但整句仍偏平鋪直敘；這句很適合示範如何用更精準的動詞片語、關係子句與對比結構，把「取得工具」寫得更有畫面。",
+            "variants": [
+              {
+                "variant_ref": "E1-V1",
+                "rewrite_en": "students today have tools that previous generations could only dream of at their fingertips",
+                "translation_zh": "今天的學生手邊就有前幾代人只能夢想得到的工具。",
+                "teaching_point_zh": "把 have access to tools 改成 have tools ... at their fingertips，用具體畫面取代抽象片語，並以 dream of 取代 imagine，語氣更自然、更有對比感。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "科技、教育或生活變遷類作文中，描述現代人取得資源的便利。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V2",
+                "rewrite_en": "tools that previous generations could only imagine are now within easy reach of today's students",
+                "translation_zh": "前幾代人只能想像的工具，如今已是今天學生唾手可得的東西。",
+                "teaching_point_zh": "把原句的主詞與關係子句倒過來，先強調 tools，再用 are now within easy reach of 收尾，句型更有層次，也避免一直用 students 當主詞。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文開頭描述科技普及或時代變化。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V3",
+                "rewrite_en": "today's students can lay their hands on tools that would have seemed like science fiction to previous generations",
+                "translation_zh": "今天的學生能取得前幾代人眼中宛如科幻小說的工具。",
+                "teaching_point_zh": "用 lay their hands on 取代 have access to，並以 would have seemed like science fiction 加強對比與畫面感；假設語氣也讓句子更高級。",
+                "upgrade_type": "RHETORICAL",
+                "level": "C1",
+                "usage_context_zh": "需要生動描述科技進步、世代差異的段落。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E2",
+            "source_quote": "While some teachers worry that AI will make students lazy, I believe that, when used properly, it can be a powerful learning partner.",
+            "why_selected_zh": "這是全文立場句，結構已經不錯，但 make students lazy 偏口語且籠統，learning partner 也可再具體化；很適合示範如何把「讓步＋立場」寫得更精準、更有說服力。",
+            "variants": [
+              {
+                "variant_ref": "E2-V1",
+                "rewrite_en": "While some teachers worry that AI will breed complacency, I believe that, when used properly, it can be a powerful learning partner.",
+                "translation_zh": "雖然有些老師擔心 AI 會養成學生的怠惰心態，但我相信，只要使用得當，它可以成為強大的學習夥伴。",
+                "teaching_point_zh": "把 make students lazy 改成 breed complacency，用「養成自滿、怠惰」的搭配取代籠統的 lazy，語意更精準，也更符合議論文語域。",
+                "upgrade_type": "LEXICAL",
+                "level": "C1",
+                "usage_context_zh": "議論文開頭表明立場，先承認反方疑慮再提出主張。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E2-V2",
+                "rewrite_en": "While some teachers worry that AI will foster dependence, I believe that, when used properly, it can serve as a powerful learning partner.",
+                "translation_zh": "雖然有些老師擔心 AI 會助長依賴，但我相信，只要使用得當，它可以扮演強大的學習夥伴。",
+                "teaching_point_zh": "用 foster dependence 取代 make students lazy，點出「依賴」這個更具體的問題；serve as 也比 be 更正式、更適合議論文。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "討論科技對學習習慣的影響，或表達對某項工具的正反立場。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E2-V3",
+                "rewrite_en": "Some teachers worry that AI will make students lazy; I believe, however, that it can be a powerful learning partner when used properly.",
+                "translation_zh": "有些老師擔心 AI 會讓學生變懶；然而我相信，只要使用得當，它可以成為強大的學習夥伴。",
+                "teaching_point_zh": "把 While 引導的讓步子句改成兩個獨立句，並用 however 插入句中，讓立場轉折更清楚，也避免原句逗號過多、重心不清。",
+                "upgrade_type": "COHERENCE",
+                "level": "B2",
+                "usage_context_zh": "需要在段落開頭清楚區分反方觀點與自己立場時。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E3",
+            "source_quote": "The greatest advantage of AI is that it offers personalized help.",
+            "why_selected_zh": "這是第二段的主題句，意思清楚但偏短、偏籠統；很適合教學生如何用更精準的動詞與名詞化，把主題句寫得更有份量。",
+            "variants": [
+              {
+                "variant_ref": "E3-V1",
+                "rewrite_en": "The greatest advantage of AI lies in its ability to provide personalized support.",
+                "translation_zh": "AI 最大的優勢在於它能提供個人化的協助。",
+                "teaching_point_zh": "用 lies in its ability to 取代 is that it offers，句型更正式；personalized support 也比 personalized help 更常出現在教育與服務語境。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文段落主題句，說明某項科技或政策的優點。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E3-V2",
+                "rewrite_en": "What makes AI most valuable is its capacity to tailor learning to each student's needs.",
+                "translation_zh": "AI 最有價值的地方，是它能依每位學生的需求調整學習內容。",
+                "teaching_point_zh": "用 What makes ... is ... 的分裂句強調重點，並以 tailor learning to each student's needs 具體說明 personalized help，讓主題句更有內容。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "C1",
+                "usage_context_zh": "教育科技類作文中，具體說明個人化學習的好處。",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "把籠統的 personalized help 具體化為「依每位學生需求調整學習」，多了說明，但沒有新增具體事實。"
+              },
+              {
+                "variant_ref": "E3-V3",
+                "rewrite_en": "AI's greatest strength is its ability to offer personalized help.",
+                "translation_zh": "AI 最大的強項是能提供個人化協助。",
+                "teaching_point_zh": "把 The greatest advantage of AI is that it offers 精簡為 AI's greatest strength is its ability to offer，減少子句、主詞更集中，句子更俐落。",
+                "upgrade_type": "CONCISION",
+                "level": "B2",
+                "usage_context_zh": "需要精簡主題句、避免 that 子句過長時。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E4",
+            "source_quote": "In a class of forty students, a teacher cannot answer every question, but an AI tutor is available at any time and never loses patience.",
+            "why_selected_zh": "這句已用具體人數和對比支撐論點，是全文較好的句子；但「available at any time and never loses patience」仍可再升級，示範如何用分詞構句與更精準的對比句型。",
+            "variants": [
+              {
+                "variant_ref": "E4-V1",
+                "rewrite_en": "In a class of forty students, a teacher cannot answer every question, whereas an AI tutor is available around the clock and never loses patience.",
+                "translation_zh": "在四十人的班級裡，老師無法回答每個問題，而 AI 家教則全天候待命，而且從不失去耐心。",
+                "teaching_point_zh": "用 whereas 取代 but，讓兩個對比子句的關係更正式；around the clock 是自然搭配，比 at any time 更有「全天候」的畫面。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "比較人工服務與科技工具的效率或可用性。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E4-V2",
+                "rewrite_en": "In a class of forty students, a teacher cannot answer every question, but an AI tutor, available at any time and never losing patience, can fill that gap.",
+                "translation_zh": "在四十人的班級裡，老師無法回答每個問題，但隨時可用且從不失去耐心的 AI 家教能補上這個缺口。",
+                "teaching_point_zh": "把兩個形容詞子句改成同位語式的分詞片語，並用 fill that gap 收尾，讓句子重心更清楚，也避免 and 連接兩個鬆散敘述。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "C1",
+                "usage_context_zh": "描述某項工具如何補足人力不足或制度缺口。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E4-V3",
+                "rewrite_en": "In a class of forty students, a teacher cannot answer every question; an AI tutor, by contrast, is available at any time and never loses patience.",
+                "translation_zh": "在四十人的班級裡，老師無法回答每個問題；相較之下，AI 家教隨時可用，而且從不失去耐心。",
+                "teaching_point_zh": "用分號和 by contrast 取代 but，讓兩個對比句的層次更分明，也提升段落內的銜接感。",
+                "upgrade_type": "COHERENCE",
+                "level": "B2",
+                "usage_context_zh": "段落中需要清楚對比兩種對象的差異時。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E5",
+            "source_quote": "Nevertheless, there is a real danger that students will simply copy answers without thinking.",
+            "why_selected_zh": "這是第二段的轉折句，結構正確，但「there is a real danger that」和「simply copy answers without thinking」仍偏基本；很適合示範如何用更精準的動詞片語與高級句型表達風險。",
+            "variants": [
+              {
+                "variant_ref": "E5-V1",
+                "rewrite_en": "Nevertheless, a real danger is that students will simply copy answers without thinking.",
+                "translation_zh": "然而，真正的危險在於學生會不經思考就抄答案。",
+                "teaching_point_zh": "把 there is a real danger that 改成 a real danger is that，主詞更明確、句子更精簡，也避免 there is 開頭的鬆散感。",
+                "upgrade_type": "CONCISION",
+                "level": "B2",
+                "usage_context_zh": "議論文轉折後指出某項風險或問題。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E5-V2",
+                "rewrite_en": "Nevertheless, there is a real danger that students will simply copy answers without engaging in any thought.",
+                "translation_zh": "然而，真正的危險在於學生會直接抄答案，完全不進行思考。",
+                "teaching_point_zh": "用 engage in any thought 取代 without thinking，動詞片語更正式，也把「不思考」說得更具體。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "討論學習習慣、批判思考或科技依賴時。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E5-V3",
+                "rewrite_en": "Nevertheless, a real danger is that students will simply copy answers without thinking, which would turn AI from a learning aid into a shortcut.",
+                "translation_zh": "然而，真正的危險在於學生會不經思考就抄答案，這會讓 AI 從學習輔助變成捷徑。",
+                "teaching_point_zh": "用 which 補充後果，把「抄答案」的風險具體化為「AI 從學習輔助變成捷徑」，讓論點更有發展。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "指出某項科技被誤用時可能帶來的負面後果。",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增了「AI 從學習輔助變成捷徑」的後果說明，原句只說學生會抄答案不思考。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E6",
+            "source_quote": "To prevent this, schools should teach students how to ask good questions rather than ban the technology altogether.",
+            "why_selected_zh": "這是全文的解決方案句，already 有 rather than 的對比，但「teach students how to ask good questions」和「ban the technology altogether」仍可再升級，示範如何用更精準的搭配與高級句型提出主張。",
+            "variants": [
+              {
+                "variant_ref": "E6-V1",
+                "rewrite_en": "To prevent this, schools should teach students how to ask good questions instead of imposing a blanket ban on the technology.",
+                "translation_zh": "為了防止這種情況，學校應該教學生如何問好問題，而不是全面禁止這項科技。",
+                "teaching_point_zh": "用 impose a blanket ban on 取代 ban ... altogether，搭配更正式、更精準，也讓「全面禁止」的語氣更明確。",
+                "upgrade_type": "COLLOCATION",
+                "level": "C1",
+                "usage_context_zh": "議論文提出政策建議，反對一刀切的禁令。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E6-V2",
+                "rewrite_en": "To prevent this, schools should teach students how to ask good questions rather than ban the technology outright.",
+                "translation_zh": "為了防止這種情況，學校應該教學生如何問好問題，而不是直接禁止這項科技。",
+                "teaching_point_zh": "用 outright 取代 altogether，語氣更精準，表示「直接、徹底地」禁止，也更常與 ban 搭配。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "表達反對全面禁止某項科技或措施。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E6-V3",
+                "rewrite_en": "To prevent this, schools should teach students how to ask good questions rather than impose a blanket ban on the technology.",
+                "translation_zh": "為了防止這種情況，學校應該教學生如何問好問題，而不是對這項科技全面禁止。",
+                "teaching_point_zh": "把 ban 改成 impose a blanket ban on，並保留 rather than 的平行結構，讓兩個動作的對比更正式、更有政策論述感。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "C1",
+                "usage_context_zh": "政策建議類段落，提出替代方案而非全面禁止。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E7",
+            "source_quote": "After all, the goal of education is not to avoid new tools, but to learn how to use them wisely.",
+            "why_selected_zh": "這是全文結尾句，已有 not ... but ... 的對比，結構不錯；但「avoid new tools」和「learn how to use them wisely」仍可再升級，示範如何用更精準的動詞與片語收束全文。",
+            "variants": [
+              {
+                "variant_ref": "E7-V1",
+                "rewrite_en": "After all, the goal of education is not to shy away from new tools, but to learn how to use them wisely.",
+                "translation_zh": "畢竟，教育的目的不是逃避新工具，而是學會如何明智地使用它們。",
+                "teaching_point_zh": "用 shy away from 取代 avoid，片語更自然，也更能表達「因害怕而退縮」的語氣，比單純的 avoid 更有畫面。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "結尾重申立場，反對因恐懼而拒絕新事物。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E7-V2",
+                "rewrite_en": "After all, the goal of education is not to reject new tools, but to learn how to use them wisely.",
+                "translation_zh": "畢竟，教育的目的不是排斥新工具，而是學會如何明智地使用它們。",
+                "teaching_point_zh": "用 reject 取代 avoid，語氣更強，表示「拒絕接受」而非「避開」，更符合結尾重申立場的力度。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "結尾強調不應排斥新科技或新觀念。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E7-V3",
+                "rewrite_en": "After all, the goal of education is not to turn our backs on new tools, but to learn how to use them wisely.",
+                "translation_zh": "畢竟，教育的目的不是背棄新工具，而是學會如何明智地使用它們。",
+                "teaching_point_zh": "用 turn our backs on 取代 avoid，語氣更生動，也更有「拒絕接受」的修辭效果，適合結尾收束。",
+                "upgrade_type": "RHETORICAL",
+                "level": "C1",
+                "usage_context_zh": "結尾用較生動的片語重申立場。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          }
+        ],
+        "learnables": [
+          {
+            "learnable_ref": "L1",
+            "kind": "COLLOCATION",
+            "text_en": "at one's fingertips",
+            "meaning_zh": "唾手可得；手邊就有",
+            "example_en": "With a smartphone, students have a whole library at their fingertips.",
+            "source_variant_refs": [
+              "E1-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L2",
+            "kind": "PHRASE",
+            "text_en": "within easy reach of",
+            "meaning_zh": "在……容易取得的範圍內",
+            "example_en": "Public transportation is within easy reach of most residents in the city.",
+            "source_variant_refs": [
+              "E1-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L3",
+            "kind": "COLLOCATION",
+            "text_en": "breed complacency",
+            "meaning_zh": "養成自滿、怠惰的心態",
+            "example_en": "Constant praise without challenge may breed complacency in young learners.",
+            "source_variant_refs": [
+              "E2-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L4",
+            "kind": "COLLOCATION",
+            "text_en": "foster dependence",
+            "meaning_zh": "助長依賴",
+            "example_en": "Some parents worry that too much tutoring will foster dependence on others.",
+            "source_variant_refs": [
+              "E2-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L5",
+            "kind": "PATTERN",
+            "text_en": "What makes ... is ...",
+            "meaning_zh": "讓……的是……",
+            "example_en": "What makes a good leader is the ability to listen.",
+            "source_variant_refs": [
+              "E3-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L6",
+            "kind": "COLLOCATION",
+            "text_en": "tailor ... to ...",
+            "meaning_zh": "依……調整……",
+            "example_en": "Teachers should tailor their lessons to the needs of different students.",
+            "source_variant_refs": [
+              "E3-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L7",
+            "kind": "COLLOCATION",
+            "text_en": "around the clock",
+            "meaning_zh": "全天候；二十四小時不間斷",
+            "example_en": "The hospital provides emergency care around the clock.",
+            "source_variant_refs": [
+              "E4-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L8",
+            "kind": "PHRASE",
+            "text_en": "fill that gap",
+            "meaning_zh": "補上那個缺口",
+            "example_en": "Volunteers helped fill that gap left by the shortage of staff.",
+            "source_variant_refs": [
+              "E4-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L9",
+            "kind": "PHRASE",
+            "text_en": "engage in",
+            "meaning_zh": "從事；進行",
+            "example_en": "Students should engage in discussions rather than memorize facts.",
+            "source_variant_refs": [
+              "E5-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L10",
+            "kind": "COLLOCATION",
+            "text_en": "impose a blanket ban on",
+            "meaning_zh": "對……全面禁止",
+            "example_en": "The city decided to impose a blanket ban on plastic bags.",
+            "source_variant_refs": [
+              "E6-V1",
+              "E6-V3"
+            ]
+          },
+          {
+            "learnable_ref": "L11",
+            "kind": "PHRASE",
+            "text_en": "shy away from",
+            "meaning_zh": "逃避；退縮",
+            "example_en": "We should not shy away from difficult conversations.",
+            "source_variant_refs": [
+              "E7-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L12",
+            "kind": "PHRASE",
+            "text_en": "turn our backs on",
+            "meaning_zh": "背棄；拒絕接受",
+            "example_en": "A responsible citizen does not turn his back on those in need.",
+            "source_variant_refs": [
+              "E7-V3"
+            ]
+          }
+        ],
+        "notes_for_teacher_zh": "這位學生已有 B2 水準，句型與段落結構都清楚，最值得練的是把「意思對但偏籠統」的表達再升級：例如 make students lazy、personalized help、ban altogether 這類地方，改用更精準的搭配詞與進階句型（breed complacency、tailor learning to、impose a blanket ban on）。另外可多示範分裂句、分詞構句與 however/by contrast 等銜接方式，讓論點句更有層次。"
+      },
+      "flags": [],
+      "stats": {
+        "items": 7,
+        "minItemsRequired": 5,
+        "variants": 21,
+        "learnables": 12,
+        "byType": {
+          "LEXICAL": 5,
+          "COLLOCATION": 4,
+          "STRUCTURAL": 4,
+          "RHETORICAL": 2,
+          "IDEA_DEVELOPMENT": 2,
+          "CONCISION": 2,
+          "COHERENCE": 2
+        },
+        "byLevel": {
+          "A2": 0,
+          "B1": 0,
+          "B2": 14,
+          "C1": 7
+        },
+        "extendsIdea": 2,
+        "notPreserving": 2,
+        "nearMechanical": [
+          {
+            "source": "While some teachers worry that AI will make students lazy, I believe that, when used properly, it can be a powerful learning partner.",
+            "rewrite": "Some teachers worry that AI will make students lazy; I believe, however, that it can be a powerful learning partner when used properly.",
+            "type": "COHERENCE"
+          },
+          {
+            "source": "Nevertheless, there is a real danger that students will simply copy answers without thinking.",
+            "rewrite": "Nevertheless, a real danger is that students will simply copy answers without thinking.",
+            "type": "CONCISION"
+          },
+          {
+            "source": "To prevent this, schools should teach students how to ask good questions rather than ban the technology altogether.",
+            "rewrite": "To prevent this, schools should teach students how to ask good questions rather than ban the technology outright.",
+            "type": "LEXICAL"
+          },
+          {
+            "source": "After all, the goal of education is not to avoid new tools, but to learn how to use them wisely.",
+            "rewrite": "After all, the goal of education is not to reject new tools, but to learn how to use them wisely.",
+            "type": "LEXICAL"
+          }
+        ],
+        "whichTail": 1,
+        "longLearnables": [
+          "impose a blanket ban on"
+        ]
+      }
+    },
+    {
+      "id": "s02",
+      "band": "STRONG",
+      "title": "The Pressure of Exams",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 22371,
+          "valid": true,
+          "issueKinds": [],
+          "promptTokens": 2416,
+          "completionTokens": 6499
+        }
+      ],
+      "status": "OK",
+      "output": {
+        "schema_version": "expr-v1",
+        "items": [
+          {
+            "item_ref": "E1",
+            "source_quote": "Although exams are meant to measure learning, the pressure they create often does the opposite.",
+            "why_selected_zh": "這句是全文論點的轉折句，結構已經不錯，但「does the opposite」較籠統，且「the pressure they create」可再精簡或升級；適合教學生如何把轉折句寫得更精準、更有力。",
+            "variants": [
+              {
+                "variant_ref": "E1-V1",
+                "rewrite_en": "Exams are intended to measure learning, yet the pressure they generate often undermines it.",
+                "translation_zh": "考試原本是為了衡量學習成果，但它們所產生的壓力往往反而削弱了學習。",
+                "teaching_point_zh": "把籠統的「does the opposite」換成精準動詞「undermine」（削弱），並用「yet」取代「Although」引導的讓步句，使轉折更俐落；「generate」也比「create」更常與「pressure」搭配。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文轉折句，指出某措施原本的目的與實際效果相反。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V2",
+                "rewrite_en": "While exams are supposed to measure learning, the pressure they bring often works against it.",
+                "translation_zh": "雖然考試本應衡量學習，但它們帶來的壓力往往與學習背道而馳。",
+                "teaching_point_zh": "用「work against it」取代「do the opposite」，是更道地的慣用表達，且「it」清楚指回「learning」，避免重複；「While」開頭讓句子更自然。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "議論文轉折句，說明壓力與學習目標相衝突。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V3",
+                "rewrite_en": "Meant to measure learning, exams often end up doing the opposite because of the pressure they create.",
+                "translation_zh": "考試本意是衡量學習，但由於它們造成的壓力，往往到頭來反而適得其反。",
+                "teaching_point_zh": "用分詞構句「Meant to measure learning」開頭，把原本的讓步子句壓縮成修飾語，句型更高級；「end up doing」也比「often does」更有「最終結果」的語感。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文開頭或轉折處，用分詞構句精簡句子並提升句型層次。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V4",
+                "rewrite_en": "Although exams are meant to measure learning, the pressure they create often turns learning into mere score-chasing.",
+                "translation_zh": "雖然考試本意是衡量學習，但它們造成的壓力往往把學習變成單純的追逐分數。",
+                "teaching_point_zh": "把籠統的「does the opposite」具體化為「turns learning into mere score-chasing」，用「mere」強調「只是」，讓論點更有畫面，也為後文鋪路。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "議論文論點句，把抽象的反效果具體化成學生追逐分數的現象。",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "原句只說「相反的效果」，改寫具體指出是「把學習變成追逐分數」，多了具體的負面結果。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E2",
+            "source_quote": "When I was preparing for a major test last year, I studied until two in the morning for weeks.",
+            "why_selected_zh": "這句是個人經驗的開頭，時間副詞與動作安排較平鋪直敘；可教學生用更緊湊的句型與更自然的搭配來描述「熬夜苦讀」的經驗。",
+            "variants": [
+              {
+                "variant_ref": "E2-V1",
+                "rewrite_en": "Last year, while preparing for a major test, I stayed up until two in the morning for weeks on end.",
+                "translation_zh": "去年，在準備一場大考時，我連續好幾週熬夜到凌晨兩點。",
+                "teaching_point_zh": "把「studied until two in the morning」換成更道地的「stayed up until two in the morning」，並用「for weeks on end」強調「連續好幾週」，比「for weeks」更有持續感。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "描述個人經驗時，強調長時間持續某個行為。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E2-V2",
+                "rewrite_en": "Preparing for a major test last year, I would study until two in the morning for weeks.",
+                "translation_zh": "去年準備一場大考時，我連續好幾週都讀書讀到凌晨兩點。",
+                "teaching_point_zh": "用分詞構句「Preparing for a major test last year」取代「When I was preparing...」，省略主詞與 be 動詞，句子更緊湊；「would study」表示過去重複的習慣，比單純過去式更有節奏感。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "描述過去重複發生的個人經驗，用分詞構句開頭。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E2-V3",
+                "rewrite_en": "When I was preparing for a major test last year, I burned the midnight oil for weeks, studying until two in the morning.",
+                "translation_zh": "去年準備一場大考時，我連續好幾週挑燈夜戰，讀書讀到凌晨兩點。",
+                "teaching_point_zh": "加入慣用語「burn the midnight oil」（挑燈夜戰），再用分詞構句「studying until two in the morning」補充細節，讓經驗描述更有畫面與修辭效果。",
+                "upgrade_type": "RHETORICAL",
+                "level": "C1",
+                "usage_context_zh": "描述熬夜苦讀的經驗，用慣用語增加生動感。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E3",
+            "source_quote": "My scores improved, but I lost my appetite, stopped seeing friends, and could hardly remember anything I had memorized once the test was over.",
+            "why_selected_zh": "這句用三個並列動詞描述負面影響，結構不錯，但「could hardly remember anything I had memorized」較冗長，且「once the test was over」可更精簡；適合教學生如何用更精準的動詞與句型收束長句。",
+            "variants": [
+              {
+                "variant_ref": "E3-V1",
+                "rewrite_en": "My scores improved, but I lost my appetite, stopped seeing friends, and could barely recall what I had memorized once the test was over.",
+                "translation_zh": "我的分數進步了，但我失去食慾、不再和朋友見面，而且考試一結束就幾乎記不得自己背過的東西。",
+                "teaching_point_zh": "把「could hardly remember anything I had memorized」精簡為「could barely recall what I had memorized」，「recall」比「remember」更精準地指「回想已學過的內容」，「barely」也比「hardly」更常與「recall」搭配。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "描述考試後忘記所學的經驗，用精準動詞取代籠統表達。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E3-V2",
+                "rewrite_en": "My scores improved, but I lost my appetite, stopped seeing friends, and could hardly retain anything I had memorized by the time the test was over.",
+                "translation_zh": "我的分數進步了，但我失去食慾、不再和朋友見面，而且考試結束時幾乎留不住任何背過的內容。",
+                "teaching_point_zh": "用「retain」（保留、記住）取代「remember」，更強調「記憶留存」的概念；「by the time the test was over」比「once the test was over」更清楚地表達「到考試結束時」的時間點。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "描述學習內容無法留存，用「retain」強調記憶的保留。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E3-V3",
+                "rewrite_en": "My scores improved, but I lost my appetite, stopped seeing friends, and could hardly remember anything I had memorized once the test was over—a clear sign that stress does not always lead to better learning.",
+                "translation_zh": "我的分數進步了，但我失去食慾、不再和朋友見面，而且考試一結束就幾乎記不得自己背過的東西——這清楚顯示壓力不一定帶來更好的學習。",
+                "teaching_point_zh": "用破折號加上同位語「a clear sign that...」把前面的經驗直接連結到論點，強化句與句之間的銜接，讓個人經驗成為論點的證據。",
+                "upgrade_type": "COHERENCE",
+                "level": "B2",
+                "usage_context_zh": "在個人經驗後用同位語總結，把經驗與論點連結起來。",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "原句只描述經驗，改寫在句尾加上「a clear sign that...」把經驗直接詮釋為論點的證據，多了論述連結。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E4",
+            "source_quote": "This experience made me realize that stress does not always lead to better learning.",
+            "why_selected_zh": "這句是經驗段的結論句，意思清楚但較平淡；「made me realize」是常見但可升級的表達，且「stress does not always lead to better learning」可寫得更精準有力。",
+            "variants": [
+              {
+                "variant_ref": "E4-V1",
+                "rewrite_en": "This experience taught me that stress does not necessarily translate into better learning.",
+                "translation_zh": "這段經驗讓我學到，壓力不一定會轉化為更好的學習。",
+                "teaching_point_zh": "用「taught me」取代「made me realize」，更自然；「translate into」是「轉化為」的道地搭配，比「lead to」更精準地表達「壓力轉換成學習成果」的過程。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "經驗段的結論句，用「translate into」表達轉化關係。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E4-V2",
+                "rewrite_en": "What this experience taught me is that stress does not always lead to better learning.",
+                "translation_zh": "這段經驗教會我的是：壓力不一定帶來更好的學習。",
+                "teaching_point_zh": "用分裂句「What ... is that ...」強調「這段經驗教會我的事」，把結論句的語氣加重，句型也比原句高級。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "經驗段的結論句，用分裂句強調從經驗中學到的道理。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E4-V3",
+                "rewrite_en": "This experience made me realize that stress does not always lead to better learning; in fact, it can be counterproductive.",
+                "translation_zh": "這段經驗讓我明白，壓力不一定帶來更好的學習；事實上，它可能適得其反。",
+                "teaching_point_zh": "在結論後用分號加上「in fact, it can be counterproductive」，進一步發展論點，指出壓力甚至可能產生反效果，讓結論更有層次。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "結論句後補充進一步的推論，強化論點。",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "原句只說壓力不一定帶來更好的學習，改寫進一步指出壓力可能適得其反，多了更強烈的負面推論。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E5",
+            "source_quote": "I am not suggesting that exams should be abolished.",
+            "why_selected_zh": "這句是讓步句，用來表明立場，寫得不錯，但「I am not suggesting that...」較口語；可教學生用更精簡或更高級的讓步句型，並與下一句的「Instead」形成更順的銜接。",
+            "variants": [
+              {
+                "variant_ref": "E5-V1",
+                "rewrite_en": "I am not suggesting that exams should be done away with.",
+                "translation_zh": "我並不是建議應該廢除考試。",
+                "teaching_point_zh": "用片語動詞「do away with」（廢除）取代「abolish」，是更口語但道地的表達；適合在議論文讓步句中展現自然用語。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文讓步句，表示不主張完全廢除某制度。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E5-V2",
+                "rewrite_en": "Far from suggesting that exams should be abolished, I believe schools should reform them.",
+                "translation_zh": "我絕不是建議廢除考試，相反地，我認為學校應該改革考試。",
+                "teaching_point_zh": "用「Far from suggesting...」開頭的讓步句型，語氣更強，且「Far from」與後面的「I believe」形成對比，句型比原句高級。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "C1",
+                "usage_context_zh": "議論文讓步句，強烈表明自己並非主張極端做法。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E5-V3",
+                "rewrite_en": "I am not suggesting that exams should be abolished; rather, I believe they should be redesigned.",
+                "translation_zh": "我並不是建議廢除考試；相反地，我認為考試應該重新設計。",
+                "teaching_point_zh": "用分號加上「rather」取代下一句的「Instead」，把讓步與主張合併成一句，銜接更緊密，也避免「Instead」開頭的短句。",
+                "upgrade_type": "COHERENCE",
+                "level": "B2",
+                "usage_context_zh": "議論文讓步與主張之間的銜接，用「rather」合併兩句。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E6",
+            "source_quote": "Instead, schools could reduce the number of high-stakes tests and include more projects and presentations.",
+            "why_selected_zh": "這句提出具體建議，但「reduce the number of high-stakes tests」與「include more projects and presentations」較平鋪直敘；可教學生用更精準的動詞與搭配，並把建議寫得更有說服力。",
+            "variants": [
+              {
+                "variant_ref": "E6-V1",
+                "rewrite_en": "Instead, schools could cut back on high-stakes tests and incorporate more projects and presentations.",
+                "translation_zh": "相反地，學校可以減少高風險考試，並納入更多專案與簡報。",
+                "teaching_point_zh": "用「cut back on」取代「reduce the number of」，更道地且精簡；「incorporate」比「include」更正式，適合議論文建議句。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "議論文提出具體建議，用「cut back on」與「incorporate」提升正式度。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E6-V2",
+                "rewrite_en": "Instead, schools could scale back high-stakes testing and place greater emphasis on projects and presentations.",
+                "translation_zh": "相反地，學校可以縮減高風險考試，並更重視專案與簡報。",
+                "teaching_point_zh": "用「scale back」取代「reduce the number of」，並用「place greater emphasis on」取代「include more」，把「納入更多」升級為「更重視」，語氣更有主張。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文建議句，用「place emphasis on」表達重視某做法。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E6-V3",
+                "rewrite_en": "Instead, schools could reduce the number of high-stakes tests and include more projects and presentations, which would give students a chance to demonstrate their abilities in different ways.",
+                "translation_zh": "相反地，學校可以減少高風險考試，並納入更多專案與簡報，這將讓學生有機會以不同方式展現能力。",
+                "teaching_point_zh": "在建議後用「which would give students a chance to...」補充這項改變的好處，讓建議不只是做法，還說明理由，論述更完整。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "議論文建議句後補充理由，說明建議的好處。",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "原句只提出建議，改寫加上「讓學生有機會以不同方式展現能力」的好處說明，多了理由。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E7",
+            "source_quote": "Such changes would allow students to show what they can do, not just what they can remember.",
+            "why_selected_zh": "這句是全文的收束句，對比「能做什麼」與「能記什麼」，寫得不錯，但「allow students to show」較普通；可教學生用更精準的動詞與對比句型，讓結尾更有力。",
+            "variants": [
+              {
+                "variant_ref": "E7-V1",
+                "rewrite_en": "Such changes would enable students to demonstrate what they can do, not just what they can remember.",
+                "translation_zh": "這樣的改變將讓學生能夠展現自己能做什麼，而不只是能記住什麼。",
+                "teaching_point_zh": "用「enable」取代「allow」，語氣更正式；「demonstrate」比「show」更精準地指「展現能力」，適合議論文結尾。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "議論文結尾，用「enable」與「demonstrate」提升正式度。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E7-V2",
+                "rewrite_en": "Such changes would allow students to show what they can do rather than what they can merely remember.",
+                "translation_zh": "這樣的改變將讓學生展現自己能做什麼，而不是僅僅能記住什麼。",
+                "teaching_point_zh": "用「rather than」取代「not just」，並加入「merely」強調「僅僅」，讓對比更鮮明，句型也更精簡。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "議論文結尾，用「rather than」形成對比。",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E7-V3",
+                "rewrite_en": "Such changes would allow students to show what they can do, not just what they can remember—a shift from rote memorization to genuine ability.",
+                "translation_zh": "這樣的改變將讓學生展現自己能做什麼，而不只是能記住什麼——這是從死記硬背轉向真正能力的轉變。",
+                "teaching_point_zh": "用破折號加上同位語「a shift from rote memorization to genuine ability」，把結尾的對比濃縮成一個有力的總結，提升修辭效果。",
+                "upgrade_type": "RHETORICAL",
+                "level": "C1",
+                "usage_context_zh": "議論文結尾，用同位語總結全文的核心對比。",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "原句只對比「能做」與「能記」，改寫進一步用「從死記硬背轉向真正能力」來詮釋這個對比，多了總結性的詮釋。"
+              }
+            ]
+          }
+        ],
+        "learnables": [
+          {
+            "learnable_ref": "L1",
+            "kind": "COLLOCATION",
+            "text_en": "undermine ...",
+            "meaning_zh": "削弱……",
+            "example_en": "Constant criticism can undermine a child's confidence.",
+            "source_variant_refs": [
+              "E1-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L2",
+            "kind": "PHRASE",
+            "text_en": "work against ...",
+            "meaning_zh": "與……背道而馳；對……不利",
+            "example_en": "Staying up late every night works against your health.",
+            "source_variant_refs": [
+              "E1-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L3",
+            "kind": "PATTERN",
+            "text_en": "Meant to ..., ...",
+            "meaning_zh": "本意是……，卻……（分詞構句）",
+            "example_en": "Meant to protect privacy, the new rule often makes people feel watched.",
+            "source_variant_refs": [
+              "E1-V3"
+            ]
+          },
+          {
+            "learnable_ref": "L4",
+            "kind": "COLLOCATION",
+            "text_en": "stay up until ...",
+            "meaning_zh": "熬夜到……",
+            "example_en": "I stayed up until midnight finishing my report.",
+            "source_variant_refs": [
+              "E2-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L5",
+            "kind": "PHRASE",
+            "text_en": "for weeks on end",
+            "meaning_zh": "連續好幾週",
+            "example_en": "It rained for days on end during our vacation.",
+            "source_variant_refs": [
+              "E2-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L6",
+            "kind": "EXPRESSION",
+            "text_en": "burn the midnight oil",
+            "meaning_zh": "挑燈夜戰；熬夜苦讀",
+            "example_en": "She burned the midnight oil to finish her science project on time.",
+            "source_variant_refs": [
+              "E2-V3"
+            ]
+          },
+          {
+            "learnable_ref": "L7",
+            "kind": "COLLOCATION",
+            "text_en": "translate into ...",
+            "meaning_zh": "轉化為……",
+            "example_en": "Hard work does not always translate into success.",
+            "source_variant_refs": [
+              "E4-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L8",
+            "kind": "PATTERN",
+            "text_en": "What ... is that ...",
+            "meaning_zh": "……的是……（分裂句）",
+            "example_en": "What I learned from the trip is that teamwork matters more than speed.",
+            "source_variant_refs": [
+              "E4-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L9",
+            "kind": "PHRASE",
+            "text_en": "do away with ...",
+            "meaning_zh": "廢除……",
+            "example_en": "Some people believe we should do away with plastic bags altogether.",
+            "source_variant_refs": [
+              "E5-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L10",
+            "kind": "PATTERN",
+            "text_en": "Far from ..., ...",
+            "meaning_zh": "絕不是……，而是……",
+            "example_en": "Far from being lazy, the students were simply exhausted.",
+            "source_variant_refs": [
+              "E5-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L11",
+            "kind": "PHRASE",
+            "text_en": "cut back on ...",
+            "meaning_zh": "減少……",
+            "example_en": "My family has cut back on eating out to save money.",
+            "source_variant_refs": [
+              "E6-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L12",
+            "kind": "COLLOCATION",
+            "text_en": "place emphasis on ...",
+            "meaning_zh": "重視……",
+            "example_en": "Modern schools place greater emphasis on creativity than on memorization.",
+            "source_variant_refs": [
+              "E6-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L13",
+            "kind": "PHRASE",
+            "text_en": "rather than ...",
+            "meaning_zh": "而不是……",
+            "example_en": "We should focus on solving the problem rather than blaming each other.",
+            "source_variant_refs": [
+              "E7-V2"
+            ]
+          }
+        ],
+        "notes_for_teacher_zh": "這位學生已經有 B2 的基礎，句型與段落結構都清楚，最值得練的是把「籠統的結論」升級成「精準的動詞與搭配」，例如用 undermine、translate into、place emphasis on 取代 do the opposite、lead to、include more。另外可多練習分詞構句、分裂句與同位語，讓轉折句與結尾句更有力；銜接方面則可減少 Instead 開頭的短句，改用 rather 或同位語把兩句合併。"
+      },
+      "flags": [],
+      "stats": {
+        "items": 7,
+        "minItemsRequired": 5,
+        "variants": 22,
+        "learnables": 13,
+        "byType": {
+          "LEXICAL": 6,
+          "COLLOCATION": 4,
+          "STRUCTURAL": 5,
+          "RHETORICAL": 2,
+          "IDEA_DEVELOPMENT": 3,
+          "CONCISION": 0,
+          "COHERENCE": 2
+        },
+        "byLevel": {
+          "A2": 0,
+          "B1": 0,
+          "B2": 19,
+          "C1": 3
+        },
+        "extendsIdea": 5,
+        "notPreserving": 5,
+        "nearMechanical": [],
+        "whichTail": 1,
+        "longLearnables": []
+      }
+    },
+    {
+      "id": "s03",
+      "band": "STRONG",
+      "title": "Fast Fashion",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latencyMs": 30676,
+          "valid": true,
+          "issueKinds": [],
+          "promptTokens": 2393,
+          "completionTokens": 5154
+        }
+      ],
+      "status": "OK",
+      "output": {
+        "schema_version": "expr-v1",
+        "items": [
+          {
+            "item_ref": "E1",
+            "source_quote": "it comes at a heavy cost to the environment",
+            "why_selected_zh": "「come at a cost to」是學測議論文很常用的表達，但學生只寫到「heavy cost」，可以再升級成更精準的搭配或句型，讓論點更有力。",
+            "variants": [
+              {
+                "variant_ref": "E1-V1",
+                "rewrite_en": "it takes a heavy toll on the environment",
+                "translation_zh": "它對環境造成沉重的代價。",
+                "teaching_point_zh": "把 come at a cost to 換成 take a toll on，是母語人士描述「造成負面影響」的固定搭配，比 cost 更有「持續損害」的畫面。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "議論文開頭指出某現象的負面影響",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V2",
+                "rewrite_en": "it carries a hidden environmental price tag",
+                "translation_zh": "它背後藏著一個環境代價。",
+                "teaching_point_zh": "用 price tag 的比喻取代抽象的 cost，把「代價」具體化成「標價」，呼應 cheap clothes 的主題，修辭更生動。",
+                "upgrade_type": "RHETORICAL",
+                "level": "B2",
+                "usage_context_zh": "開頭段點出表面便宜、實際昂貴的對比",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E1-V3",
+                "rewrite_en": "the environmental cost it carries is far from harmless",
+                "translation_zh": "它所帶來的環境代價絕非無害。",
+                "teaching_point_zh": "把 may seem harmless 和 heavy cost 合併成一句，用 far from harmless 形成「看似無害、實則不然」的轉折，句型更緊湊。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "開頭段反駁表面印象、表明立場",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E2",
+            "source_quote": "Producing a single cotton T-shirt requires a huge amount of water",
+            "why_selected_zh": "這句意思清楚，但「a huge amount of」偏籠統，且主詞是動名詞，可以示範更精準的量化表達與更高級的句型。",
+            "variants": [
+              {
+                "variant_ref": "E2-V1",
+                "rewrite_en": "It takes thousands of liters of water to produce a single cotton T-shirt",
+                "translation_zh": "生產一件棉質 T 恤需要數千公升的水。",
+                "teaching_point_zh": "把籠統的 a huge amount of 換成具體的 thousands of liters，用可想像的數量取代抽象形容，說服力更強。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "舉例說明某產品耗費大量資源",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E2-V2",
+                "rewrite_en": "A single cotton T-shirt can consume an enormous amount of water before it ever reaches a store",
+                "translation_zh": "一件棉質 T 恤在送進店裡之前，就可能消耗掉驚人的水量。",
+                "teaching_point_zh": "用 before it ever reaches a store 補出「生產階段」的時間點，讓讀者看到水是在衣服上架前就消耗掉的，論述更具體。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "說明產品在生產過程中的隱形成本",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增了「在衣服上架前」的時間點，強調生產階段的消耗，原句未明說。"
+              },
+              {
+                "variant_ref": "E2-V3",
+                "rewrite_en": "Producing just one cotton T-shirt swallows a staggering amount of water",
+                "translation_zh": "光是生產一件棉質 T 恤就吞掉驚人的水量。",
+                "teaching_point_zh": "用 swallow 這個動詞讓水「被吞掉」的畫面更具體，並以 staggering 取代 huge，語氣更有震撼力。",
+                "upgrade_type": "LEXICAL",
+                "level": "C1",
+                "usage_context_zh": "描述資源被大量消耗的驚人程度",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E3",
+            "source_quote": "most fast-fashion items are worn only a few times before being thrown away",
+            "why_selected_zh": "這句已經不錯，但「worn only a few times before being thrown away」可以升級成更精簡或更有對比感的句型，是學測高分作文常練的方向。",
+            "variants": [
+              {
+                "variant_ref": "E3-V1",
+                "rewrite_en": "most fast-fashion items are worn a few times and then discarded",
+                "translation_zh": "大多數快時尚單品穿幾次就被丟棄。",
+                "teaching_point_zh": "把 before being thrown away 改成 and then discarded，用分詞與連接詞並列動作，句子更俐落，discarded 也比 thrown away 更正式。",
+                "upgrade_type": "CONCISION",
+                "level": "B2",
+                "usage_context_zh": "描述物品被短暫使用後丟棄",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E3-V2",
+                "rewrite_en": "Hardly have most fast-fashion items been worn a few times when they are thrown away",
+                "translation_zh": "大多數快時尚單品才穿幾次，就被丟掉了。",
+                "teaching_point_zh": "用 Hardly ... when ... 的倒裝句型強調「才穿幾次就丟」的時間之短，句型層級明顯提升。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "C1",
+                "usage_context_zh": "強調某動作發生得極快、時間極短",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E3-V3",
+                "rewrite_en": "most fast-fashion items are worn only a handful of times, which makes their short lifespan painfully obvious",
+                "translation_zh": "大多數快時尚單品只穿幾次，這讓它們短暫的壽命顯而易見。",
+                "teaching_point_zh": "用 which 補出「壽命短」的評論，把單純的事實陳述升級成帶評價的句子，強化論點。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "在事實之後補上評論，強化論點",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增了「壽命短暫」的評論，原句只陳述穿幾次就丟的事實。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E4",
+            "source_quote": "landfills are filling up with clothes that could have been reused",
+            "why_selected_zh": "「could have been reused」是很好的假設語氣用法，但整句可以再升級成更有畫面或更精簡的寫法，並示範如何把「本可再利用」的惋惜感說得更強。",
+            "variants": [
+              {
+                "variant_ref": "E4-V1",
+                "rewrite_en": "landfills are overflowing with clothes that could easily have been reused",
+                "translation_zh": "垃圾掩埋場堆滿了原本輕易就能再利用的衣服。",
+                "teaching_point_zh": "把 filling up 換成 overflowing，畫面更強烈；加上 easily 讓「本可輕鬆再利用」的惋惜感更明顯。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "描述浪費資源、本可避免的情況",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E4-V2",
+                "rewrite_en": "clothes that could have been reused are instead piling up in landfills",
+                "translation_zh": "原本可以再利用的衣服，反而堆積在垃圾掩埋場。",
+                "teaching_point_zh": "把主詞改成 clothes，用 instead 點出「本可再利用卻被丟棄」的對比，句型重心更清楚。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "強調本可避免卻發生的浪費",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E4-V3",
+                "rewrite_en": "landfills are filling up with clothes that could have been reused, a waste that is entirely avoidable",
+                "translation_zh": "垃圾掩埋場堆滿了本可再利用的衣服，而這種浪費完全可以避免。",
+                "teaching_point_zh": "用同位語 a waste that is entirely avoidable 補上評論，把事實升級成帶評價的論述，語氣更強。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "在事實後補上評論，強化論點",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增了「這種浪費完全可以避免」的評論，原句未明說。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E5",
+            "source_quote": "the cheap synthetic fabrics release tiny plastic fibers into the ocean every time they are washed",
+            "why_selected_zh": "這句資訊完整，但「every time they are washed」可以升級成更精簡的分詞構句，且「release tiny plastic fibers」可換成更精準的搭配。",
+            "variants": [
+              {
+                "variant_ref": "E5-V1",
+                "rewrite_en": "the cheap synthetic fabrics shed tiny plastic fibers into the ocean with every wash",
+                "translation_zh": "廉價的合成布料每洗一次就脫落細小的塑膠纖維到海裡。",
+                "teaching_point_zh": "把 release 換成 shed，是描述布料「脫落纖維」更精準的動詞；with every wash 也比 every time they are washed 更精簡。",
+                "upgrade_type": "COLLOCATION",
+                "level": "B2",
+                "usage_context_zh": "描述衣物洗滌時釋放纖維",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E5-V2",
+                "rewrite_en": "when washed, the cheap synthetic fabrics release tiny plastic fibers into the ocean",
+                "translation_zh": "清洗時，廉價的合成布料會釋放細小的塑膠纖維到海裡。",
+                "teaching_point_zh": "用 when washed 的分詞構句取代 every time they are washed，省略主詞與 be 動詞，句子更俐落。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "描述某動作發生時的結果",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E5-V3",
+                "rewrite_en": "every wash sends tiny plastic fibers from the cheap synthetic fabrics straight into the ocean",
+                "translation_zh": "每一次清洗都把廉價合成布料的細小塑膠纖維直接送進海裡。",
+                "teaching_point_zh": "把主詞改成 every wash，用 send ... straight into 讓「每次清洗都直接送入海洋」的因果更直接、畫面更強。",
+                "upgrade_type": "RHETORICAL",
+                "level": "B2",
+                "usage_context_zh": "強調某行為每次都造成直接後果",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              }
+            ]
+          },
+          {
+            "item_ref": "E6",
+            "source_quote": "As consumers, we have more power than we think",
+            "why_selected_zh": "這句是轉折段的開頭，意思清楚但偏口語，可以升級成更有力度的句型，示範如何用分裂句或倒裝強調「消費者力量」。",
+            "variants": [
+              {
+                "variant_ref": "E6-V1",
+                "rewrite_en": "As consumers, we hold more power than we often realize",
+                "translation_zh": "身為消費者，我們擁有的力量比我們常意識到的更多。",
+                "teaching_point_zh": "把 have 換成 hold，搭配 power 更自然；often realize 也比 think 更精準，指「意識到」而非「想到」。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "轉折段開頭強調讀者的影響力",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E6-V2",
+                "rewrite_en": "It is as consumers that we hold more power than we think",
+                "translation_zh": "正是身為消費者，我們擁有的力量比我們想的更多。",
+                "teaching_point_zh": "用 It is ... that ... 的分裂句強調「身為消費者」這個身分，語氣更有力。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "C1",
+                "usage_context_zh": "強調某身分或某因素的重要性",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E6-V3",
+                "rewrite_en": "As consumers, we have more power than we think, and that power begins with our daily choices",
+                "translation_zh": "身為消費者，我們的力量比我們想的更多，而這份力量就從日常選擇開始。",
+                "teaching_point_zh": "在句尾補上「力量從日常選擇開始」，把抽象的「有力量」連接到下一句的具體行動，銜接更順。",
+                "upgrade_type": "COHERENCE",
+                "level": "B2",
+                "usage_context_zh": "轉折段開頭，引出後文的具體行動",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增了「力量從日常選擇開始」的說明，原句只說我們比想像中更有力量。"
+              }
+            ]
+          },
+          {
+            "item_ref": "E7",
+            "source_quote": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a difference",
+            "why_selected_zh": "這句列出三個具體行動，結構不錯，但「simple steps that can make a difference」偏籠統，可以升級成更精準的收尾，並示範如何把「簡單行動」說得更有說服力。",
+            "variants": [
+              {
+                "variant_ref": "E7-V1",
+                "rewrite_en": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a real difference",
+                "translation_zh": "買更少但更好的衣服、到二手店購物、和朋友交換衣服，都是能真正帶來改變的簡單行動。",
+                "teaching_point_zh": "在 make a difference 前加上 real，讓「真正帶來改變」的語氣更強，是收尾段常見的強化方式。",
+                "upgrade_type": "LEXICAL",
+                "level": "B2",
+                "usage_context_zh": "結論段強調行動的有效性",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E7-V2",
+                "rewrite_en": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps, yet together they can make a real difference",
+                "translation_zh": "買更少但更好的衣服、到二手店購物、和朋友交換衣服，這些都是簡單的行動，但合起來就能真正帶來改變。",
+                "teaching_point_zh": "用 yet together 點出「個別簡單、合起來有效」的對比，讓結論更有層次。",
+                "upgrade_type": "STRUCTURAL",
+                "level": "B2",
+                "usage_context_zh": "結論段強調小行動的累積效果",
+                "preserves_meaning": true,
+                "extends_idea": false,
+                "meaning_change_note_zh": null
+              },
+              {
+                "variant_ref": "E7-V3",
+                "rewrite_en": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a difference, and each one starts with a single choice",
+                "translation_zh": "買更少但更好的衣服、到二手店購物、和朋友交換衣服，都是能帶來改變的簡單行動，而每一個都從一個選擇開始。",
+                "teaching_point_zh": "在句尾補上「每個行動都從一個選擇開始」，把結論拉回讀者身上，收尾更有號召力。",
+                "upgrade_type": "IDEA_DEVELOPMENT",
+                "level": "B2",
+                "usage_context_zh": "結論段號召讀者採取行動",
+                "preserves_meaning": false,
+                "extends_idea": true,
+                "meaning_change_note_zh": "新增了「每個行動都從一個選擇開始」的號召，原句只列出簡單行動。"
+              }
+            ]
+          }
+        ],
+        "learnables": [
+          {
+            "learnable_ref": "L1",
+            "kind": "COLLOCATION",
+            "text_en": "take a toll on",
+            "meaning_zh": "對……造成損害",
+            "example_en": "Long working hours take a toll on both physical and mental health.",
+            "source_variant_refs": [
+              "E1-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L2",
+            "kind": "PHRASE",
+            "text_en": "far from harmless",
+            "meaning_zh": "絕非無害",
+            "example_en": "The new policy is far from harmless to small businesses.",
+            "source_variant_refs": [
+              "E1-V3"
+            ]
+          },
+          {
+            "learnable_ref": "L3",
+            "kind": "PATTERN",
+            "text_en": "Hardly ... when ...",
+            "meaning_zh": "才……就……",
+            "example_en": "Hardly had the bell rung when the students rushed out of the classroom.",
+            "source_variant_refs": [
+              "E3-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L4",
+            "kind": "COLLOCATION",
+            "text_en": "overflow with",
+            "meaning_zh": "堆滿、充滿",
+            "example_en": "The city's shelters were overflowing with volunteers after the flood.",
+            "source_variant_refs": [
+              "E4-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L5",
+            "kind": "COLLOCATION",
+            "text_en": "shed ... fibers",
+            "meaning_zh": "脫落……纖維",
+            "example_en": "Some fabrics shed fibers every time they are washed.",
+            "source_variant_refs": [
+              "E5-V1"
+            ]
+          },
+          {
+            "learnable_ref": "L6",
+            "kind": "PATTERN",
+            "text_en": "when washed",
+            "meaning_zh": "清洗時（分詞構句）",
+            "example_en": "When heated, the metal expands quickly.",
+            "source_variant_refs": [
+              "E5-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L7",
+            "kind": "PATTERN",
+            "text_en": "It is ... that ...",
+            "meaning_zh": "正是……（分裂句）",
+            "example_en": "It is hard work that makes the difference, not luck.",
+            "source_variant_refs": [
+              "E6-V2"
+            ]
+          },
+          {
+            "learnable_ref": "L8",
+            "kind": "PHRASE",
+            "text_en": "make a real difference",
+            "meaning_zh": "真正帶來改變",
+            "example_en": "Small daily habits can make a real difference to the environment.",
+            "source_variant_refs": [
+              "E7-V1",
+              "E7-V2"
+            ]
+          }
+        ],
+        "notes_for_teacher_zh": "這位學生已有 B2 程度，句子結構與資訊安排都不錯，最值得練的是「把籠統的表達升級成精準搭配或高級句型」：例如 take a toll on、shed fibers、Hardly ... when ... 倒裝、It is ... that ... 分裂句。另外可多練結論段的號召力，把「簡單行動」說得更有層次，而不是只停在 make a difference。"
+      },
+      "flags": [],
+      "stats": {
+        "items": 7,
+        "minItemsRequired": 5,
+        "variants": 21,
+        "learnables": 8,
+        "byType": {
+          "LEXICAL": 5,
+          "COLLOCATION": 2,
+          "STRUCTURAL": 6,
+          "RHETORICAL": 2,
+          "IDEA_DEVELOPMENT": 4,
+          "CONCISION": 1,
+          "COHERENCE": 1
+        },
+        "byLevel": {
+          "A2": 0,
+          "B1": 0,
+          "B2": 18,
+          "C1": 3
+        },
+        "extendsIdea": 5,
+        "notPreserving": 5,
+        "nearMechanical": [
+          {
+            "source": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a difference",
+            "rewrite": "Buying fewer but better clothes, shopping at second-hand stores, and swapping clothes with friends are simple steps that can make a real difference",
+            "type": "LEXICAL"
+          }
+        ],
+        "whichTail": 1,
+        "longLearnables": []
+      }
+    }
+  ]
+}
