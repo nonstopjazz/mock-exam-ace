@@ -172,6 +172,12 @@ AS $$
   SELECT jsonb_build_object(
     'set_id', es.id,
     'essay_id', es.essay_id,
+    -- M1：畫面需要的作文資訊。內容取自這份教材生成時用的那一版 writing_texts
+    'essay', (SELECT jsonb_build_object('title', s.title, 'topic', s.essay_topic, 'submitted_at', s.submitted_at,
+                                        'content', t.content)
+                FROM public.writing_submissions s
+                LEFT JOIN public.writing_texts t ON t.id = es.text_id
+               WHERE s.id = es.essay_id),
     'status', es.status,
     'published_at', es.published_at,
     'teacher_note', es.teacher_note,
@@ -981,7 +987,8 @@ DECLARE
 BEGIN
   RETURN coalesce((
     SELECT jsonb_agg(jsonb_build_object(
-      'id', b.id, 'target_type', b.target_type, 'snapshot', b.snapshot,
+      'id', b.id, 'target_type', b.target_type, 'variant_id', b.variant_id, 'learnable_id', b.learnable_id,
+      'snapshot', b.snapshot,
       'source_essay_id', b.source_essay_id, 'source_essay_title', s.title, 'source_quote', b.source_quote,
       'status', b.status, 'review_state', b.review_state, 'personal_note', b.personal_note,
       'saved_at', b.saved_at,

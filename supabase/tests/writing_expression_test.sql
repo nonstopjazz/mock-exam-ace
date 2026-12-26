@@ -207,6 +207,7 @@ BEGIN
     v_r->'provenance' = 'null'::jsonb AND v_r->'quality_flags' = 'null'::jsonb AND v_r->'notes_for_teacher_zh' = 'null'::jsonb
     AND NOT (v_r::text LIKE '%"ai_snapshot": {%'));
   PERFORM pg_temp.ok('學生看得到老師的話', v_r->>'teacher_note' = '先練搭配詞！');
+  PERFORM pg_temp.ok('學生看得到自己作文的標題與內容', v_r->'essay'->>'title' = 'Smartphones at School' AND v_r->'essay'->>'content' = 'fictional essay');
   PERFORM pg_temp.ok('學生只看到挑選的學習單位（2）', jsonb_array_length(v_r->'learnables') = 2);
   PERFORM pg_temp.ok('學生看得到推薦清單 3 項、必學在前、老師版說明', jsonb_array_length(v_r->'recommendations') = 3
     AND v_r->'recommendations'->0->>'priority' = 'MUST_LEARN'

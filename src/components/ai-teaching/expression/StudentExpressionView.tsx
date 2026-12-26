@@ -23,7 +23,8 @@ import { LearningListCard, LearningListView } from "./LearningListView";
  */
 
 export interface StudentActions {
-  save: (type: "VARIANT" | "LEARNABLE", id: string, note?: string | null) => { alreadySaved: boolean };
+  /** 原型是同步的；接上 RPC 的版本回傳 Promise */
+  save: (type: "VARIANT" | "LEARNABLE", id: string, note?: string | null) => { alreadySaved: boolean } | Promise<{ alreadySaved: boolean }>;
 }
 
 export function StudentExpressionView({ view, bank, actions }: { view: StudentView | null; bank: LabBankItem[]; actions: StudentActions }) {
@@ -46,11 +47,15 @@ export function StudentExpressionView({ view, bank, actions }: { view: StudentVi
   const saved = new Set(bank.map((b) => b.target_id));
   const savedKeys = new Set(bank.map((b) => `${b.target_type}:${b.target_id}`));
   const doSave = (type: "VARIANT" | "LEARNABLE", id: string, note: string | null = null) => {
+    const ok = (r: { alreadySaved: boolean }) =>
+      toast.success(r.alreadySaved ? "已經在你的寫作筆記裡了" : note ? "已寫入你的寫作筆記" : "已收藏到你的寫作筆記");
+    const fail = (e: unknown) => toast.error(e instanceof LabError ? e.message : "收藏失敗，請再試一次");
     try {
       const r = actions.save(type, id, note);
-      toast.success(r.alreadySaved ? "已經在你的寫作筆記裡了" : note ? "已寫入你的寫作筆記" : "已收藏到你的寫作筆記");
+      if (r instanceof Promise) r.then(ok, fail);
+      else ok(r);
     } catch (e) {
-      toast.error(e instanceof LabError ? e.message : "收藏失敗，請再試一次");
+      fail(e);
     }
   };
 

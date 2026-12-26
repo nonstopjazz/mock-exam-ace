@@ -11,14 +11,15 @@ import {
 import { LEARNABLE_KIND_LABEL_ZH, UPGRADE_TYPE_LABEL_ZH, type LearnableKind, type UpgradeType } from "@/lib/ai-teaching/expressionContract";
 import type { LabBankItem, LabLearnable } from "@/lib/ai-teaching/expressionLabStore";
 import type { MockEssay } from "@/lib/ai-teaching/mockExpressionData";
-import { BankStatusBadge } from "./expressionUi";
+import { BankStatusBadge, RecommendationBadge } from "./expressionUi";
 
 /**
  * 個人寫作表達筆記（Task D 原型）
  *
  * 每一則都追溯得到：來源作文、來源原句、收藏的內容、收藏時間、老師審核狀態、事件紀錄。
  */
-export function ExpressionBankPanel({ bank, onPractice }: { bank: LabBankItem[]; onPractice: (id: string) => void }) {
+/** onPractice 省略時不顯示「我練習過了」（M1 正式版尚無練習紀錄 RPC） */
+export function ExpressionBankPanel({ bank, onPractice }: { bank: LabBankItem[]; onPractice?: (id: string) => void }) {
   return (
     <div className="space-y-6">
       <Card className="p-4">
@@ -47,6 +48,8 @@ export function ExpressionBankPanel({ bank, onPractice }: { bank: LabBankItem[];
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {bank.map((b) => {
             const s = b.snapshot as Record<string, string>;
+            // 老師推薦的項目，收藏時一併凍結了推薦等級
+            const rec = (b.snapshot as { teacher_recommendation?: { priority?: "MUST_LEARN" | "RECOMMENDED" } }).teacher_recommendation;
             const isVariant = b.target_type === "VARIANT";
             return (
               <Card key={b.id} className="p-4 transition-all duration-300 hover:shadow-lg">
@@ -57,7 +60,8 @@ export function ExpressionBankPanel({ bank, onPractice }: { bank: LabBankItem[];
                   </Badge>
                   <Badge variant="outline" className="border-success/20 bg-success/10 text-success">老師已審核</Badge>
                 </div>
-                <p className="break-words font-medium text-foreground">{isVariant ? s.rewrite_en : s.text_en}</p>
+                {rec?.priority && <div className="mb-1"><RecommendationBadge priority={rec.priority} /></div>}
+                <p className="break-words font-medium text-foreground">{isVariant ? s.rewrite_en : (s.reusable_pattern ?? s.text_en)}</p>
                 <p className="text-sm text-muted-foreground">{isVariant ? s.translation_zh : s.meaning_zh}</p>
                 {b.personal_note && <p className="mt-2 rounded bg-primary/5 px-2 py-1 text-sm text-foreground">📝 {b.personal_note}</p>}
                 <div className="mt-3 space-y-0.5 border-t border-border pt-2 text-xs text-muted-foreground">
@@ -65,9 +69,11 @@ export function ExpressionBankPanel({ bank, onPractice }: { bank: LabBankItem[];
                   <p className="break-words">來源原句：{b.source_quote}</p>
                   <p>收藏於 {new Date(b.saved_at).toLocaleString("zh-TW")} · 紀錄 {b.events.length} 筆</p>
                 </div>
-                <Button variant="outline" size="sm" className="mt-3" onClick={() => onPractice(b.id)}>
-                  <Dumbbell className="mr-2 h-4 w-4" />我練習過了
-                </Button>
+                {onPractice && (
+                  <Button variant="outline" size="sm" className="mt-3" onClick={() => onPractice(b.id)}>
+                    <Dumbbell className="mr-2 h-4 w-4" />我練習過了
+                  </Button>
+                )}
               </Card>
             );
           })}
