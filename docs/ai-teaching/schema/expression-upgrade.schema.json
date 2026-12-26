@@ -1,13 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://gsat.ilearn.blog/schemas/expression-upgrade/expr-v1.json",
-  "title": "Writing Expression Upgrade output (expr-v1)",
-  "description": "DeepSeek 產出的作文進階表達法。結構層面的定義；跨欄位規則（原句逐字出自作文、每處至少 2 種類型、LEXICAL 不超過 40%、不可出現作文沒有的數字、learnable 必須出現在來源改寫中等）由 api/_lib/expressionContract.ts 的 validateExpressionUpgrade 強制，JSON Schema 無法表達。items 的最少數量依作文長度在 3–5 之間（minItemsForEssay）。",
+  "$id": "https://gsat.ilearn.blog/schemas/expression-upgrade/expr-v2.json",
+  "title": "Writing Expression Upgrade output (expr-v2)",
+  "description": "DeepSeek 產出的作文進階表達法（M1：expr-v2）。結構層面的定義；跨欄位規則（原句逐字出自作文、每處至少 2 種類型、LEXICAL 不超過 40%、不可出現作文沒有的數字／數量／研究說法、不可只是改文法或同程度換字、倒裝／分裂句／句尾 which 每種最多 2 則、learnable 與 reusable_pattern 必須出現在來源改寫中、遷移例句要用到該表達且主題不重複等）由 api/_lib/expressionContract.ts 的 validateExpressionUpgrade 強制，JSON Schema 無法表達。items 的最少數量依作文長度在 3–5 之間（minItemsForEssay）。",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "items", "learnables", "notes_for_teacher_zh"],
+  "required": [
+    "schema_version",
+    "items",
+    "learnables",
+    "notes_for_teacher_zh"
+  ],
   "properties": {
-    "schema_version": { "const": "expr-v1" },
+    "schema_version": {
+      "const": "expr-v2"
+    },
     "items": {
       "type": "array",
       "minItems": 3,
@@ -15,30 +22,97 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["item_ref", "source_quote", "why_selected_zh", "variants"],
+        "required": [
+          "item_ref",
+          "source_quote",
+          "why_selected_zh",
+          "variants"
+        ],
         "properties": {
-          "item_ref": { "type": "string", "pattern": "^E[0-9]+$" },
-          "source_quote": { "type": "string", "minLength": 1, "description": "必須逐字出自學生作文" },
-          "why_selected_zh": { "type": "string", "minLength": 1 },
+          "item_ref": {
+            "type": "string",
+            "pattern": "^E[0-9]+$"
+          },
+          "source_quote": {
+            "type": "string",
+            "minLength": 1,
+            "description": "必須逐字出自學生作文"
+          },
+          "why_selected_zh": {
+            "type": "string",
+            "minLength": 1
+          },
           "variants": {
             "type": "array",
-            "minItems": 3,
-            "maxItems": 5,
+            "minItems": 2,
+            "maxItems": 4,
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["variant_ref", "rewrite_en", "translation_zh", "teaching_point_zh", "upgrade_type", "level", "usage_context_zh", "preserves_meaning", "extends_idea", "meaning_change_note_zh"],
+              "required": [
+                "variant_ref",
+                "rewrite_en",
+                "translation_zh",
+                "teaching_point_zh",
+                "upgrade_type",
+                "level",
+                "usage_context_zh",
+                "preserves_meaning",
+                "extends_idea",
+                "meaning_change_note_zh"
+              ],
               "properties": {
-                "variant_ref": { "type": "string", "pattern": "^E[0-9]+-V[0-9]+$" },
-                "rewrite_en": { "type": "string", "minLength": 1 },
-                "translation_zh": { "type": "string", "minLength": 1 },
-                "teaching_point_zh": { "type": "string", "minLength": 1 },
-                "upgrade_type": { "enum": ["LEXICAL", "COLLOCATION", "STRUCTURAL", "RHETORICAL", "IDEA_DEVELOPMENT", "CONCISION", "COHERENCE"] },
-                "level": { "enum": ["A2", "B1", "B2", "C1"] },
-                "usage_context_zh": { "type": "string", "minLength": 1 },
-                "preserves_meaning": { "type": "boolean" },
-                "extends_idea": { "type": "boolean" },
-                "meaning_change_note_zh": { "type": ["string", "null"] }
+                "variant_ref": {
+                  "type": "string",
+                  "pattern": "^E[0-9]+-V[0-9]+$"
+                },
+                "rewrite_en": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "translation_zh": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "teaching_point_zh": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "upgrade_type": {
+                  "enum": [
+                    "LEXICAL",
+                    "COLLOCATION",
+                    "STRUCTURAL",
+                    "RHETORICAL",
+                    "IDEA_DEVELOPMENT",
+                    "CONCISION",
+                    "COHERENCE"
+                  ]
+                },
+                "level": {
+                  "enum": [
+                    "A2",
+                    "B1",
+                    "B2",
+                    "C1"
+                  ]
+                },
+                "usage_context_zh": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "preserves_meaning": {
+                  "type": "boolean"
+                },
+                "extends_idea": {
+                  "type": "boolean"
+                },
+                "meaning_change_note_zh": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
           }
@@ -48,21 +122,102 @@
     "learnables": {
       "type": "array",
       "minItems": 3,
-      "maxItems": 30,
+      "maxItems": 12,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["learnable_ref", "kind", "text_en", "meaning_zh", "example_en", "source_variant_refs"],
+        "required": [
+          "learnable_ref",
+          "kind",
+          "text_en",
+          "meaning_zh",
+          "reusable_pattern",
+          "pattern_explanation_zh",
+          "usage_constraints",
+          "transfer_examples",
+          "source_variant_refs"
+        ],
         "properties": {
-          "learnable_ref": { "type": "string", "pattern": "^L[0-9]+$" },
-          "kind": { "enum": ["WORD", "PHRASE", "COLLOCATION", "PATTERN", "EXPRESSION"] },
-          "text_en": { "type": "string", "minLength": 1 },
-          "meaning_zh": { "type": "string", "minLength": 1 },
-          "example_en": { "type": "string", "minLength": 1 },
-          "source_variant_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^E[0-9]+-V[0-9]+$" } }
+          "learnable_ref": {
+            "type": "string",
+            "pattern": "^L[0-9]+$"
+          },
+          "kind": {
+            "enum": [
+              "WORD",
+              "PHRASE",
+              "COLLOCATION",
+              "PATTERN",
+              "EXPRESSION"
+            ]
+          },
+          "text_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meaning_zh": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reusable_pattern": {
+            "type": "string",
+            "minLength": 1,
+            "description": "可套用的骨架，用 ... / N / V-ing / sb / sth 或中文標出可替換的位置"
+          },
+          "pattern_explanation_zh": {
+            "type": "string",
+            "minLength": 1
+          },
+          "usage_constraints": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transfer_examples": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "topic_zh",
+                "example_en",
+                "translation_zh"
+              ],
+              "properties": {
+                "topic_zh": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "example_en": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "translation_zh": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "source_variant_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]+-V[0-9]+$"
+            }
+          }
         }
       }
     },
-    "notes_for_teacher_zh": { "type": "string" }
+    "notes_for_teacher_zh": {
+      "type": "string"
+    }
   }
 }

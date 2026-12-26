@@ -1,0 +1,49 @@
+{
+  "reviewer_prompt_version": "expr-review-v1-def186780a18",
+  "ground_truth": {
+    "problems": 28,
+    "goods": 26
+  },
+  "rule_baseline": {
+    "problems": 28,
+    "problems_flagged": 18,
+    "goods": 26,
+    "goods_flagged": 1,
+    "per_kind": {
+      "UNNATURAL": {
+        "expected": 6,
+        "caught": 0
+      },
+      "NO_IMPROVEMENT": {
+        "expected": 4,
+        "caught": 0
+      },
+      "PARALLEL_SWAP": {
+        "expected": 4,
+        "caught": 2
+      },
+      "NEAR_DUPLICATE": {
+        "expected": 1,
+        "caught": 1
+      },
+      "MEANING_SHIFT": {
+        "expected": 4,
+        "caught": 0
+      },
+      "CORRECTION_ONLY": {
+        "expected": 3,
+        "caught": 3
+      },
+      "INTENSITY_SHIFT": {
+        "expected": 9,
+        "caught": 9
+      }
+    }
+  },
+  "reviewer_cost_estimate": {
+    "calls": 15,
+    "prompt_tokens_est": 34409,
+    "completion_tokens_est": 36740,
+    "note": "粗估：英文約 4 字元 1 token、中文約 0.7 token/字；輸出每則改寫約 110 token。實際以 DeepSeek 回傳的 usage 為準"
+  }
+}
