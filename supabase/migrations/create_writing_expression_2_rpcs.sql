@@ -1,11 +1,10 @@
 -- =====================================================
 -- Writing Expression Upgrade（作文進階表達法）2／2：存取函式
 --
--- 🔴 這份 SQL 要執行兩次：先在 gsat-staging 執行並確認，再在 production 執行。
---    （gsat-staging 在 Supabase 免費組織，可能已自動暫停：執行前先 Restore。見 docs/STAGING.md）
+-- 🔴 執行前必須取得網站擁有者批准。gsat-staging 已不再維護（2026-12-26 改為本機驗收＋正式站白名單測試）。
+--    本機驗收：scripts/writing-coach-local-acceptance.ts；正式站步驟與回滾：docs/ai-teaching/M1_PRODUCTION_CANARY_RUNBOOK.md
 --
--- 🛑 M0 原型、M1 修訂：【尚未經過審核，不要執行】。先執行 create_writing_expression_1_tables.sql。
---    staging 執行步驟與回滾：docs/ai-teaching/M1_STAGING_RUNBOOK.md
+-- 🛑 M0 原型、M1 修訂：【本機驗收已通過；正式執行須經擁有者批准】。先執行 create_writing_expression_1_tables.sql。
 --
 -- M1 新增
 --   • 學生端函式一律先檢查 learn_feature_enabled('writing_coach')（功能旗標；預設沒有人開）
@@ -27,6 +26,11 @@
 -- 🛑 學生端永遠拿不到：ai_snapshot、quality_flags、flags、事實確認紀錄、notes_for_teacher_zh、
 --    AI Reviewer 結果、未挑選或已刪除的內容、草稿。
 -- =====================================================
+
+BEGIN;
+-- 新表的外鍵會短暫鎖住 writing_submissions／writing_texts／auth.users：等不到鎖就放棄，不讓登入與交作文排隊
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '60s';
 
 DO $$
 BEGIN
@@ -1044,3 +1048,5 @@ GRANT EXECUTE ON FUNCTION writing_expression_admin_update_recommendation(UUID, J
 GRANT EXECUTE ON FUNCTION writing_expression_admin_unrecommend(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION writing_expression_admin_move_recommendation(UUID, INTEGER) TO authenticated;
 GRANT EXECUTE ON FUNCTION writing_expression_student_list() TO authenticated;
+
+COMMIT;

@@ -9,6 +9,7 @@ import {
   LabError, addTeacherVariant, buildInitialState, followup, markLearnable, markVariant, practiceBankItem,
   publish, saveToBank, selectRecommended, selectedCounts, studentView, unpublish, updateVariant,
   recommend, unrecommend, setRecommendationPriority, updateRecommendation, moveRecommendation, learningList, clearFactCheck,
+  isTeacherEdited,
 } from "../src/lib/ai-teaching/expressionLabStore";
 import { buildLearningListLineDraft } from "../src/lib/ai-teaching/expressionRecommendations";
 import { MOCK_ESSAY, MOCK_EXPRESSION_OUTPUT } from "../src/lib/ai-teaching/mockExpressionData";
@@ -125,6 +126,16 @@ check("確認後可以挑選", markVariant(f, fv.id, true).set.items[1].variants
 const long = buildLineDraft({ studentName: "A", essayTitle: "B", teacherNote: null,
   items: Array.from({ length: 200 }, () => ({ source_quote: "x".repeat(60), variants: [{ rewrite_en: "y".repeat(60), translation_zh: "中", upgrade_type: "LEXICAL" as const }] })), learnables: [] });
 check(`LINE 草稿不超過 ${LINE_MESSAGE_LIMIT} 字`, long.length <= LINE_MESSAGE_LIMIT && long.endsWith("請到網站查看）"));
+
+// 「老師修改過」只看內容，不看挑選
+{
+  const e0 = buildInitialState();
+  const vid = e0.set.items[0].variants[0].id;
+  const picked = markVariant(e0, vid, true);
+  check("只挑選、沒改內容 → 不算老師修改過", !isTeacherEdited(picked.set.items[0].variants[0]));
+  const changed = updateVariant(picked, vid, { translation_zh: "老師改過的翻譯" });
+  check("改了翻譯 → 算老師修改過", isTeacherEdited(changed.set.items[0].variants[0]));
+}
 
 console.log(`\n${passed} 通過，${failed} 失敗`);
 if (failed > 0) process.exit(1);

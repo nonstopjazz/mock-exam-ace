@@ -45,3 +45,4 @@ generated/
 supabase/migrations/*_reading_import_data*.sql
 test-results/
 playwright-report/
+dist-acceptance
