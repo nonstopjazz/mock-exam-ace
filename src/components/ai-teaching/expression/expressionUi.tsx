@@ -77,3 +77,13 @@ export function MeaningNote({ preserves, extendsIdea, note }: { preserves: boole
     </p>
   );
 }
+
+/** 「老師推薦／必學」標記：學生端與老師端共用，學生一眼就能分辨 */
+export function RecommendationBadge({ priority }: { priority: "MUST_LEARN" | "RECOMMENDED" | null | undefined }) {
+  if (!priority) return null;
+  return priority === "MUST_LEARN" ? (
+    <Badge variant="outline" className="shrink-0 border-accent/20 bg-accent/10 font-medium text-accent">必學</Badge>
+  ) : (
+    <Badge variant="outline" className="shrink-0 border-primary/20 bg-primary/10 font-medium text-primary">老師推薦</Badge>
+  );
+}

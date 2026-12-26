@@ -12,7 +12,8 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { LEARNABLE_KIND_LABEL_ZH } from "@/lib/ai-teaching/expressionContract";
 import { LabError, type LabBankItem, type StudentView } from "@/lib/ai-teaching/expressionLabStore";
-import { LevelBadge, MeaningNote, SourceQuote, UpgradeTypeBadge } from "./expressionUi";
+import { LevelBadge, MeaningNote, RecommendationBadge, SourceQuote, UpgradeTypeBadge } from "./expressionUi";
+import { LearningListCard, LearningListView } from "./LearningListView";
 
 /**
  * 學生端：每一處原文下方列出老師挑選的升級版本。
@@ -43,6 +44,7 @@ export function StudentExpressionView({ view, bank, actions }: { view: StudentVi
   }
 
   const saved = new Set(bank.map((b) => b.target_id));
+  const savedKeys = new Set(bank.map((b) => `${b.target_type}:${b.target_id}`));
   const doSave = (type: "VARIANT" | "LEARNABLE", id: string, note: string | null = null) => {
     try {
       const r = actions.save(type, id, note);
@@ -61,6 +63,14 @@ export function StudentExpressionView({ view, bank, actions }: { view: StudentVi
         </Card>
       )}
 
+      {view.learning_list.length > 0 && (
+        <LearningListCard count={view.learning_list.length}>
+          <p className="mb-3 text-sm text-muted-foreground">老師從你的作文裡挑出最值得帶走的表達。「必學」的請優先練熟，下一篇作文試著用用看。</p>
+          <LearningListView entries={view.learning_list} savedKeys={savedKeys} onSave={(e) => doSave(e.target_type, e.target_id)} />
+        </LearningListCard>
+      )}
+
+      {view.items.length > 0 && <h3 className="pt-2 font-semibold text-foreground">逐句看升級寫法</h3>}
       {view.items.map((item, idx) => (
         <Card key={item.id} className="p-4 md:p-6">
           <div className="mb-3 flex items-start justify-between gap-3">
@@ -80,6 +90,7 @@ export function StudentExpressionView({ view, bank, actions }: { view: StudentVi
                 <div className="flex items-start gap-3 p-3">
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
+                      <RecommendationBadge priority={v.recommendation_priority} />
                       <UpgradeTypeBadge type={v.upgrade_type} />
                       <LevelBadge level={v.level} />
                     </div>
@@ -122,16 +133,22 @@ export function StudentExpressionView({ view, bank, actions }: { view: StudentVi
               <div key={l.id} className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <Badge variant="outline" className="mb-1">{LEARNABLE_KIND_LABEL_ZH[l.kind]}</Badge>
-                    <p className="break-words font-medium text-foreground">{l.text_en}</p>
+                    <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                      <RecommendationBadge priority={l.recommendation_priority} />
+                      <Badge variant="outline">{LEARNABLE_KIND_LABEL_ZH[l.kind]}</Badge>
+                    </div>
+                    <p className="break-words font-medium text-foreground">{l.reusable_pattern || l.text_en}</p>
                     <p className="text-sm text-muted-foreground">{l.meaning_zh}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{l.pattern_explanation_zh}</p>
                   </div>
                   <Button variant={saved.has(l.id) ? "secondary" : "outline"} size="sm" className="shrink-0"
                     onClick={() => doSave("LEARNABLE", l.id)} aria-label={`收藏${LEARNABLE_KIND_LABEL_ZH[l.kind]}`}>
                     {saved.has(l.id) ? <BookmarkCheck className="h-4 w-4" /> : <BookmarkPlus className="h-4 w-4" />}
                   </Button>
                 </div>
-                <p className="mt-2 text-xs italic text-muted-foreground">例：{l.example_en}</p>
+                {l.transfer_examples.slice(0, 2).map((x) => (
+                  <p key={x.example_en} className="mt-2 break-words text-xs italic text-muted-foreground">［{x.topic_zh}］{x.example_en}</p>
+                ))}
               </div>
             ))}
           </div>
