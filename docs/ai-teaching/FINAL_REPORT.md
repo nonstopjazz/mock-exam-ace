@@ -103,7 +103,7 @@
 
 | 測試 | 指令 | 結果 |
 |---|---|---|
-| 契約／驗證器／產生流程（假模型，含重試、修復、快取、去重）／prompt／schema 一致性 | `npm run verify:expression-upgrade` | **59 / 59** |
+| 契約／驗證器／產生流程（假模型，含重試、修復、快取、去重）／prompt／schema 一致性／真模型回歸案例 | `npm run verify:expression-upgrade` | **73 / 73** |
 | 表達筆記（候選偵測、狀態機、四種運用、時間順序） | `npm run verify:expression-bank` | **25 / 25** |
 | 原型資料層與 LINE 草稿 | `npm run verify:expression-lab` | **19 / 19** |
 | Concierge（等級、規則、狀態機、SEND 拒絕、紀錄） | `npm run verify:concierge` | **26 / 26** |
@@ -113,7 +113,11 @@
 | `npm run build` | — | 成功 |
 | `tsc` | — | 新檔案 0 錯誤；既有檔案 20 個錯誤與本次無關（改動前後相同） |
 
-**沒有測到的**：真實 DeepSeek 的輸出品質與成本；真實 Supabase 上的 migration；真實學生資料。
+**真模型評估（經你批准後補做，2026-12-26）**：15 篇虛構作文跑 DeepSeek，詳見 `07_DEEPSEEK_EVAL.md`。
+重點：驗證器有一條規則太嚴（學習單位的詞形比對），已修正；弱、中程度作文的改寫品質好，強作文常出現平行替換，需老師把關；
+每篇約 1–1.5 萬 token；單次呼叫平均 24 秒，加修正會超過既有 worker 的 50 秒期限。
+
+**沒有測到的**：真實 Supabase 上的 migration；真實學生資料。
 
 ---
 
@@ -167,7 +171,7 @@ Branch：`claude/eloquent-franklin-tl13n6`（已 push；**未合併、未開 PR*
 | # | 事項 | 我的建議 |
 |---|---|---|
 | 1 | **執行兩個 expression migration**（先 staging） | 先看 `03` 第 6 節與 SQL 檔，確認後在 staging 跑 |
-| 2 | **呼叫 DeepSeek 跑 10–20 篇虛構作文**，量測品質、驗證失敗率、token 成本 | 建議做，這是決定要不要上線的關鍵資料 |
+| 2 | ~~呼叫 DeepSeek 跑虛構作文~~ **已完成**（見 07）。下一步：依 07 第 3 節改 prompt 後**再跑一次比較**（約 15–25 次呼叫） | 建議做 |
 | 3 | **新增 API 端點**（會產生 Vercel preview 部署） | 先做老師手動按鈕 + feature flag，預設關閉 |
 | 4 | **每日上限**（建議進階表達法 50 篇/日起步） | |
 | 5 | **精熟門檻**：兩篇不同作文 + 至少一次老師確認 | |

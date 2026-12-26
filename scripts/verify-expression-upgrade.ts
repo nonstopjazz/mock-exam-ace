@@ -30,6 +30,7 @@ import {
   expressionMessages,
   type ExpressionEssayInput,
 } from "../api/_lib/expressionPrompts";
+import { learnableAppearsIn } from "../api/_lib/expressionContract";
 import { MemoryExpressionCache, generateExpressionUpgrade, type ModelCaller } from "../api/_lib/expressionUpgrade";
 import { DeepSeekError } from "../api/_lib/deepseek";
 import { MOCK_ESSAY, MOCK_EXPRESSION_OUTPUT } from "../src/lib/ai-teaching/mockExpressionData";
@@ -110,6 +111,27 @@ console.log("\nA. 驗證器");
   check("patternFragments：not only ... but ... also", JSON.stringify(patternFragments("Not only ..., but ... also ...")) === JSON.stringify(["not only", "but", "also"]));
   check("短作文（3 句）最少 3 處", minItemsForEssay("I like dogs very much. They are cute and loyal. My dog is my best friend.") === 3);
   check("一般作文最少 5 處", minItemsForEssay(ESSAY) === 5);
+}
+
+console.log("\nA2. 學習單位比對（2026-12-26 真模型評估的回歸案例）");
+{
+  const cases: [string, string, boolean][] = [
+    ["take its toll", "the pressure took its toll on my health", true],
+    ["support one's family", "Now I know he works hard to support our family.", true],
+    ["What matters most to me is that ...", "What matters most to me, though, is that I can see my cousins.", true],
+    ["fail to meet ... needs", "school uniforms often fail to meet students' needs for comfort", true],
+    ["do away with", "exams should be done away with", true],
+    ["share something with someone", "He even shared some fruit with us", true],
+    ["have a great time", "laughing and having a great time", true],
+    ["a shift from ... to ...", "a shift from memorization to real ability", true],
+    ["so ... that ...", "I was so nervous that I could not play", true],
+    ["We were ...ing ... when ...", "We were driving to the beach when our car broke down", true],
+    ["people in need", "help patients in need", false],
+    ["burn the midnight oil", "I studied until two in the morning", false],
+    ["make a living as", "make money as a driver", false],
+    ["so ... that ...", "that was so good", false],
+  ];
+  for (const [l, t, want] of cases) check(`${want ? "接受" : "拒絕"}：「${l}」`, learnableAppearsIn(l, t) === want);
 }
 
 console.log("\nB. 生成流程（假的模型呼叫）");
