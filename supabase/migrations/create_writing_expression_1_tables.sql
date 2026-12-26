@@ -4,9 +4,17 @@
 -- 🔴 這份 SQL 要執行兩次：先在 gsat-staging 執行並確認，再在 production 執行。
 --    （gsat-staging 在 Supabase 免費組織，可能已自動暫停：執行前先 Restore。見 docs/STAGING.md）
 --
--- 🛑 M0 原型：【尚未經過審核，不要執行】。只在本機 PostgreSQL 測過
+-- 🛑 M0 原型、M1 修訂：【尚未經過審核，不要執行】。只在本機 PostgreSQL 測過
 --    （supabase/tests/run-expression-upgrade.sh）。規格見
---    docs/ai-teaching/03_WRITING_COACH_SPEC.md、04_WRITING_EXPRESSION_BANK.md。
+--    docs/ai-teaching/03_WRITING_COACH_SPEC.md、04_WRITING_EXPRESSION_BANK.md、M1_FINAL_REPORT.md。
+--    staging 執行步驟與回滾：docs/ai-teaching/M1_STAGING_RUNBOOK.md
+--
+-- M1 修訂（這份 SQL 從未在任何環境執行過，所以直接改寫，不另開 ALTER）：
+--   • learnables：example_en → reusable_pattern / pattern_explanation_zh / usage_constraints / transfer_examples
+--   • variants：每則自己的品質旗標 flags，以及「需要老師確認事實」的欄位
+--     （原文沒有的專有名詞等。老師寫理由確認前，不能挑選、推薦、發布）
+--   • 新表 writing_expression_recommendations：老師推薦（必學／推薦，3–10 項才能發布）
+--   • 新表 writing_expression_reviews：選配 AI Reviewer 的結果（只有老師看得到）
 --
 -- 與既有作文批改的關係
 -- --------------------
@@ -16,10 +24,12 @@
 --
 --   writing_expression_sets         一次生成（含來源資訊與 AI 原始輸出，原始輸出不可改）
 --   writing_expression_items        原句（5–10 處）
---   writing_expression_variants     每處 3–5 種改寫，老師可編輯、刪除、新增、挑選
+--   writing_expression_variants     每處 2–4 種改寫（通常 3 種），老師可編輯、刪除、新增、挑選
 --   writing_expression_learnables   可獨立學習的單字／片語／搭配詞／句型
 --   writing_expression_bank_items   學生的個人寫作表達筆記（收藏時凍結一份快照）
 --   writing_expression_bank_events  筆記的事件紀錄（收藏、練習、運用判斷），只能新增
+--   writing_expression_recommendations  M1：老師推薦的學習清單
+--   writing_expression_reviews          M1：選配 AI Reviewer 結果（教師參考，非客觀評分）
 --
 -- 安全模型：比照 writing_teacher_feedback ——
 --   所有表對 anon / authenticated / service_role 都沒有 grant，RLS 啟用且沒有政策，
@@ -164,7 +174,18 @@ CREATE TABLE IF NOT EXISTS writing_expression_variants (
   edited_by UUID REFERENCES auth.users(id),
   edited_at TIMESTAMPTZ,
 
+  -- M1：這一則的品質旗標（TS 驗證器產生；只有老師看得到）
+  flags JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(flags) = 'array'),
+  -- M1：有擋發布的旗標 → 老師確認前不能挑選。確認時一定要寫理由
+  fact_check_required BOOLEAN NOT NULL DEFAULT false,
+  fact_check_cleared_by UUID REFERENCES auth.users(id),
+  fact_check_cleared_at TIMESTAMPTZ,
+  fact_check_note TEXT,
+
   UNIQUE (item_id, variant_ref),
+  CHECK ((fact_check_cleared_at IS NULL) = (fact_check_cleared_by IS NULL)),
+  CHECK (fact_check_cleared_at IS NULL OR length(btrim(coalesce(fact_check_note, ''))) > 0),
+  CHECK (NOT (is_selected AND fact_check_required AND fact_check_cleared_at IS NULL)),
   CHECK ((origin = 'AI') = (ai_snapshot IS NOT NULL)),
   CHECK (NOT (is_selected AND is_deleted)),
   CHECK (upgrade_type <> 'IDEA_DEVELOPMENT' OR extends_idea),
@@ -186,13 +207,66 @@ CREATE TABLE IF NOT EXISTS writing_expression_learnables (
   kind TEXT NOT NULL CHECK (kind IN ('WORD','PHRASE','COLLOCATION','PATTERN','EXPRESSION')),
   text_en TEXT NOT NULL CHECK (length(btrim(text_en)) > 0),
   meaning_zh TEXT NOT NULL,
-  example_en TEXT NOT NULL,
+  -- M1：可遷移的學習單位
+  reusable_pattern TEXT NOT NULL CHECK (length(btrim(reusable_pattern)) > 0),
+  pattern_explanation_zh TEXT NOT NULL CHECK (length(btrim(pattern_explanation_zh)) > 0),
+  usage_constraints TEXT[] NOT NULL CHECK (cardinality(usage_constraints) BETWEEN 1 AND 3),
+  -- [{topic_zh, example_en, translation_zh}]，2–3 句、不同題目（TS 驗證器保證內容）
+  transfer_examples JSONB NOT NULL CHECK (jsonb_typeof(transfer_examples) = 'array'
+                                          AND jsonb_array_length(transfer_examples) BETWEEN 2 AND 3),
   source_variant_refs TEXT[] NOT NULL CHECK (cardinality(source_variant_refs) > 0),
   is_selected BOOLEAN NOT NULL DEFAULT false,
   is_deleted  BOOLEAN NOT NULL DEFAULT false,
   UNIQUE (set_id, learnable_ref),
   CHECK (NOT (is_selected AND is_deleted))
 );
+
+
+-- ─────────────────────────────────────────────────────
+-- M1：教師推薦（必學表達）
+-- ─────────────────────────────────────────────────────
+-- 推薦的對象一定是「已挑選、未刪除」的改寫或學習單位：取消挑選或刪除時，函式會一併刪掉推薦。
+-- 老師改的說明與例句只存在這裡，AI 原始輸出（ai_output / ai_snapshot / learnables）不受影響。
+CREATE TABLE IF NOT EXISTS writing_expression_recommendations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  set_id UUID NOT NULL REFERENCES writing_expression_sets(id) ON DELETE CASCADE,
+  target_type TEXT NOT NULL CHECK (target_type IN ('VARIANT', 'LEARNABLE')),
+  variant_id   UUID REFERENCES writing_expression_variants(id) ON DELETE CASCADE,
+  learnable_id UUID REFERENCES writing_expression_learnables(id) ON DELETE CASCADE,
+  priority TEXT NOT NULL DEFAULT 'RECOMMENDED' CHECK (priority IN ('MUST_LEARN', 'RECOMMENDED')),
+  position INTEGER NOT NULL CHECK (position >= 0),
+  explanation_zh TEXT NOT NULL CHECK (length(btrim(explanation_zh)) BETWEEN 1 AND 400),
+  -- [{example_en, translation_zh}]，最多 3 句
+  examples JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(examples) = 'array' AND jsonb_array_length(examples) <= 3),
+  edited BOOLEAN NOT NULL DEFAULT false,
+  created_by UUID REFERENCES auth.users(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK ((target_type = 'VARIANT') = (variant_id IS NOT NULL AND learnable_id IS NULL)),
+  CHECK ((target_type = 'LEARNABLE') = (learnable_id IS NOT NULL AND variant_id IS NULL))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS writing_expression_recommendations_variant_uq
+  ON writing_expression_recommendations(variant_id) WHERE variant_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS writing_expression_recommendations_learnable_uq
+  ON writing_expression_recommendations(learnable_id) WHERE learnable_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS writing_expression_recommendations_set_idx
+  ON writing_expression_recommendations(set_id, position);
+
+
+-- ─────────────────────────────────────────────────────
+-- M1：選配 AI Reviewer（老師按下才跑；只有老師看得到；分數僅供參考）
+-- ─────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS writing_expression_reviews (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  set_id UUID NOT NULL REFERENCES writing_expression_sets(id) ON DELETE CASCADE,
+  model TEXT NOT NULL,
+  prompt_version TEXT NOT NULL,
+  -- 通過 validateReview 的 ReviewOutput
+  review JSONB NOT NULL CHECK (jsonb_typeof(review) = 'object'),
+  requested_by UUID REFERENCES auth.users(id),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS writing_expression_reviews_set_idx ON writing_expression_reviews(set_id, created_at DESC);
 
 
 -- ─────────────────────────────────────────────────────
@@ -274,10 +348,13 @@ ALTER TABLE writing_expression_variants      ENABLE ROW LEVEL SECURITY;
 ALTER TABLE writing_expression_learnables    ENABLE ROW LEVEL SECURITY;
 ALTER TABLE writing_expression_bank_items    ENABLE ROW LEVEL SECURITY;
 ALTER TABLE writing_expression_bank_events   ENABLE ROW LEVEL SECURITY;
+ALTER TABLE writing_expression_recommendations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE writing_expression_reviews       ENABLE ROW LEVEL SECURITY;
 
 -- Supabase 的 ALTER DEFAULT PRIVILEGES 會明確授權給這三個角色，必須點名收回
 REVOKE ALL ON TABLE writing_expression_sets, writing_expression_items, writing_expression_variants,
-                    writing_expression_learnables, writing_expression_bank_items, writing_expression_bank_events
+                    writing_expression_learnables, writing_expression_bank_items, writing_expression_bank_events,
+                    writing_expression_recommendations, writing_expression_reviews
   FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL ON FUNCTION writing_expression_sets_guard() FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL ON FUNCTION writing_expression_bank_events_append_only() FROM PUBLIC, anon, authenticated, service_role;

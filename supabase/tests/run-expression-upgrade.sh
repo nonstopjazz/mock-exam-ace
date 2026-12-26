@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Writing Expression Upgrade（M0）資料層測試
+# Writing Expression Upgrade（M0 建立、M1 修訂）資料層測試
 #
 #   bash supabase/tests/run-expression-upgrade.sh
 #
@@ -19,11 +19,16 @@ trap cleanup EXIT
 
 # 虛構測試資料 → payload（與 API 落地時的形狀相同）
 npx tsx -e '
-import { MOCK_EXPRESSION_OUTPUT } from "./src/lib/ai-teaching/mockExpressionData";
+import { MOCK_ESSAY, MOCK_EXPRESSION_OUTPUT } from "./src/lib/ai-teaching/mockExpressionData";
+import { validateExpressionUpgrade } from "./src/lib/ai-teaching/expressionContract";
+const v = validateExpressionUpgrade(MOCK_EXPRESSION_OUTPUT, MOCK_ESSAY.content);
+if (!v.ok) throw new Error("mock 沒有通過驗證");
+// 再加一個擋發布的旗標（E4-V1），測試事實確認流程
+const flags = [...v.flags, { path: "items[3].variants[0].rewrite_en", kind: "POSSIBLE_NEW_PROPER_NOUN", detail: "測試：原文沒有的地名", blocks_publish: true }];
 process.stdout.write(JSON.stringify({
-  provenance: { provider: "deepseek", model: "deepseek-chat", prompt_version: "expr-v1-test", schema_version: "expr-v1",
+  provenance: { provider: "deepseek", model: "deepseek-chat", prompt_version: "expr-v2-test", schema_version: MOCK_EXPRESSION_OUTPUT.schema_version,
                 input_hash: "a".repeat(64), generated_at: "2026-12-26T02:00:00Z", attempts: 1 },
-  output: MOCK_EXPRESSION_OUTPUT, flags: [] }));
+  output: MOCK_EXPRESSION_OUTPUT, flags }));
 ' > "$TMP/payload.json"
 
 run_as "createdb $DB"
@@ -33,6 +38,7 @@ cp supabase/tests/writing_expression_test.sql "$TMP/"
 for f in tests/sql/_writing_local_harness.sql \
          supabase/migrations/create_writing_submissions.sql \
          supabase/migrations/create_writing_texts.sql \
+         tests/sql/_learn_feature_stub.sql \
          supabase/migrations/create_writing_expression_1_tables.sql \
          supabase/migrations/create_writing_expression_2_rpcs.sql; do
   run_as "psql -q -v ON_ERROR_STOP=1 -d $DB -f '$PWD/$f'" > "$TMP/setup.txt" 2>&1 || { echo "❌ 套用失敗：$f"; cat "$TMP/setup.txt" | tail -20; exit 1; }
