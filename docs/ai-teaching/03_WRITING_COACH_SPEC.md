@@ -199,6 +199,8 @@ generateExpressionUpgrade({ essay, ids, cache, caller? | apiKey?, maxAttempts=2,
 5. **成本評估**：一篇作文約 1 次呼叫（失敗時 2 次），輸入約 1.5k tokens、輸出約 4–6k tokens。實際數字要用真的 API 跑 10–20 篇虛構作文量測——**需要你批准才能呼叫付費 API**。
 6. **品質評估**：用 10–20 篇虛構作文跑真模型，人工檢查「機械換字」「捏造」「類型分布」的實際比例。驗證器會擋掉最明顯的問題，但教學品質只能人看。
 
+> 真模型評估結果與據此提出的 prompt／端點設計修改：見 `07_DEEPSEEK_EVAL.md`。
+
 ## 10. 已知限制與設計不確定性
 
 - `MECHANICAL_SWAP` 用 token 差異判斷，換兩個字的機械改寫擋不到；這部分靠老師審核。

@@ -38,7 +38,8 @@
     "verify:expression-upgrade": "tsx scripts/verify-expression-upgrade.ts",
     "verify:expression-bank": "tsx scripts/verify-expression-bank.ts",
     "verify:expression-lab": "tsx scripts/verify-expression-lab.ts",
-    "verify:concierge": "tsx scripts/verify-concierge.ts"
+    "verify:concierge": "tsx scripts/verify-concierge.ts",
+    "eval:expression-upgrade": "NODE_USE_ENV_PROXY=1 tsx scripts/eval-expression-upgrade.ts"
   },
   "dependencies": {
     "@blocknote/core": "^0.17.1",

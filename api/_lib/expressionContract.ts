@@ -248,6 +248,79 @@ export function patternFragments(text: string): string[] {
     .filter((f) => f.length > 0);
 }
 
+/**
+ * 學習單位常寫成「字典形式」，改寫裡用的是變化後的形式：
+ *   take its toll ↔ took its toll、support one's family ↔ support our family。
+ * 2026-12-26 真模型評估中，25 次「學習單位不在改寫中」有 24 次是這個原因，不是模型捏造。
+ *
+ * 規則（刻意保守）：
+ *   • 任何 kind 都可以用 ... / … / [ ] / sb / sth / one's / someone / something / 中文說明 當作「這裡可以換字」
+ *   • 每個字先做粗略詞形還原（不規則動詞表 + 去掉 -ing/-ed/-s/-e）
+ *   • 每個固定片段的字要依序出現，片段內最多允許插入 2 個字（What matters most to me, though, is that）
+ *   • 片段之間不限距離，但要依序
+ * 仍會擋：people in need ↔ patients in need（字不一樣）
+ */
+const IRREGULAR: Record<string, string> = {
+  went: "go", gone: "go", goes: "go", took: "take", taken: "take", did: "do", does: "do", done: "do",
+  made: "make", had: "have", has: "have", was: "be", were: "be", is: "be", are: "be", am: "be", been: "be", being: "be",
+  gave: "give", given: "give", got: "get", gotten: "get", came: "come", saw: "see", seen: "see", kept: "keep",
+  left: "leave", felt: "feel", found: "find", brought: "bring", thought: "think", told: "tell", said: "say",
+  ran: "run", began: "begin", begun: "begin", became: "become", spent: "spend", built: "build", held: "hold",
+  met: "meet", paid: "pay", lost: "lose", won: "win", wore: "wear", worn: "wear", grew: "grow", grown: "grow",
+  knew: "know", known: "know", drew: "draw", drawn: "draw", fell: "fall", fallen: "fall", broke: "break",
+  broken: "break", chose: "choose", chosen: "choose", wrote: "write", written: "write", taught: "teach",
+  caught: "catch", bought: "buy", sought: "seek", led: "lead", meant: "mean", stood: "stand", understood: "understand",
+};
+
+export function lemmaLite(word: string): string {
+  let s = IRREGULAR[word] ?? word;
+  if (s.length > 4 && /ie[sd]$/.test(s)) return s.slice(0, -3) + "y";
+  if (s.length > 5 && s.endsWith("ing")) s = s.slice(0, -3);
+  else if (s.length > 4 && s.endsWith("ed")) s = s.slice(0, -2);
+  else if (s.length > 4 && /(sses|shes|ches|xes|zes)$/.test(s)) s = s.slice(0, -2);
+  else if (s.length > 3 && s.endsWith("s") && !s.endsWith("ss")) s = s.slice(0, -1);
+  if (/([bdgmnprt])\1$/.test(s)) s = s.slice(0, -1);
+  if (s.length > 3 && s.endsWith("e")) s = s.slice(0, -1);
+  return s;
+}
+
+const WILDCARD = /(?:\.{3}|…)(?:(?:ing|ed|s)\b)?|\[[^\]]*\]|\([^)]*\)|[\u3400-\u9fff]+|\b(?:sb'?s?|sth|one's|oneself|someone'?s?|somebody'?s?|something|V-ing|to V|adj|N|V)\b/;
+
+/** 把學習單位切成「固定片段」，每段是詞形還原後的字 */
+export function learnableFragments(text: string): string[][] {
+  return text
+    .split(new RegExp(WILDCARD.source, "g"))
+    .map((f) => normaliseEn(f.replace(/\+/g, " ")).split(" ").filter(Boolean).map(lemmaLite))
+    .filter((f) => f.length > 0);
+}
+
+const MAX_GAP_IN_FRAGMENT = 2;
+
+/** 學習單位是否出現在一段英文中（依序、詞形還原、片段內小間隙） */
+export function learnableAppearsIn(learnableText: string, text: string): boolean {
+  const frags = learnableFragments(learnableText);
+  if (frags.length === 0) return false;
+  const t = tokens(text).map(lemmaLite);
+  let cursor = 0;
+  for (const frag of frags) {
+    let matchedEnd = -1;
+    for (let start = cursor; start < t.length && matchedEnd < 0; start += 1) {
+      if (t[start] !== frag[0]) continue;
+      let pos = start, gap = 0, ok = true;
+      for (let k = 1; k < frag.length; k += 1) {
+        let next = pos + 1;
+        while (next < t.length && t[next] !== frag[k] && gap < MAX_GAP_IN_FRAGMENT) { next += 1; gap += 1; }
+        if (next >= t.length || t[next] !== frag[k]) { ok = false; break; }
+        pos = next;
+      }
+      if (ok) matchedEnd = pos;
+    }
+    if (matchedEnd < 0) return false;
+    cursor = matchedEnd + 1;
+  }
+  return true;
+}
+
 // ─────────────────────────────────────────────────────────────
 // 驗證
 // ─────────────────────────────────────────────────────────────
@@ -450,11 +523,8 @@ export function validateExpressionUpgrade(
         add("UNKNOWN_SOURCE_REF", `${lp}.source_variant_refs`, "指向了不存在的 variant_ref");
       }
       if (str(l.text_en) && known.length > 0) {
-        const frags = l.kind === "PATTERN" ? patternFragments(l.text_en) : [normaliseEn(l.text_en)];
-        const found = known.some((ref) => {
-          const t = normaliseEn(variantText.get(ref) ?? "");
-          return frags.length > 0 && frags.every((f) => t.includes(f));
-        });
+        const text = l.text_en;
+        const found = known.some((ref) => learnableAppearsIn(text, variantText.get(ref) ?? ""));
         if (!found) add("LEARNABLE_NOT_IN_SOURCE", `${lp}.text_en`, `「${l.text_en}」沒有出現在它宣稱的來源改寫中`);
       }
     });
