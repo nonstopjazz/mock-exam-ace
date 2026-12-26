@@ -30,8 +30,27 @@
  */
 
 import { quoteAppearsInEssay } from "./analysisContract.js";
+import { lemmaLite, normaliseEn, tokens } from "./expressionTokens.js";
+import {
+  deviceCounts,
+  isCorrectionOnly,
+  MAX_DEVICE_PER_OUTPUT,
+  nearDuplicate,
+  parallelSwapIn,
+  semanticShifts,
+  SEMANTIC_AXIS_LABEL_ZH,
+  sharesNgram,
+  unsupportedClaims,
+  type SemanticAxis,
+} from "./expressionChecks.js";
 
-export const EXPRESSION_SCHEMA_VERSION = "expr-v1" as const;
+export { lemmaLite, normaliseEn, tokens } from "./expressionTokens.js";
+
+/**
+ * expr-v2（M1）：學習單位多了 reusable_pattern / pattern_explanation_zh / usage_constraints / transfer_examples，
+ * 拿掉 example_en；每處改寫改成 2–4 個（通常 3 個）。
+ */
+export const EXPRESSION_SCHEMA_VERSION = "expr-v2" as const;
 
 /** 七種改寫類型。順序就是畫面上的顯示順序。 */
 export const UPGRADE_TYPES = [
@@ -82,11 +101,19 @@ export const LEARNABLE_KIND_LABEL_ZH: Record<LearnableKind, string> = {
 };
 
 export const ITEM_COUNT = { min: 5, max: 10 } as const;
-export const VARIANT_COUNT = { min: 3, max: 5 } as const;
+/** M1：三種高品質版本就夠，不強迫五種；真的只有兩個好版本時可以只給兩個 */
+export const VARIANT_COUNT = { min: 2, max: 4 } as const;
+export const VARIANT_TARGET = 3;
 export const MIN_DISTINCT_TYPES_PER_ITEM = 2;
 export const MIN_DISTINCT_TYPES_OVERALL = 4;
 export const MAX_LEXICAL_SHARE = 0.4;
-export const LEARNABLE_COUNT = { min: 3, max: 30 } as const;
+export const LEARNABLE_COUNT = { min: 3, max: 12 } as const;
+/** 每個學習單位 2–3 句不同主題的遷移例句 */
+export const TRANSFER_EXAMPLE_COUNT = { min: 2, max: 3 } as const;
+export const USAGE_CONSTRAINT_COUNT = { min: 1, max: 3 } as const;
+/** 學習單位（不含 ... 等可替換位置）最多幾個字；PATTERN 放寬 */
+export const LEARNABLE_MAX_WORDS = 6;
+export const PATTERN_MAX_WORDS = 10;
 
 // ─────────────────────────────────────────────────────────────
 // 型別
@@ -119,15 +146,32 @@ export interface ExpressionItem {
   variants: ExpressionVariant[];
 }
 
+/** 遷移例句：把同一個表達用在【另一個學測題目】 */
+export interface TransferExample {
+  /** 例句的題目／情境，例如「環境保護」「科技與學習」。同一個學習單位的例句主題不可重複 */
+  topic_zh: string;
+  example_en: string;
+  translation_zh: string;
+}
+
 export interface Learnable {
-  /** L1…L30 */
+  /** L1…L12 */
   learnable_ref: string;
   kind: LearnableKind;
-  /** 句型用 ... 表示可替換的位置，例如 "not only ... but also ..." */
+  /** 字典形式的標題，例如 "impose a blanket ban on"。固定的部分必須出現在來源改寫中 */
   text_en: string;
   meaning_zh: string;
-  /** 一句新的、與學生作文無關的例句，讓學生知道怎麼搬到別的題目 */
-  example_en: string;
+  /**
+   * 可以套用的骨架，用 ... / N / V-ing / sb / sth 或中文標出可替換的位置，
+   * 例如 "impose a blanket ban on + N"、"It is ... that ..."、"What makes ... + 最高級 + is ..."
+   */
+  reusable_pattern: string;
+  /** 這個句型／片語怎麼用、為什麼比較好（繁中） */
+  pattern_explanation_zh: string;
+  /** 使用限制：語域、搭配、常見錯誤（繁中，1–3 條），例如「較正式，口語少用」「後面接名詞或 V-ing」 */
+  usage_constraints: string[];
+  /** 2–3 句不同主題的例句 */
+  transfer_examples: TransferExample[];
   /** 這個學習單位出自哪幾個改寫 */
   source_variant_refs: string[];
 }
@@ -140,11 +184,28 @@ export interface ExpressionUpgradeOutput {
   notes_for_teacher_zh: string;
 }
 
-/** 驗證通過但值得老師留意的事情。不擋發布，只顯示在教師端。 */
+export const QUALITY_FLAG_KINDS = [
+  "POSSIBLE_NEW_PROPER_NOUN", // 原文沒有的人名、地名、機構 → 擋發布，老師確認後才能挑選
+  "SEMANTIC_SHIFT",           // 語意強度變了（可能性、範圍、情緒、因果、論述強度）
+  "NEAR_DUPLICATE",           // 同一處有兩個幾乎一樣的版本
+  "LONG_REWRITE",             // 改寫超過原句三倍長
+] as const;
+export type QualityFlagKind = (typeof QUALITY_FLAG_KINDS)[number];
+
+/**
+ * 驗證通過但值得老師留意的事情，只顯示在教師端。
+ * blocks_publish=true 的旗標：這一則在老師明確確認（或改寫後重新檢查）之前不能挑選、不能發布。
+ *
+ * 原文沒有的【數據】（數字、數量詞、研究／統計／專家說法）不走旗標：一律驗證失敗、退回重做，
+ * 不論模型有沒有標「意思有調整」（M1 需求：未經原文支持的數據不得直接發布）。
+ */
 export interface QualityFlag {
   path: string;
-  kind: "POSSIBLE_NEW_PROPER_NOUN" | "LONG_REWRITE" | "POSSIBLE_NEW_QUANTITY";
+  kind: QualityFlagKind;
   detail: string;
+  blocks_publish: boolean;
+  /** SEMANTIC_SHIFT 才有 */
+  axis?: SemanticAxis;
 }
 
 export type ExprIssueKind =
@@ -165,7 +226,15 @@ export type ExprIssueKind =
   | "MEANING_FLAGS_INCONSISTENT"
   | "FABRICATED_NUMBER"
   | "UNKNOWN_SOURCE_REF"
-  | "LEARNABLE_NOT_IN_SOURCE";
+  | "LEARNABLE_NOT_IN_SOURCE"
+  // M1
+  | "UNSUPPORTED_DATA"
+  | "CORRECTION_ONLY"
+  | "PARALLEL_SWAP"
+  | "SEMANTIC_SHIFT"
+  | "DEVICE_OVERUSE"
+  | "LEARNABLE_TOO_LONG"
+  | "TRANSFER_EXAMPLE_INVALID";
 
 export interface ExprIssue {
   readonly kind: ExprIssueKind;
@@ -188,21 +257,6 @@ export function isExprOk(
 // ─────────────────────────────────────────────────────────────
 
 const CJK = /[\u3400-\u9fff]/;
-
-/** 比對用：小寫、去標點、空白正規化 */
-export function normaliseEn(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[’‘]/g, "'")
-    .replace(/[^a-z0-9' ]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-export function tokens(s: string): string[] {
-  const n = normaliseEn(s);
-  return n ? n.split(" ") : [];
-}
 
 /**
  * 兩句是否只差「一個字換成另一個字」。
@@ -288,31 +342,7 @@ export function patternFragments(text: string): string[] {
  *   • 片段之間不限距離，但要依序
  * 仍會擋：people in need ↔ patients in need（字不一樣）
  */
-const IRREGULAR: Record<string, string> = {
-  went: "go", gone: "go", goes: "go", took: "take", taken: "take", did: "do", does: "do", done: "do",
-  made: "make", had: "have", has: "have", was: "be", were: "be", is: "be", are: "be", am: "be", been: "be", being: "be",
-  gave: "give", given: "give", got: "get", gotten: "get", came: "come", saw: "see", seen: "see", kept: "keep",
-  left: "leave", felt: "feel", found: "find", brought: "bring", thought: "think", told: "tell", said: "say",
-  ran: "run", began: "begin", begun: "begin", became: "become", spent: "spend", built: "build", held: "hold",
-  met: "meet", paid: "pay", lost: "lose", won: "win", wore: "wear", worn: "wear", grew: "grow", grown: "grow",
-  knew: "know", known: "know", drew: "draw", drawn: "draw", fell: "fall", fallen: "fall", broke: "break",
-  broken: "break", chose: "choose", chosen: "choose", wrote: "write", written: "write", taught: "teach",
-  caught: "catch", bought: "buy", sought: "seek", led: "lead", meant: "mean", stood: "stand", understood: "understand",
-};
-
-export function lemmaLite(word: string): string {
-  let s = IRREGULAR[word] ?? word;
-  if (s.length > 4 && /ie[sd]$/.test(s)) return s.slice(0, -3) + "y";
-  if (s.length > 5 && s.endsWith("ing")) s = s.slice(0, -3);
-  else if (s.length > 4 && s.endsWith("ed")) s = s.slice(0, -2);
-  else if (s.length > 4 && /(sses|shes|ches|xes|zes)$/.test(s)) s = s.slice(0, -2);
-  else if (s.length > 3 && s.endsWith("s") && !s.endsWith("ss")) s = s.slice(0, -1);
-  if (/([bdgmnprt])\1$/.test(s)) s = s.slice(0, -1);
-  if (s.length > 3 && s.endsWith("e")) s = s.slice(0, -1);
-  return s;
-}
-
-const WILDCARD = /(?:\.{3}|…)(?:(?:ing|ed|s)\b)?|\bdo(?:ing)?\s+sth\b|\bp\.p\.?|\b[ABXY]\b|\[[^\]]*\]|\([^)]*\)|[\u3400-\u9fff]+|\b(?:sb'?s?|sth|one's|oneself|someone'?s?|somebody'?s?|something|V-ing|to V|adj|N|V)\b/;
+const WILDCARD = /(?:\.{3}|…)(?:(?:ing|ed|s)\b)?|\bdo(?:ing)?\s+sth\b|\bp\.p\.?|\b[ABXYSO]\b|\[[^\]]*\]|\([^)]*\)|[\u3400-\u9fff]+|\b(?:sb'?s?|sth|one's|oneself|someone'?s?|somebody'?s?|something|V-ing|to V|adj|N|V)\b/;
 
 /** 把學習單位切成「固定片段」，每段是詞形還原後的字 */
 /** 「A + B + C」寫法中代表可替換位置的詞（只在含 + 時才當成佔位詞，避免誤殺 be subject to 這類真搭配） */
@@ -321,7 +351,9 @@ const PLUS_PLACEHOLDERS = /^(?:adjective|adj|adverb|adv|s|subject|v|verb|n|noun|
 /** 冠詞隨用法變動（keep a promise ↔ kept the promises），比對時兩邊都略過。this／that 不略過（so ... that ... 要靠 that）；fill the gap ↔ fill that gap 靠片段內的小間隙 */
 const DETERMINERS = new Set(["a", "an", "the"]);
 
-export function learnableFragments(text: string): string[][] {
+export function learnableFragments(raw: string): string[][] {
+  // 括號裡是補充說明（全形、半形都算），不是固定的字：look up + 資訊（+ online / in a dictionary）
+  const text = raw.replace(/[（(][^）)]*[）)]/g, " ");
   const segments = text.includes("+")
     ? text.split("+").map((x) => x.trim()).filter((x) => !PLUS_PLACEHOLDERS.test(x.replace(/\.$/, "")))
     : [text];
@@ -383,6 +415,49 @@ export function minItemsForEssay(essay: string): number {
   return Math.max(3, Math.min(ITEM_COUNT.min, sentences));
 }
 
+/** 學習單位固定部分的字數（不含 ... / sb / sth / 中文等可替換位置） */
+export function fixedWordCount(text: string): number {
+  return learnableFragments(text).reduce((n, f) => n + f.length, 0);
+}
+
+function validateTransferExamples(
+  l: Record<string, unknown>,
+  lp: string,
+  essay: string,
+  add: (kind: ExprIssueKind, path: string, detail: string) => void,
+): void {
+  const ex = l.transfer_examples;
+  if (!Array.isArray(ex) || ex.length < TRANSFER_EXAMPLE_COUNT.min || ex.length > TRANSFER_EXAMPLE_COUNT.max) {
+    add("COUNT_OUT_OF_RANGE", `${lp}.transfer_examples`, `需要 ${TRANSFER_EXAMPLE_COUNT.min}–${TRANSFER_EXAMPLE_COUNT.max} 句不同主題的例句`);
+    return;
+  }
+  const topics = new Set<string>();
+  const texts = new Set<string>();
+  ex.forEach((e, k) => {
+    const ep = `${lp}.transfer_examples[${k}]`;
+    if (!isObj(e)) { add("MALFORMED", ep, "必須是物件"); return; }
+    if (!str(e.topic_zh) || !CJK.test(e.topic_zh)) add("NOT_CHINESE", `${ep}.topic_zh`, "需要繁體中文的主題");
+    else if (topics.has(e.topic_zh.trim())) add("TRANSFER_EXAMPLE_INVALID", `${ep}.topic_zh`, `主題「${e.topic_zh}」重複；例句要示範用在【不同】題目`);
+    else topics.add(e.topic_zh.trim());
+    if (!str(e.translation_zh) || !CJK.test(e.translation_zh)) add("NOT_CHINESE", `${ep}.translation_zh`, "需要繁體中文翻譯");
+    if (!str(e.example_en)) { add("MISSING_TEXT", `${ep}.example_en`, "缺少例句"); return; }
+    const t = normaliseEn(e.example_en);
+    if (texts.has(t)) add("TRANSFER_EXAMPLE_INVALID", `${ep}.example_en`, "例句重複");
+    texts.add(t);
+    const pattern = str(l.reusable_pattern) ? l.reusable_pattern : "";
+    const headword = str(l.text_en) ? l.text_en : "";
+    if (!(pattern && learnableAppearsIn(pattern, e.example_en)) && !(headword && learnableAppearsIn(headword, e.example_en))) {
+      add("TRANSFER_EXAMPLE_INVALID", `${ep}.example_en`, `例句沒有用到這個學習單位（「${headword || pattern}」）`);
+    }
+    if (sharesNgram(e.example_en, essay, 4)) {
+      add("TRANSFER_EXAMPLE_INVALID", `${ep}.example_en`, "例句和學生作文共用一整段文字；遷移例句要換一個題目，不是把原文改寫一次");
+    }
+    if (unsupportedClaims(e.example_en, "").length > 0) {
+      add("TRANSFER_EXAMPLE_INVALID", `${ep}.example_en`, "例句不要使用「研究顯示／統計指出」這類說法，學生會學到捏造證據");
+    }
+  });
+}
+
 export function validateExpressionUpgrade(
   raw: unknown,
   essay: string,
@@ -415,6 +490,7 @@ export function validateExpressionUpgrade(
   const seenRefs = new Set<string>();
   const variantText = new Map<string, string>();
   const typeCount = new Map<UpgradeType, number>();
+  const devicePairs: Array<{ source: string; rewrite: string }> = [];
   let variantTotal = 0;
 
   raw.items.forEach((item, i) => {
@@ -447,6 +523,7 @@ export function validateExpressionUpgrade(
 
     const itemTypes = new Set<UpgradeType>();
     const itemRewrites = new Set<string>();
+    const itemTexts: Array<{ ref: string; text: string }> = [];
     let swaps = 0;
 
     item.variants.forEach((v, j) => {
@@ -480,6 +557,13 @@ export function validateExpressionUpgrade(
         }
         if (itemRewrites.has(nr)) add("DUPLICATE_REWRITE", `${vp}.rewrite_en`, "同一處出現重複的改寫");
         itemRewrites.add(nr);
+        for (const prev of itemTexts) {
+          if (nearDuplicate(prev.text, rewrite)) {
+            flags.push({ path: `${vp}.rewrite_en`, kind: "NEAR_DUPLICATE", blocks_publish: false, detail: `和 ${prev.ref} 幾乎一樣，兩則留一則即可` });
+            break;
+          }
+        }
+        itemTexts.push({ ref: str(v.variant_ref) ? v.variant_ref : `#${j + 1}`, text: rewrite });
 
         const swap = str(source) ? swappedWords(source, rewrite) : null;
         if (swap) {
@@ -497,21 +581,41 @@ export function validateExpressionUpgrade(
             add("FABRICATED_NUMBER", `${vp}.rewrite_en`, `出現作文裡沒有的數字「${n}」。不可以替學生捏造數據或事實`);
           }
         }
+        // M1：原文沒有的數量詞、研究／統計說法，不論是否標「意思有調整」一律退回
         for (const w of numberWordsIn(rewrite)) {
-          if (essayNumberWords.has(w)) continue;
-          if (v.preserves_meaning === true) {
-            add("FABRICATED_NUMBER", `${vp}.rewrite_en`, `加了作文裡沒有的數量「${w}」卻標成完全保留原意。不可以替學生捏造數據；若只是語氣上的誇飾，請改標 preserves_meaning=false 並說明`);
-          } else {
-            flags.push({ path: `${vp}.rewrite_en`, kind: "POSSIBLE_NEW_QUANTITY", detail: `「${w}」這個數量不在原文中，請確認不是捏造的事實` });
+          if (!essayNumberWords.has(w)) {
+            add("UNSUPPORTED_DATA", `${vp}.rewrite_en`, `加了作文裡沒有的數量「${w}」。原文沒有的數據不可以出現在改寫中（即使標成意思有調整也不行）；請改回原文的說法`);
           }
+        }
+        for (const c of unsupportedClaims(rewrite, essay)) {
+          add("UNSUPPORTED_DATA", `${vp}.rewrite_en`, `出現作文裡沒有的「${c}」這類研究／統計／專家說法。不可以替學生捏造證據`);
         }
         for (const cap of midSentenceCapitals(rewrite)) {
           if (!essayLower.includes(cap.toLowerCase())) {
-            flags.push({ path: `${vp}.rewrite_en`, kind: "POSSIBLE_NEW_PROPER_NOUN", detail: `「${cap}」不在原文中，請確認不是捏造的人名、地名或機構` });
+            flags.push({ path: `${vp}.rewrite_en`, kind: "POSSIBLE_NEW_PROPER_NOUN", blocks_publish: true, detail: `「${cap}」不在原文中，請確認不是捏造的人名、地名或機構；確認前不能發布這一則` });
           }
         }
         if (str(source) && tokens(rewrite).length > Math.max(40, tokens(source).length * 3)) {
-          flags.push({ path: `${vp}.rewrite_en`, kind: "LONG_REWRITE", detail: "改寫長度超過原句三倍，學生可能難以吸收" });
+          flags.push({ path: `${vp}.rewrite_en`, kind: "LONG_REWRITE", blocks_publish: false, detail: "改寫長度超過原句三倍，學生可能難以吸收" });
+        }
+
+        if (str(source) && nr !== normaliseEn(source)) {
+          if (isCorrectionOnly(source, rewrite)) {
+            add("CORRECTION_ONLY", vp, "這個版本只是把文法改對（差別都是冠詞、時態、介系詞等），沒有表達上的升級。改錯可以寫進 teaching_point_zh，但不能單獨當成一個版本");
+          }
+          const par = parallelSwapIn(source, rewrite);
+          if (par) {
+            add("PARALLEL_SWAP", vp, `${par[0]} → ${par[1]} 是同一程度的換字，沒有比較好（甚至改了意思）。請刪掉或換成真正的升級`);
+          }
+          for (const sh of semanticShifts(source, rewrite)) {
+            const strongerClaim = sh.direction === "STRONGER" && (sh.axis === "CERTAINTY" || sh.axis === "STANCE") && !sh.soft;
+            if (v.preserves_meaning === true && strongerClaim) {
+              add("SEMANTIC_SHIFT", `${vp}.rewrite_en`, `${SEMANTIC_AXIS_LABEL_ZH[sh.axis]}變強了（${sh.evidence}），卻標成完全保留原意。請保留原句的語氣強度，或改標 preserves_meaning=false 並說明`);
+            } else {
+              flags.push({ path: `${vp}.rewrite_en`, kind: "SEMANTIC_SHIFT", blocks_publish: false, axis: sh.axis, detail: `${SEMANTIC_AXIS_LABEL_ZH[sh.axis]}：${sh.evidence}` });
+            }
+          }
+          devicePairs.push({ source, rewrite });
         }
       }
 
@@ -545,6 +649,13 @@ export function validateExpressionUpgrade(
   if (typeCount.size < MIN_DISTINCT_TYPES_OVERALL && raw.items.length >= minItems) {
     add("TOO_FEW_TYPES", "items", `整份至少要涵蓋 ${MIN_DISTINCT_TYPES_OVERALL} 種改寫類型，目前只有 ${typeCount.size} 種`);
   }
+  const dc = deviceCounts(devicePairs);
+  const overused = ([["inversion", "倒裝句"], ["cleft", "分裂句（It is … that / What … is）"], ["whichTail", "句尾補充的 , which …"]] as const)
+    .filter(([k]) => dc[k] > MAX_DEVICE_PER_OUTPUT)
+    .map(([k, zh]) => `${zh} ${dc[k]} 則`);
+  if (overused.length > 0) {
+    add("DEVICE_OVERUSE", "items", `${overused.join("、")}，每一種整份最多 ${MAX_DEVICE_PER_OUTPUT} 則。高級句型要用在最適合的地方，其他版本改用搭配詞、精準用字或銜接`);
+  }
   const lexical = typeCount.get("LEXICAL") ?? 0;
   if (variantTotal > 0 && lexical / variantTotal > MAX_LEXICAL_SHARE) {
     add("LEXICAL_OVERUSE", "items", `LEXICAL 佔 ${lexical}/${variantTotal}，超過 ${MAX_LEXICAL_SHARE * 100}%。困難字彙不是高品質表達的唯一標準`);
@@ -563,7 +674,21 @@ export function validateExpressionUpgrade(
       if (!LEARNABLE_KINDS.includes(l.kind as LearnableKind)) add("INVALID_ENUM", `${lp}.kind`, `必須是 ${LEARNABLE_KINDS.join(" / ")}`);
       if (!str(l.text_en)) add("MISSING_TEXT", `${lp}.text_en`, "缺少英文");
       if (!str(l.meaning_zh) || !CJK.test(l.meaning_zh)) add("NOT_CHINESE", `${lp}.meaning_zh`, "需要繁體中文");
-      if (!str(l.example_en)) add("MISSING_TEXT", `${lp}.example_en`, "缺少例句");
+      if (str(l.text_en)) {
+        const words = fixedWordCount(l.text_en);
+        const max = l.kind === "PATTERN" ? PATTERN_MAX_WORDS : LEARNABLE_MAX_WORDS;
+        if (words > max) {
+          add("LEARNABLE_TOO_LONG", `${lp}.text_en`, `「${l.text_en}」固定的部分有 ${words} 個字（上限 ${max}）。學習單位要短、能搬到別的題目；整句請改成 PATTERN 並用 ... 標出可替換的位置`);
+        }
+      }
+      if (!str(l.reusable_pattern)) add("MISSING_TEXT", `${lp}.reusable_pattern`, "缺少可套用的骨架（例如 impose a blanket ban on + N）");
+      if (!str(l.pattern_explanation_zh) || !CJK.test(l.pattern_explanation_zh)) add("NOT_CHINESE", `${lp}.pattern_explanation_zh`, "需要繁體中文說明怎麼用、為什麼好");
+      if (!Array.isArray(l.usage_constraints) || l.usage_constraints.length < USAGE_CONSTRAINT_COUNT.min || l.usage_constraints.length > USAGE_CONSTRAINT_COUNT.max) {
+        add("COUNT_OUT_OF_RANGE", `${lp}.usage_constraints`, `需要 ${USAGE_CONSTRAINT_COUNT.min}–${USAGE_CONSTRAINT_COUNT.max} 條使用限制`);
+      } else if (!l.usage_constraints.every((c) => str(c) && CJK.test(c))) {
+        add("NOT_CHINESE", `${lp}.usage_constraints`, "使用限制需要繁體中文");
+      }
+      validateTransferExamples(l, lp, essay, add);
       if (!Array.isArray(l.source_variant_refs) || l.source_variant_refs.length === 0) {
         add("UNKNOWN_SOURCE_REF", `${lp}.source_variant_refs`, "至少要指向一個改寫");
         return;
@@ -576,6 +701,12 @@ export function validateExpressionUpgrade(
         const text = l.text_en;
         const found = known.some((ref) => learnableAppearsIn(text, variantText.get(ref) ?? ""));
         if (!found) add("LEARNABLE_NOT_IN_SOURCE", `${lp}.text_en`, `「${l.text_en}」沒有出現在它宣稱的來源改寫中`);
+      }
+      if (str(l.reusable_pattern) && known.length > 0) {
+        const pat = l.reusable_pattern;
+        if (!known.some((ref) => learnableAppearsIn(pat, variantText.get(ref) ?? ""))) {
+          add("LEARNABLE_NOT_IN_SOURCE", `${lp}.reusable_pattern`, `骨架「${pat}」固定的部分沒有出現在來源改寫中`);
+        }
       }
     });
   }
@@ -591,6 +722,13 @@ const REPAIR_HINT: Partial<Record<ExprIssueKind, string>> = {
   LEARNABLE_NOT_IN_SOURCE: "學習單位的固定部分要照改寫裡的字詞順序寫；可以用字典形式與 ...，但不能改寫裡沒有的字或改變字序。",
   LEXICAL_OVERUSE: "把部分 LEXICAL 版本換成搭配詞、句構、修辭或銜接層次的升級。",
   TOO_FEW_TYPES: "同一處的版本要涵蓋至少兩種不同類型。",
+  UNSUPPORTED_DATA: "把原文沒有的數字、數量、研究或統計說法拿掉，改回原文的說法（例如 a huge amount of water 就維持 a huge amount，不要變成 thousands of liters）。",
+  CORRECTION_ONLY: "只是改對文法的版本請刪掉；這一處如果只剩兩個好版本，給兩個就可以。",
+  PARALLEL_SWAP: "同一程度的換字（think → believe、danger → risk）請刪掉；這一處如果只剩兩個好版本，給兩個就可以。",
+  SEMANTIC_SHIFT: "保留原句的語氣強度（may 不要變 will、should 不要變 must），或把 preserves_meaning 改成 false 並在 meaning_change_note_zh 說明。",
+  DEVICE_OVERUSE: "倒裝、分裂句、句尾 which 每一種整份最多 2 則；超過的版本改成自然的搭配詞、精準用字或銜接升級。",
+  LEARNABLE_TOO_LONG: "學習單位只留可以搬走的核心（一般 2–6 個字），題目專屬的名詞換成 ... 或 N。",
+  TRANSFER_EXAMPLE_INVALID: "遷移例句要：用到這個表達、每句一個不同的學測題目、不抄作文原文、不用「研究顯示」。",
 };
 
 export function expressionRepairInstruction(issues: readonly ExprIssue[]): string {

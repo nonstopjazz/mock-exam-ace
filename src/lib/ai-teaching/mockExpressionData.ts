@@ -1,5 +1,5 @@
 /**
- * Writing Expression Upgrade —— M0 的虛構測試資料
+ * Writing Expression Upgrade —— 虛構測試資料（M1：expr-v2）
  *
  * 🛑 全部虛構：學生、作文、AI 輸出都是為了原型與測試寫的，與任何真實學生無關。
  *    MOCK_EXPRESSION_OUTPUT 是【人工撰寫】、模擬 DeepSeek 應該產出的樣子，
@@ -56,7 +56,7 @@ export const MOCK_FOLLOWUP_ESSAY: MockEssay = {
 };
 
 export const MOCK_EXPRESSION_OUTPUT: ExpressionUpgradeOutput = {
-  schema_version: "expr-v1",
+  schema_version: "expr-v2",
   items: [
     {
       item_ref: "E1",
@@ -260,18 +260,6 @@ export const MOCK_EXPRESSION_OUTPUT: ExpressionUpgradeOutput = {
           meaning_change_note_zh: null,
         },
         {
-          variant_ref: "E5-V2",
-          rewrite_en: "phones can help students contact their parents",
-          translation_zh: "手機可以幫助學生聯絡父母",
-          teaching_point_zh: "最小幅度的修正：contact 直接接受詞，刪掉 with。先把正確的版本記住。",
-          upgrade_type: "LEXICAL",
-          level: "A2",
-          usage_context_zh: "所有用到 contact 當動詞的句子。",
-          preserves_meaning: true,
-          extends_idea: false,
-          meaning_change_note_zh: null,
-        },
-        {
           variant_ref: "E5-V3",
           rewrite_en: "with phones, students can reach their parents at any time",
           translation_zh: "有了手機，學生隨時都能聯絡到父母",
@@ -409,20 +397,138 @@ export const MOCK_EXPRESSION_OUTPUT: ExpressionUpgradeOutput = {
     },
   ],
   learnables: [
-    { learnable_ref: "L1", kind: "COLLOCATION", text_en: "a valuable tool for", meaning_zh: "對……很有價值的工具", example_en: "A dictionary app can be a valuable tool for language learners.", source_variant_refs: ["E2-V1"] },
-    { learnable_ref: "L2", kind: "PHRASE", text_en: "benefit greatly from", meaning_zh: "從……獲益良多", example_en: "Many teenagers benefit greatly from regular exercise.", source_variant_refs: ["E2-V3"] },
-    { learnable_ref: "L3", kind: "COLLOCATION", text_en: "look up information", meaning_zh: "查資料", example_en: "I look up information online before I visit a new city.", source_variant_refs: ["E3-V1"] },
-    { learnable_ref: "L4", kind: "PATTERN", text_en: "Not only ..., but ... also ...", meaning_zh: "不僅……而且……（Not only 句首要倒裝）", example_en: "Not only does reading improve our vocabulary, but it also widens our view of the world.", source_variant_refs: ["E4-V2"] },
-    { learnable_ref: "L5", kind: "EXPRESSION", text_en: "In this way,", meaning_zh: "如此一來（承接上文、帶出結果）", example_en: "We sorted our trash every day. In this way, our class cut down on waste.", source_variant_refs: ["E4-V3"] },
-    { learnable_ref: "L6", kind: "COLLOCATION", text_en: "stay in touch with", meaning_zh: "與……保持聯繫", example_en: "Social media helps me stay in touch with friends who moved abroad.", source_variant_refs: ["E5-V1"] },
-    { learnable_ref: "L7", kind: "PHRASE", text_en: "peace of mind", meaning_zh: "安心、放心", example_en: "Buying travel insurance gives my parents peace of mind.", source_variant_refs: ["E5-V4"] },
-    { learnable_ref: "L8", kind: "PATTERN", text_en: "... instead of V-ing ...", meaning_zh: "做了……而不是……", example_en: "I walked to school instead of taking the bus.", source_variant_refs: ["E6-V1"] },
-    { learnable_ref: "L9", kind: "PATTERN", text_en: "so ... that ...", meaning_zh: "如此……以致於……", example_en: "The movie was so moving that many people cried.", source_variant_refs: ["E6-V2"] },
-    { learnable_ref: "L10", kind: "COLLOCATION", text_en: "absorbed in", meaning_zh: "專注於、沉迷於（be absorbed in）", example_en: "She was so absorbed in her novel that she missed her stop.", source_variant_refs: ["E6-V2"] },
-    { learnable_ref: "L11", kind: "PHRASE", text_en: "in the right way", meaning_zh: "用正確的方式", example_en: "Praise can motivate children if it is given in the right way.", source_variant_refs: ["E7-V1"] },
-    { learnable_ref: "L12", kind: "PATTERN", text_en: "Used wisely, ...", meaning_zh: "（分詞構句）只要善加使用，……", example_en: "Used wisely, free time can help students discover their interests.", source_variant_refs: ["E7-V2"] },
-    { learnable_ref: "L13", kind: "EXPRESSION", text_en: "a double-edged sword", meaning_zh: "雙面刃（有利也有弊）", example_en: "Online shopping is a double-edged sword for young people.", source_variant_refs: ["E7-V3"] },
-    { learnable_ref: "L14", kind: "PATTERN", text_en: "it is hard to find a ... without ...", meaning_zh: "很難找到沒有……的……（強調普及）", example_en: "Today, it is hard to find a family without a computer.", source_variant_refs: ["E1-V2"] },
+    {
+      learnable_ref: "L1", kind: "COLLOCATION", text_en: "a valuable tool for", meaning_zh: "對……很有價值的工具",
+      reusable_pattern: "N + can be a valuable tool for + 人／V-ing",
+      pattern_explanation_zh: "用「名詞片語」取代 very useful 這種形容詞堆疊，直接說出它是什麼、對誰有用，主張句更明確。",
+      usage_constraints: ["後面接人（for students）或 V-ing（for building …）", "valuable 可換成 powerful、practical，但不要和 very 連用"],
+      transfer_examples: [
+        { topic_zh: "語言學習", example_en: "A dictionary app can be a valuable tool for language learners.", translation_zh: "字典 app 對學語言的人來說是很有價值的工具。" },
+        { topic_zh: "志工服務", example_en: "Volunteering can be a valuable tool for building confidence.", translation_zh: "當志工可以是建立自信很有價值的方法。" },
+      ],
+      source_variant_refs: ["E2-V1"],
+    },
+    {
+      learnable_ref: "L2", kind: "PHRASE", text_en: "benefit greatly from", meaning_zh: "從……獲益良多",
+      reusable_pattern: "S + benefit greatly from + N／V-ing",
+      pattern_explanation_zh: "把「東西對人有好處」改成「人從東西得到好處」，主詞換成受益的人，句子更有重點。",
+      usage_constraints: ["from 後面接名詞或 V-ing", "greatly 放在 benefit 後面，不放句尾"],
+      transfer_examples: [
+        { topic_zh: "運動與健康", example_en: "Many teenagers benefit greatly from regular exercise.", translation_zh: "許多青少年從規律運動中獲益良多。" },
+        { topic_zh: "觀光與地方發展", example_en: "Small towns can benefit greatly from tourism.", translation_zh: "小鎮可以從觀光中獲益良多。" },
+      ],
+      source_variant_refs: ["E2-V3"],
+    },
+    {
+      learnable_ref: "L3", kind: "COLLOCATION", text_en: "look up information", meaning_zh: "查資料",
+      reusable_pattern: "look up + 資訊／字詞（+ online / in a dictionary）",
+      pattern_explanation_zh: "中文的「搜尋資料」直譯成 search information 是錯的搭配；查資料要用 look up information 或 search for information。",
+      usage_constraints: ["search 後面要加 for：search for information", "look up 是可分片語：look it up"],
+      transfer_examples: [
+        { topic_zh: "閱讀習慣", example_en: "I look up new words in an online dictionary while reading English novels.", translation_zh: "我讀英文小說時會用線上字典查生字。" },
+        { topic_zh: "旅行", example_en: "Before visiting a new city, I always look up information about local customs.", translation_zh: "去一個新城市之前，我都會先查當地風俗的資料。" },
+      ],
+      source_variant_refs: ["E3-V1"],
+    },
+    {
+      learnable_ref: "L4", kind: "PATTERN", text_en: "Not only ..., but ... also ...", meaning_zh: "不僅……而且……（Not only 句首要倒裝）",
+      reusable_pattern: "Not only + 助動詞 + S + V ..., but S + also + V ...",
+      pattern_explanation_zh: "把「它很方便，而且我們能學更多」兩件事用一個句型串起來，強調第二件事更重要。",
+      usage_constraints: ["Not only 放句首時要倒裝：Not only does / is / can …", "but 後面的子句不倒裝；also 放在動詞前"],
+      transfer_examples: [
+        { topic_zh: "閱讀", example_en: "Not only does reading improve our vocabulary, but it also widens our view of the world.", translation_zh: "閱讀不僅能增加字彙，還能開闊我們的視野。" },
+        { topic_zh: "天災", example_en: "Not only did the typhoon damage crops, but it also cut off power to many homes.", translation_zh: "颱風不僅毀了農作物，還讓許多家庭停電。" },
+      ],
+      source_variant_refs: ["E4-V2"],
+    },
+    {
+      learnable_ref: "L5", kind: "EXPRESSION", text_en: "In this way,", meaning_zh: "如此一來（承接上文、帶出結果）",
+      reusable_pattern: "…. In this way, S + V（結果）",
+      pattern_explanation_zh: "用來把前一句的做法和後面的結果接起來，比 so 更像寫作的銜接。",
+      usage_constraints: ["前一句要先說出具體的做法", "後面接逗號，再接完整的句子"],
+      transfer_examples: [
+        { topic_zh: "環保", example_en: "We sorted our trash every day. In this way, our class cut down on waste.", translation_zh: "我們每天做垃圾分類，如此一來，班上的垃圾量減少了。" },
+        { topic_zh: "家庭", example_en: "My sister reads aloud to our grandparents every night. In this way, they feel less lonely.", translation_zh: "我姊姊每晚念書給祖父母聽，這樣一來他們比較不孤單。" },
+      ],
+      source_variant_refs: ["E4-V3"],
+    },
+    {
+      learnable_ref: "L6", kind: "COLLOCATION", text_en: "stay in touch with", meaning_zh: "與……保持聯繫",
+      reusable_pattern: "stay in touch with + 人",
+      pattern_explanation_zh: "contact 是及物動詞，不加 with（contact with 是常見錯誤）；想說「保持聯繫」用 stay in touch with 更自然。",
+      usage_constraints: ["contact 直接接受詞：contact their parents", "stay / keep in touch with 都可以"],
+      transfer_examples: [
+        { topic_zh: "社群媒體", example_en: "Social media helps me stay in touch with friends who moved abroad.", translation_zh: "社群媒體讓我能和搬到國外的朋友保持聯繫。" },
+        { topic_zh: "畢業與師生", example_en: "Writing letters is a warm way to stay in touch with your teachers after graduation.", translation_zh: "寫信是畢業後和老師保持聯繫的溫暖方式。" },
+      ],
+      source_variant_refs: ["E5-V1"],
+    },
+    {
+      learnable_ref: "L7", kind: "PHRASE", text_en: "peace of mind", meaning_zh: "安心、放心",
+      reusable_pattern: "give sb peace of mind",
+      pattern_explanation_zh: "把「父母可以馬上知道」改成說出感受（安心），讓理由更有說服力。",
+      usage_constraints: ["peace of mind 不可數，不加 a", "常和 give / bring / offer 搭配"],
+      transfer_examples: [
+        { topic_zh: "旅遊", example_en: "Buying travel insurance gives my parents peace of mind.", translation_zh: "買旅遊保險讓我爸媽安心。" },
+        { topic_zh: "居家安全", example_en: "Installing smoke alarms can give families peace of mind.", translation_zh: "裝設煙霧偵測器能讓家人安心。" },
+      ],
+      source_variant_refs: ["E5-V4"],
+    },
+    {
+      learnable_ref: "L8", kind: "PATTERN", text_en: "... instead of V-ing ...", meaning_zh: "做了……而不是……",
+      reusable_pattern: "S + V ... instead of + V-ing",
+      pattern_explanation_zh: "把兩個並列的句子（玩遊戲、不聽課）合成一句，清楚表達「做了 A 而沒做 B」。",
+      usage_constraints: ["instead of 後面一定接 V-ing 或名詞", "放句首時要加逗號：Instead of V-ing, S + V"],
+      transfer_examples: [
+        { topic_zh: "交通", example_en: "I walked to school instead of taking the bus.", translation_zh: "我走路上學，沒有搭公車。" },
+        { topic_zh: "飲食", example_en: "More people now cook at home instead of eating out.", translation_zh: "現在更多人在家煮飯，而不是外食。" },
+      ],
+      source_variant_refs: ["E6-V1"],
+    },
+    {
+      learnable_ref: "L9", kind: "PATTERN", text_en: "so ... that ...", meaning_zh: "如此……以致於……",
+      reusable_pattern: "so + 形容詞／副詞 + that + 子句",
+      pattern_explanation_zh: "說出程度和結果的關係，比 and 連接兩句更清楚。",
+      usage_constraints: ["so 後面接形容詞或副詞；接名詞要用 such", "that 後面是完整的子句"],
+      transfer_examples: [
+        { topic_zh: "電影", example_en: "The movie was so moving that many people cried.", translation_zh: "那部電影感人到很多人都哭了。" },
+        { topic_zh: "戶外活動", example_en: "The hiking trail was so steep that we had to stop and rest often.", translation_zh: "步道陡到我們得常常停下來休息。" },
+      ],
+      source_variant_refs: ["E6-V2"],
+    },
+    {
+      learnable_ref: "L10", kind: "COLLOCATION", text_en: "be absorbed in", meaning_zh: "專注於、沉迷於",
+      reusable_pattern: "be absorbed in + N／V-ing",
+      pattern_explanation_zh: "比 play games 更能寫出「沉迷到忽略周遭」的狀態，正面（專注）負面（沉迷）都能用。",
+      usage_constraints: ["in 後面接名詞或 V-ing", "可加 so … that 說出結果"],
+      transfer_examples: [
+        { topic_zh: "閱讀", example_en: "She was so absorbed in her novel that she missed her stop.", translation_zh: "她看小說看到入迷，坐過站了。" },
+        { topic_zh: "數位生活", example_en: "Many young people are absorbed in short videos late at night.", translation_zh: "許多年輕人深夜沉迷於短影片。" },
+      ],
+      source_variant_refs: ["E6-V2"],
+    },
+    {
+      learnable_ref: "L12", kind: "PATTERN", text_en: "Used wisely, ...", meaning_zh: "（分詞構句）只要善加使用，……",
+      reusable_pattern: "Used + 副詞, S + can ...",
+      pattern_explanation_zh: "把 if we use … in a right way 濃縮成分詞片語，結論句更精簡有力。",
+      usage_constraints: ["主要子句的主詞必須是「被使用」的東西（phones），不能是 we", "副詞可換：used properly / used carefully"],
+      transfer_examples: [
+        { topic_zh: "休閒", example_en: "Used wisely, free time can help students discover their interests.", translation_zh: "只要善加利用，空閒時間能幫學生發現興趣。" },
+        { topic_zh: "理財", example_en: "Used carefully, credit cards can make shopping more convenient.", translation_zh: "只要謹慎使用，信用卡能讓購物更方便。" },
+      ],
+      source_variant_refs: ["E7-V2"],
+    },
+    {
+      learnable_ref: "L13", kind: "EXPRESSION", text_en: "a double-edged sword", meaning_zh: "雙面刃（有利也有弊）",
+      reusable_pattern: "N + is like a double-edged sword",
+      pattern_explanation_zh: "在結論同時承認優點和缺點，讓立場顯得周全。",
+      usage_constraints: ["常用 be like / can be a double-edged sword", "後面最好補一句說明利與弊各是什麼"],
+      transfer_examples: [
+        { topic_zh: "網購", example_en: "Online shopping is a double-edged sword for young people.", translation_zh: "網購對年輕人來說是一把雙面刃。" },
+        { topic_zh: "運動員", example_en: "Fame can be a double-edged sword for young athletes.", translation_zh: "名氣對年輕運動員來說可能是雙面刃。" },
+      ],
+      source_variant_refs: ["E7-V3"],
+    },
   ],
   notes_for_teacher_zh: "這位學生的論點架構完整（主張、兩個理由、問題、建議），主要的提升空間在：(1) very useful、more things 這類籠統表達；(2) search information、contact with 的搭配錯誤；(3) 句與句之間缺少 For example、In this way 等銜接。建議優先練搭配詞與銜接，比追求難字更能提高分數。",
 };

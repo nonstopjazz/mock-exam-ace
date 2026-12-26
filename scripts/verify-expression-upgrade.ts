@@ -1,5 +1,5 @@
 /**
- * Writing Expression Upgrade（M0）的自我檢查
+ * Writing Expression Upgrade（M0／M1）的自我檢查
  *
  *   npm run verify:expression-upgrade
  *
@@ -13,7 +13,10 @@
 
 import {
   EXPRESSION_SCHEMA_VERSION,
+  LEARNABLE_COUNT,
   LEARNABLE_KINDS,
+  TRANSFER_EXAMPLE_COUNT,
+  VARIANT_COUNT,
   PROFICIENCY_LEVELS,
   UPGRADE_TYPES,
   isExprOk,
@@ -31,6 +34,7 @@ import {
   type ExpressionEssayInput,
 } from "../api/_lib/expressionPrompts";
 import { learnableAppearsIn, swappedWords } from "../api/_lib/expressionContract";
+import { hasCleft, hasInversion, isCorrectionOnly, nearDuplicate, parallelSwapIn, semanticShifts, unsupportedClaims } from "../api/_lib/expressionChecks";
 import { MemoryExpressionCache, generateExpressionUpgrade, type ModelCaller } from "../api/_lib/expressionUpgrade";
 import { DeepSeekError } from "../api/_lib/deepseek";
 import { MOCK_ESSAY, MOCK_EXPRESSION_OUTPUT } from "../src/lib/ai-teaching/mockExpressionData";
@@ -58,7 +62,8 @@ console.log("\nA. 驗證器");
 {
   const r = validateExpressionUpgrade(MOCK_EXPRESSION_OUTPUT, ESSAY);
   check("合格範例通過", isExprOk(r), r.ok ? undefined : r.issues);
-  check("合格範例沒有品質旗標", isExprOk(r) && r.flags.length === 0, isExprOk(r) ? r.flags : undefined);
+  // 合格範例唯一的旗標：E6-V2 ignore the teacher completely（情緒程度變強，提醒老師看一下，不擋發布）
+  check("合格範例只有預期的旗標", isExprOk(r) && r.flags.length === 1 && r.flags[0].kind === "SEMANTIC_SHIFT" && !r.flags[0].blocks_publish, isExprOk(r) ? r.flags : undefined);
 
   check("非物件 → MALFORMED", !validateExpressionUpgrade("nope", ESSAY).ok);
   expectReject("schema_version 錯", (o) => { (o as { schema_version: string }).schema_version = "v0"; }, "WRONG_SCHEMA_VERSION");
@@ -67,7 +72,17 @@ console.log("\nA. 驗證器");
   expectReject("原句被模型修正過文法", (o) => { o.items[4].source_quote = "phones can help students contact their parents"; }, "QUOTE_NOT_IN_ESSAY");
   expectReject("原句用 ... 拼接", (o) => { o.items[0].source_quote = "Nowadays, many students ... smartphones."; }, "QUOTE_NOT_IN_ESSAY");
   expectReject("同一段原文選兩次", (o) => { o.items[1].source_quote = o.items[0].source_quote; }, "DUPLICATE_SOURCE");
-  expectReject("每處只有 2 種改寫", (o) => { o.items[0].variants = o.items[0].variants.slice(0, 2); }, "COUNT_OUT_OF_RANGE");
+  expectReject("每處只有 1 種改寫", (o) => { o.items[0].variants = o.items[0].variants.slice(0, 1); }, "COUNT_OUT_OF_RANGE");
+  expectReject("每處 5 種改寫（M1 上限 4）", (o) => {
+    const extra = { ...o.items[1].variants[0], variant_ref: "E2-V9", rewrite_en: "phones can serve as a practical aid for students" };
+    o.items[1].variants.push(extra);
+  }, "COUNT_OUT_OF_RANGE");
+  {
+    const o = clone();
+    o.items[0].variants = o.items[0].variants.slice(0, 2);
+    o.learnables = o.learnables.filter((l) => !l.source_variant_refs.includes("E1-V3"));
+    check("每處 2 種改寫（M1 允許，寧缺勿濫）", isExprOk(validateExpressionUpgrade(o, ESSAY)));
+  }
   expectReject("改寫等於原句", (o) => { o.items[1].variants[0].rewrite_en = "Phones are very useful for students."; }, "REWRITE_SAME_AS_SOURCE");
   expectReject("同一處重複改寫", (o) => { o.items[1].variants[1].rewrite_en = o.items[1].variants[0].rewrite_en; }, "DUPLICATE_REWRITE");
   expectReject("未知改寫類型", (o) => { (o.items[0].variants[0] as { upgrade_type: string }).upgrade_type = "FANCY"; }, "INVALID_ENUM");
@@ -163,12 +178,108 @@ console.log("\nA2. 學習單位比對（2026-12-26 真模型評估的回歸案�
     base.items[0] = { ...base.items[0], source_quote: src };
     base.items[0].variants[0] = { ...base.items[0].variants[0], rewrite_en: "It takes thousands of liters of water to produce a single cotton T-shirt." };
     const res = validateExpressionUpgrade(base, MOCK_ESSAY.content + " " + src);
-    check("拼出來的數量 + 標保留原意 → FABRICATED_NUMBER", !isExprOk(res) && res.issues.some((i) => i.kind === "FABRICATED_NUMBER"));
+    check("拼出來的數量 + 標保留原意 → UNSUPPORTED_DATA", !isExprOk(res) && res.issues.some((i) => i.kind === "UNSUPPORTED_DATA"));
     base.items[0].variants[0] = { ...base.items[0].variants[0], upgrade_type: "IDEA_DEVELOPMENT", preserves_meaning: false, extends_idea: true, meaning_change_note_zh: "語氣誇飾" };
     const res2 = validateExpressionUpgrade(base, MOCK_ESSAY.content + " " + src);
-    check("拼出來的數量 + 標意思有調整 → 只標旗標", !(!isExprOk(res2) && res2.issues.some((i) => i.kind === "FABRICATED_NUMBER")) && (isExprOk(res2) ? res2.flags.some((f) => f.kind === "POSSIBLE_NEW_QUANTITY") : true));
+    // M1：未經原文支持的數據，不論是否標示意思有調整，都不得直接發布 → 一律退回
+    check("拼出來的數量 + 標意思有調整 → 仍然 UNSUPPORTED_DATA", !isExprOk(res2) && res2.issues.some((i) => i.kind === "UNSUPPORTED_DATA"));
   }
   for (const [l, t, want] of cases) check(`${want ? "接受" : "拒絕"}：「${l}」`, learnableAppearsIn(l, t) === want);
+}
+
+console.log("\nA3. M1 教學品質規則");
+{
+  const swapIn = (o: ExpressionUpgradeOutput, itemIdx: number, j: number, patch: Partial<ExpressionUpgradeOutput["items"][0]["variants"][0]>) => {
+    o.items[itemIdx].variants[j] = { ...o.items[itemIdx].variants[j], ...patch };
+  };
+  expectReject("只是改文法（contact with → contact）", (o) => {
+    swapIn(o, 4, 1, { rewrite_en: "phones can help students contact their parents", upgrade_type: "LEXICAL" });
+  }, "CORRECTION_ONLY");
+  expectReject("同程度換字（think → believe）", (o) => {
+    o.items[0].source_quote = "Some people think students should not use phones at school";
+    swapIn(o, 0, 0, { rewrite_en: "Some people believe students should not use phones at school", upgrade_type: "LEXICAL" });
+    o.learnables = o.learnables.filter((l) => !l.source_variant_refs.includes("E1-V1"));
+  }, "PARALLEL_SWAP");
+  expectReject("研究／統計說法（原文沒有）", (o) => {
+    swapIn(o, 1, 3, { rewrite_en: "studies show that phones make students' school life both more efficient and safer" });
+  }, "UNSUPPORTED_DATA");
+  expectReject("確定性變強卻標保留原意（can → will definitely）", (o) => {
+    swapIn(o, 4, 1, { rewrite_en: "with phones, students will definitely reach their parents at any time", preserves_meaning: true });
+  }, "SEMANTIC_SHIFT");
+  {
+    const o = clone();
+    swapIn(o, 4, 1, { rewrite_en: "with phones, students will definitely reach their parents at any time", preserves_meaning: false, meaning_change_note_zh: "語氣變肯定" });
+    const r = validateExpressionUpgrade(o, ESSAY);
+    check("確定性變強但標意思有調整 → 只標旗標", isExprOk(r) && r.flags.some((f) => f.kind === "SEMANTIC_SHIFT" && f.axis === "CERTAINTY"), r.ok ? r.flags : r.issues);
+  }
+  {
+    const o = clone();
+    swapIn(o, 2, 1, { rewrite_en: "phones let all of us look up answers to our questions during class" });
+    const r = validateExpressionUpgrade(o, ESSAY);
+    check("範圍擴大（all）→ SCOPE 旗標，不擋", isExprOk(r) && r.flags.some((f) => f.kind === "SEMANTIC_SHIFT" && f.axis === "SCOPE" && !f.blocks_publish), r.ok ? r.flags : r.issues);
+  }
+  expectReject("倒裝句超過 2 則", (o) => {
+    swapIn(o, 0, 0, { rewrite_en: "Rarely do we see a student without a smartphone nowadays.", preserves_meaning: false, meaning_change_note_zh: "語氣較強" });
+    swapIn(o, 1, 2, { rewrite_en: "Only with phones can students benefit greatly from school life" });
+    swapIn(o, 5, 1, { rewrite_en: "Not only do some students play games in class, but they also ignore the teacher." });
+    o.learnables = o.learnables.filter((l) => !["E1-V1", "E2-V3", "E6-V2"].some((r) => l.source_variant_refs.includes(r)));
+  }, "DEVICE_OVERUSE");
+  {
+    const o = clone();
+    swapIn(o, 1, 1, { rewrite_en: "phones are useful for students and parents in Taipei" , preserves_meaning: false, meaning_change_note_zh: "加了地點" });
+    const r = validateExpressionUpgrade(o, ESSAY);
+    check("原文沒有的地名 → 擋發布的旗標", isExprOk(r) && r.flags.some((f) => f.kind === "POSSIBLE_NEW_PROPER_NOUN" && f.blocks_publish), r.ok ? r.flags : r.issues);
+  }
+  {
+    const o = clone();
+    swapIn(o, 6, 3, { rewrite_en: "In conclusion, if we use phones in the right way, they can be a great tool for studying." });
+    const r = validateExpressionUpgrade(o, ESSAY);
+    check("同一處兩個版本幾乎一樣 → NEAR_DUPLICATE 旗標", isExprOk(r) && r.flags.some((f) => f.kind === "NEAR_DUPLICATE"), r.ok ? r.flags : r.issues);
+  }
+
+  expectReject("學習單位太長", (o) => { o.learnables[0].text_en = "phones can be a valuable tool for students at school every day"; }, "LEARNABLE_TOO_LONG");
+  expectReject("缺 reusable_pattern", (o) => { (o.learnables[0] as { reusable_pattern: string }).reusable_pattern = ""; }, "MISSING_TEXT");
+  expectReject("缺使用限制", (o) => { o.learnables[0].usage_constraints = []; }, "COUNT_OUT_OF_RANGE");
+  expectReject("只有 1 句遷移例句", (o) => { o.learnables[0].transfer_examples = o.learnables[0].transfer_examples.slice(0, 1); }, "COUNT_OUT_OF_RANGE");
+  expectReject("遷移例句主題重複", (o) => { o.learnables[0].transfer_examples[1].topic_zh = o.learnables[0].transfer_examples[0].topic_zh; }, "TRANSFER_EXAMPLE_INVALID");
+  expectReject("遷移例句沒用到這個表達", (o) => { o.learnables[0].transfer_examples[1].example_en = "Volunteering helps students build confidence."; }, "TRANSFER_EXAMPLE_INVALID");
+  expectReject("遷移例句抄作文原文", (o) => { o.learnables[2].transfer_examples[0].example_en = "We can use phones to look up information when we have questions in class."; }, "TRANSFER_EXAMPLE_INVALID");
+  expectReject("遷移例句用「研究顯示」", (o) => { o.learnables[1].transfer_examples[0].example_en = "Research shows that teenagers benefit greatly from regular exercise."; }, "TRANSFER_EXAMPLE_INVALID");
+  expectReject("骨架固定部分不在改寫中", (o) => { o.learnables[0].reusable_pattern = "N + serve as a valuable resource for + 人"; }, "LEARNABLE_NOT_IN_SOURCE");
+}
+
+console.log("\nA4. 檢查函式（以 2026-12-26 評估的真實改寫校正）");
+{
+  check("can't → could not 是只改文法", isCorrectionOnly("she can't return it", "she could not return it"));
+  check("we shopping → we shop 是只改文法", isCorrectionOnly("when we shopping online", "when we shop online"));
+  check("分詞構句改寫不是只改文法", !isCorrectionOnly(
+    "In a class of forty students, a teacher cannot answer every question, but an AI tutor is available at any time and never loses patience.",
+    "In a class of forty students, a teacher cannot answer every question, but an AI tutor, available at any time and never losing patience, can."));
+  check("So → Therefore 不是只改文法", !isCorrectionOnly("So I think we should be careful", "Therefore, I think we should be careful"));
+  check("very moved → deeply touched 不算情緒變強", semanticShifts("Amy was very moved.", "Amy was deeply touched by the old man's kindness.").every((x) => x.axis !== "EMOTION"));
+  check("very hot → unbearable 算情緒變強", semanticShifts("In summer, it is very hot and we sweat a lot.", "In summer, the heat is unbearable, and we sweat a lot.").some((x) => x.axis === "EMOTION"));
+  check("every time → with every wash 不算範圍擴大", semanticShifts("they release fibers every time they are washed", "they shed fibers with every wash").length === 0);
+  check("must → can 算確定性減弱", semanticShifts("owners must take responsibility", "apartments can be suitable homes, provided that owners take responsibility").some((x) => x.axis === "CERTAINTY" && x.direction === "WEAKER"));
+  check("so → therefore 不算多了因果", semanticShifts("some people are allergic, so owners should keep pets away", "some people are allergic; therefore, owners should keep pets away").every((x) => x.axis !== "CAUSALITY"));
+  check("憑空加理由（because）算多了因果", semanticShifts("My dream is become a doctor", "My dream is to become a doctor, because I want to help people who are sick.").some((x) => x.axis === "CAUSALITY"));
+  check("I think → it is clear that 算論述變強", semanticShifts("I think schools should make rules", "It is clear that schools must make rules").some((x) => x.axis === "STANCE"));
+  check("加 undoubtedly 算確定性變強（會退回）", semanticShifts("The biggest problem is noise.", "Noise is undoubtedly the most serious problem.").some((x) => x.axis === "CERTAINTY" && !x.soft));
+  check("I think → I firmly believe 算論述變強", semanticShifts("I think students should not wear school uniforms.", "I firmly believe that school uniforms should not be compulsory.").some((x) => x.axis === "STANCE"));
+  check("拿掉 I think 是軟訊號（只標旗標）", semanticShifts("But I think the most important thing is I can see my cousins.", "But what matters most is that I can see my cousins.").every((x) => x.soft === true));
+  check("I think → I do not think 不算拿掉看法", semanticShifts("But I think it is not true", "However, I do not think this is true").length === 0);
+  check("very worried → beside himself 算情緒變強", semanticShifts("My father was very worried", "My father was beside himself with worry").some((x) => x.axis === "EMOTION"));
+  check("Hardly have … when … 是倒裝", hasInversion("Hardly have most fast-fashion items been worn a few times when they are thrown away"));
+  check("Such changes would … 不是倒裝", !hasInversion("Such changes would allow students to show what they can do."));
+  check("It is as consumers that … 是分裂句", hasCleft("It is as consumers that we hold more power than we think"));
+  check("It is important that … 不是分裂句", !hasCleft("It is important that we protect the environment."));
+  check("What makes … is … 是分裂句", hasCleft("What makes AI most valuable is its capacity to tailor learning."));
+  check("I would study until two 不算研究說法", unsupportedClaims("I would study until two in the morning", "").length === 0);
+  check("danger → risk 是同程度換字", parallelSwapIn("there is a real danger that", "there is a real risk that") !== null);
+  check("important → crucial 不算同程度換字", parallelSwapIn("it is important", "it is crucial") === null);
+  check("instead of imposing ≈ rather than impose", nearDuplicate(
+    "schools should teach students how to ask good questions instead of imposing a blanket ban on the technology",
+    "schools should teach students how to ask good questions rather than impose a blanket ban on the technology"));
+  check("骨架括號說明不算固定字", learnableAppearsIn("look up + 資訊（+ online / in a dictionary）", "I look up new words online"));
 }
 
 console.log("\nB. 生成流程（假的模型呼叫）");
@@ -248,7 +359,7 @@ await (async () => {
 
 console.log("\nC. prompt 與版本");
 {
-  check("prompt 版本格式 expr-v1-<12 hex>", /^expr-v1-[0-9a-f]{12}$/.test(EXPRESSION_PROMPT_VERSION), EXPRESSION_PROMPT_VERSION);
+  check("prompt 版本格式 expr-v2-<12 hex>", /^expr-v2-[0-9a-f]{12}$/.test(EXPRESSION_PROMPT_VERSION), EXPRESSION_PROMPT_VERSION);
   const sys = expressionMessages(input)[0].content;
   check("system prompt 列出全部改寫類型", UPGRADE_TYPES.every((t) => sys.includes(t)));
   check("system prompt 列出全部程度與學習單位種類", PROFICIENCY_LEVELS.every((l) => sys.includes(l)) && LEARNABLE_KINDS.every((k) => sys.includes(k)));
@@ -273,7 +384,11 @@ console.log("\nD. JSON Schema 文件與程式碼一致");
   check("upgrade_type 列舉一致", JSON.stringify(v.items.properties.upgrade_type.enum) === JSON.stringify(UPGRADE_TYPES));
   check("level 列舉一致", JSON.stringify(v.items.properties.level.enum) === JSON.stringify(PROFICIENCY_LEVELS));
   check("learnable kind 列舉一致", JSON.stringify(s.properties.learnables.items.properties.kind.enum) === JSON.stringify(LEARNABLE_KINDS));
-  check("數量範圍一致", s.properties.items.minItems === 3 && s.properties.items.maxItems === 10 && v.minItems === 3 && v.maxItems === 5);
+  check("數量範圍一致", s.properties.items.minItems === 3 && s.properties.items.maxItems === 10 && v.minItems === VARIANT_COUNT.min && v.maxItems === VARIANT_COUNT.max
+    && s.properties.learnables.maxItems === LEARNABLE_COUNT.max);
+  const lp = s.properties.learnables.items;
+  check("learnable 欄位一致（M1 遷移欄位）", ["reusable_pattern", "pattern_explanation_zh", "usage_constraints", "transfer_examples"].every((k) => lp.required.includes(k) && k in lp.properties)
+    && lp.properties.transfer_examples.minItems === TRANSFER_EXAMPLE_COUNT.min && lp.properties.transfer_examples.maxItems === TRANSFER_EXAMPLE_COUNT.max);
 }
 
 console.log(`\n${passed} 通過，${failed} 失敗`);
