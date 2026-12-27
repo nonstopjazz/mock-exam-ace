@@ -23,4 +23,16 @@ GRANT EXECUTE ON FUNCTION public.writing_expression_student_get(UUID) TO authent
 GRANT EXECUTE ON FUNCTION public.writing_expression_student_save(TEXT, UUID, TEXT) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.writing_expression_student_update_note(UUID, TEXT) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.writing_expression_student_bank() TO authenticated;
+-- M2（create_writing_expression_3_generation.sql）：網頁上的產生功能與用量紀錄。
+-- 有 IF 判斷：還沒套用 migration 3 的資料庫也能執行這份檔案。
+DO $m2$
+BEGIN
+  IF to_regprocedure('public.writing_expression_gen_reserve(uuid,text,uuid)') IS NOT NULL THEN
+    GRANT EXECUTE ON FUNCTION public.writing_expression_gen_reserve(UUID, TEXT, UUID) TO authenticated;
+    GRANT EXECUTE ON FUNCTION public.writing_expression_admin_essay_status(UUID) TO authenticated;
+    GRANT EXECUTE ON FUNCTION public.writing_expression_admin_get_set(UUID) TO authenticated;
+    GRANT EXECUTE ON FUNCTION public.writing_expression_admin_usage(INTEGER) TO authenticated;
+  END IF;
+END;
+$m2$;
 COMMIT;
