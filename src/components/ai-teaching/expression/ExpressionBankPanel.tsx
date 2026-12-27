@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import { BookMarked, Dumbbell, Search } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,10 @@ import { BankStatusBadge, RecommendationBadge } from "./expressionUi";
  * 每一則都追溯得到：來源作文、來源原句、收藏的內容、收藏時間、老師審核狀態、事件紀錄。
  */
 /** onPractice 省略時不顯示「我練習過了」（M1 正式版尚無練習紀錄 RPC） */
-export function ExpressionBankPanel({ bank, onPractice }: { bank: LabBankItem[]; onPractice?: (id: string) => void }) {
+/** essayLink：給了就把「來源作文」做成連結（正式站連回該篇作文的進階表達法頁籤；原型不給）。 */
+export function ExpressionBankPanel({ bank, onPractice, essayLink }: {
+  bank: LabBankItem[]; onPractice?: (id: string) => void; essayLink?: (essayId: string) => string;
+}) {
   return (
     <div className="space-y-6">
       <Card className="p-4">
@@ -41,7 +45,11 @@ export function ExpressionBankPanel({ bank, onPractice }: { bank: LabBankItem[];
           <div className="py-12 text-center text-muted-foreground">
             <BookMarked className="mx-auto mb-3 h-12 w-12" />
             <p>筆記還是空的</p>
-            <p className="mt-2 text-sm">到「學生頁面」收藏喜歡的表達或句型，就會出現在這裡。</p>
+            <p className="mt-2 text-sm">
+              {essayLink
+                ? "打開作文的「進階表達法」頁籤，收藏喜歡的表達或句型，就會集中在這裡。"
+                : "到「學生頁面」收藏喜歡的表達或句型，就會出現在這裡。"}
+            </p>
           </div>
         </Card>
       ) : (
@@ -65,7 +73,11 @@ export function ExpressionBankPanel({ bank, onPractice }: { bank: LabBankItem[];
                 <p className="text-sm text-muted-foreground">{isVariant ? s.translation_zh : s.meaning_zh}</p>
                 {b.personal_note && <p className="mt-2 rounded bg-primary/5 px-2 py-1 text-sm text-foreground">📝 {b.personal_note}</p>}
                 <div className="mt-3 space-y-0.5 border-t border-border pt-2 text-xs text-muted-foreground">
-                  <p className="truncate">來源作文：{b.source_essay_title}</p>
+                  <p className="truncate">
+                    來源作文：{essayLink && b.source_essay_id
+                      ? <Link to={essayLink(b.source_essay_id)} className="text-primary hover:underline">{b.source_essay_title}</Link>
+                      : b.source_essay_title}
+                  </p>
                   <p className="break-words">來源原句：{b.source_quote}</p>
                   <p>收藏於 {new Date(b.saved_at).toLocaleString("zh-TW")} · 紀錄 {b.events.length} 筆</p>
                 </div>

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, RefreshCw, Sparkles, WandSparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
@@ -19,7 +18,7 @@ import {
 import { writingCoachApi, type EssayCoachStatus, type GenerateResult } from "@/lib/ai-teaching/writingCoachApi";
 
 /**
- * 作文批改頁的「進階表達（寫作教練）」卡片。
+ * 作文批改頁的「進階表達法」卡片（產生、重新產生、今日用量）。
  *
  * 與上面的「AI 批改」卡片並排，但是完全獨立的流程：
  *   - 不需要學生重新送出、不需要重新批改（批改做過的話，錯誤原文會帶給模型分工）
@@ -28,9 +27,17 @@ import { writingCoachApi, type EssayCoachStatus, type GenerateResult } from "@/l
  *     不會改到老師審核過或已發布的版本
  *
  * 只在 VITE_FEATURE_WRITING_COACH=on 的網站出現（由呼叫端判斷）。
+ *
+ * 審核、推薦、發布在同一頁的「進階表達法」頁籤：
+ *   onOpenReview(setId)  「查看進階表達」「前往審核」—— 切到那個頁籤並選到該版本
+ *   inTab                卡片本身就放在那個頁籤裡：不顯示「查看」按鈕，產生成功時直接 onOpenReview（下面的審核區會重新讀）
  */
-export function ExpressionGenerateCard({ essayId, hasText }: { essayId: string; hasText: boolean }) {
-  const navigate = useNavigate();
+export function ExpressionGenerateCard({ essayId, hasText, onOpenReview, inTab = false }: {
+  essayId: string;
+  hasText: boolean;
+  onOpenReview: (setId: string) => void;
+  inTab?: boolean;
+}) {
   const [status, setStatus] = useState<EssayCoachStatus | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [running, setRunning] = useState<null | "first" | "repair">(null);
@@ -61,7 +68,10 @@ export function ExpressionGenerateCard({ essayId, hasText }: { essayId: string; 
       const r = await writingCoachApi.generateExpression(essayId, { regenerate, onPhase: (p) => mounted.current && setRunning(p) });
       if (!mounted.current) return;
       setResult(r);
-      if (r.status === "SUCCEEDED") toast.success("進階表達已產生，請審核後再發布");
+      if (r.status === "SUCCEEDED") {
+        toast.success("進階表達已產生，請審核後再發布");
+        if (inTab) onOpenReview(r.set_id);
+      }
       await load();
     } finally {
       clearInterval(ticker);
@@ -76,14 +86,13 @@ export function ExpressionGenerateCard({ essayId, hasText }: { essayId: string; 
   const serverBusy = !running && job && (job.status === "RUNNING" || job.status === "NEEDS_RETRY") && !job.stale;
   const usage = status?.usage_today;
   const left = usage ? Math.max(usage.limits.daily_calls - usage.calls, 0) : null;
-  const reviewLink = (setId: string) => `/admin/writing-coach/${essayId}?set=${setId}`;
 
   return (
     <Card className="p-6 mb-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-semibold text-foreground">進階表達（寫作教練）</h2>
+            <h2 className="font-semibold text-foreground">進階表達法</h2>
             {published ? (
               <Badge variant="outline" className="border-success/20 bg-success/10 text-success">已發布</Badge>
             ) : null}
@@ -97,7 +106,7 @@ export function ExpressionGenerateCard({ essayId, hasText }: { essayId: string; 
             {published
               ? latest?.status === "DRAFT"
                 ? "學生目前看到已發布的版本。新草稿要審核並發布後才會取代它。"
-                : "學生已經可以在寫作教練看到這份教材。"
+                : "學生已經可以在自己作文頁的「進階表達法」看到這份教材。"
               : latest
               ? "已經有教材。審核、挑選並發布之後，學生才會看到。"
               : "AI 從這篇作文挑出可以升級的句子，產生草稿給你審核。不需要學生重新送出，也不會重新批改。"}
@@ -123,12 +132,12 @@ export function ExpressionGenerateCard({ essayId, hasText }: { essayId: string; 
                 <RefreshCw className="h-4 w-4" />
                 重新產生
               </Button>
-              <Button asChild disabled={!!running}>
-                <Link to={reviewLink(latest.set_id)}>
+              {!inTab ? (
+                <Button onClick={() => onOpenReview(latest.set_id)} disabled={!!running}>
                   <WandSparkles className="h-4 w-4" />
                   查看進階表達
-                </Link>
-              </Button>
+                </Button>
+              ) : null}
             </>
           ) : (
             <Button onClick={() => void run(false)} disabled={!!running || !!serverBusy || !hasText}>
@@ -179,10 +188,14 @@ export function ExpressionGenerateCard({ essayId, hasText }: { essayId: string; 
               {result.redactions > 0 ? ` 送出前已遮掉 ${result.redactions} 處個人資料。` : ""}
             </span>
           </div>
-          <Button size="sm" onClick={() => navigate(reviewLink(result.set_id))}>
-            前往審核
-            <ArrowRight className="h-4 w-4" />
-          </Button>
+          {!inTab ? (
+            <Button size="sm" onClick={() => onOpenReview(result.set_id)}>
+              前往審核
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          ) : (
+            <span className="text-sm text-muted-foreground">審核區在下方。</span>
+          )}
         </div>
       ) : result && result.status !== "NEEDS_RETRY" ? (
         <Alert variant="destructive" className="mt-4">

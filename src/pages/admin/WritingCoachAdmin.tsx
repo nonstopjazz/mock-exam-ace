@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { ChevronRight, Gauge, Loader2, PenLine, RefreshCw } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
@@ -7,14 +7,12 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { TeacherExpressionReview, type TeacherActions } from "@/components/ai-teaching/expression/TeacherExpressionReview";
-import { labStateFromSetJson, writingCoachApi, type AdminSetSummary, type CoachUsage, type EssayCoachStatus } from "@/lib/ai-teaching/writingCoachApi";
-import type { LabState } from "@/lib/ai-teaching/expressionLabStore";
+import { teacherCoachPath } from "@/lib/ai-teaching/writingCoachPaths";
+import { writingCoachApi, type AdminSetSummary, type CoachUsage } from "@/lib/ai-teaching/writingCoachApi";
 
 /**
- * /admin/writing-coach            教材清單
- * /admin/writing-coach/:essayId   審核 → 推薦 → 發布（與原型同一套元件，資料來自 RPC）
- *   ?set=<set_id>                  指定版本（重新產生之後，新草稿與已發布的舊版本並存）
+ * /admin/writing-coach            全部教材的總覽＋DeepSeek 用量紀錄
+ * /admin/writing-coach/:essayId   舊網址：轉到作文批改頁的「進階表達法」頁籤（產生、審核、推薦、發布都在那裡）
  *
  * 🛑 路由只在 VITE_FEATURE_WRITING_COACH=on 時存在（FeatureGate），並且要管理員（RequireAdmin）。
  * 🛑 與 /admin/writing（既有作文批改）完全分開：不讀、不寫既有批改的資料。
@@ -41,7 +39,7 @@ function List() {
           <AdminPageHeader
             icon={PenLine}
             title="寫作教練"
-            subtitle="審核 AI 產生的進階表達，挑出值得學生帶走的內容"
+            subtitle="所有作文的進階表達教材與 DeepSeek 用量。審核與發布在每一篇作文的批改頁"
             trail={[]}
             action={<Button variant="outline" size="sm" onClick={load}><RefreshCw className="h-4 w-4 sm:mr-2" /><span className="hidden sm:inline">重新整理</span></Button>}
           />
@@ -60,7 +58,7 @@ function List() {
           ) : (
             <Card className="divide-y divide-border">
               {rows.map((r) => (
-                <Link key={r.set_id} to={`/admin/writing-coach/${r.essay_id}?set=${r.set_id}`}
+                <Link key={r.set_id} to={teacherCoachPath(r.essay_id, r.set_id)}
                   className="flex items-center gap-3 p-4 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:p-6">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -87,124 +85,13 @@ function List() {
   );
 }
 
+/**
+ * 舊網址相容：審核已經整合進作文批改頁的「進階表達法」頁籤。
+ * 保留 ?set=（指定版本），轉到 /admin/writing/:essayId?tab=expression&set=…
+ */
 function Detail({ essayId }: { essayId: string }) {
-  const [params, setParams] = useSearchParams();
-  const wanted = params.get("set");
-  const [state, setState] = useState<LabState | null>(null);
-  const [versions, setVersions] = useState<EssayCoachStatus["sets"]>([]);
-  const [missing, setMissing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    try {
-      const [byId, status] = await Promise.all([
-        wanted ? writingCoachApi.adminGetSet(wanted) : Promise.resolve(null),
-        writingCoachApi.essayStatus(essayId).catch(() => null),
-      ]);
-      // 指定的版本不屬於這篇作文時，退回預設（已發布優先，其次最新草稿）
-      const j = byId && byId.essay_id === essayId ? byId : await writingCoachApi.adminGet(essayId);
-      setVersions(status?.sets ?? []);
-      if (!j) { setMissing(true); return; }
-      setMissing(false);
-      setState(labStateFromSetJson(j));
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }, [essayId, wanted]);
-  useEffect(() => { void load(); }, [load]);
-
-  /** 每個動作：呼叫 RPC → 成功後重新讀一次（以資料庫為準，不在前端猜結果） */
-  const run = useCallback((p: Promise<unknown>) => p.then(load), [load]);
-  const setId = state?.set.set_id ?? "";
-  const actions: TeacherActions = {
-    updateVariant: (id, patch) => run(writingCoachApi.updateVariant(id, patch)),
-    addVariant: (itemId, f) => run(writingCoachApi.addVariant(itemId, f)),
-    markVariant: (id, sel, del) => run(writingCoachApi.mark("VARIANT", id, sel, del)),
-    markLearnable: (id, sel, del) => run(writingCoachApi.mark("LEARNABLE", id, sel, del)),
-    publish: (note) => run(writingCoachApi.publish(setId, note)),
-    unpublish: () => run(writingCoachApi.unpublish(setId)),
-    recommend: (type, id, p) => run(writingCoachApi.recommend(type, id, p)),
-    recommendation: {
-      setPriority: (id, p) => run(writingCoachApi.updateRecommendation(id, { priority: p })),
-      unrecommend: (id) => run(writingCoachApi.unrecommend(id)),
-      move: (id, dir) => run(writingCoachApi.moveRecommendation(id, dir)),
-      update: (id, patch) => run(writingCoachApi.updateRecommendation(id, patch)),
-    },
-    clearFactCheck: (id, note) => run(writingCoachApi.clearFactCheck(id, note)),
-  };
-
-  return (
-    <Layout>
-      <div className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-8">
-          <AdminPageHeader
-            icon={PenLine}
-            title="寫作教練"
-            subtitle={state?.set.essay.title}
-            trail={[{ label: "寫作教練", to: "/admin/writing-coach" }]}
-          />
-          {error ? (
-            <Alert variant="destructive"><AlertDescription>讀取失敗：{error}</AlertDescription></Alert>
-          ) : missing ? (
-            <Card className="p-6">
-              <div className="py-12 text-center text-muted-foreground">
-                <p>這篇作文還沒有寫作教練教材</p>
-                <p className="mt-2 text-sm"><Link to="/admin/writing-coach" className="text-primary hover:underline">回到教材清單</Link></p>
-              </div>
-            </Card>
-          ) : !state ? (
-            <Card className="p-6"><div className="flex justify-center py-12"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div></Card>
-          ) : (
-            <>
-              <VersionBar essayId={essayId} versions={versions} current={state.set.set_id}
-                onPick={(id) => setParams(id ? { set: id } : {}, { replace: true })} />
-              <TeacherExpressionReview key={state.set.set_id} state={state} actions={actions} />
-            </>
-          )}
-        </div>
-      </div>
-    </Layout>
-  );
-}
-
-const VERSION_LABEL = { DRAFT: "草稿", PUBLISHED: "已發布", ARCHIVED: "已封存" } as const;
-
-/** 一篇作文有多個版本時（重新產生過），切換要看的版本。只有一個版本時只顯示回到作文的連結。 */
-function VersionBar({ essayId, versions, current, onPick }: {
-  essayId: string; versions: EssayCoachStatus["sets"]; current: string; onPick: (setId: string) => void;
-}) {
-  const cur = versions.find((v) => v.set_id === current);
-  return (
-    <Card className="mb-6 p-4 md:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="font-semibold text-foreground">
-            {versions.length > 1 ? `這篇作文有 ${versions.length} 個版本` : "教材版本"}
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {cur?.status === "ARCHIVED"
-              ? "這是已封存的舊版本，只能查看。"
-              : cur?.status === "PUBLISHED"
-                ? "學生目前看到的是這個版本。要修改請先取消發布。"
-                : "草稿：審核、挑選並發布之後學生才會看到。發布時會取代目前已發布的版本。"}
-          </p>
-        </div>
-        <Button variant="outline" size="sm" asChild>
-          <Link to={`/admin/writing/${essayId}`}>回到作文批改頁</Link>
-        </Button>
-      </div>
-      {versions.length > 1 ? (
-        <div className="mt-4 flex flex-wrap gap-2">
-          {versions.map((v, i) => (
-            <Button key={v.set_id} size="sm" variant={v.set_id === current ? "default" : "outline"} onClick={() => onPick(v.set_id)}>
-              版本 {versions.length - i}・{VERSION_LABEL[v.status]}
-              <span className="hidden sm:inline">・{new Date(v.created_at).toLocaleDateString("zh-TW")}</span>
-            </Button>
-          ))}
-        </div>
-      ) : null}
-    </Card>
-  );
+  const [params] = useSearchParams();
+  return <Navigate to={teacherCoachPath(essayId, params.get("set"))} replace />;
 }
 
 const JOB_LABEL: Record<string, string> = { SUCCEEDED: "成功", FAILED: "失敗", RUNNING: "進行中", NEEDS_RETRY: "修正中" };

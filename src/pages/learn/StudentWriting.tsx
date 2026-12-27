@@ -10,6 +10,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { WritingLoading, WritingPageHeader } from "@/components/learn/writing/writingShared";
 import { MyErrorsPanel } from "@/components/learn/writing/MyErrorsPanel";
 import { GRID_CARDS } from "@/lib/cardGrid";
+import { useStudentCoachSets, useWritingCoachAccess } from "@/hooks/learn/useWritingCoachStudent";
+import { isNewMaterial } from "@/lib/ai-teaching/writingCoachSeen";
+import { WritingNotesPanel } from "@/components/ai-teaching/expression/WritingNotesPanel";
 
 /**
  * 我的作文 —— 卡片列表
@@ -22,6 +25,9 @@ import { GRID_CARDS } from "@/lib/cardGrid";
  *   我常犯的錯 —— 跨作文的彙總。學生本來只看得到單篇報告裡的錯誤，
  *                 「同一個錯我在 4 篇裡都犯過」今天要一篇篇開才數得出來。
  *
+ *   我的寫作筆記 —— 寫作教練（進階表達法）收藏的用字、片語、句型，跨作文集中複習。
+ *                 只有被開放寫作教練的學生看得到；教材本身在每一篇作文頁的「進階表達法」頁籤。
+ *
  * 🛑 錯誤那一頁的資料【展開才載入】，切到分頁時只打一支總覽 RPC。
  *
  * 分頁狀態放在網址（?tab=errors）而不是純 local state，因為有兩個地方
@@ -30,15 +36,21 @@ import { GRID_CARDS } from "@/lib/cardGrid";
  */
 const TAB_ESSAYS = "essays";
 const TAB_ERRORS = "errors";
+const TAB_NOTES = "notes";
 const StudentWriting = () => {
   const { cards, loading, error, refetch } = useEssayCards();
   const [params, setParams] = useSearchParams();
+  // 寫作教練（進階表達法）：只有網站開了、這個學生被開放才有「我的寫作筆記」分頁與卡片上的新教材提示
+  const coach = useWritingCoachAccess();
+  const coachSets = useStudentCoachSets(coach.enabled);
+  const publishedAt = new Map(coachSets.map((s) => [s.essay_id, s.published_at]));
   // 網址帶了不認得的值時退回作文列表，不要出現一個都沒選中的空分頁。
-  const tab = params.get("tab") === TAB_ERRORS ? TAB_ERRORS : TAB_ESSAYS;
+  const raw = params.get("tab");
+  const tab = raw === TAB_ERRORS ? TAB_ERRORS : raw === TAB_NOTES && coach.enabled ? TAB_NOTES : TAB_ESSAYS;
 
   const changeTab = (next: string) => {
     const p = new URLSearchParams(params);
-    if (next === TAB_ERRORS) p.set("tab", TAB_ERRORS);
+    if (next === TAB_ERRORS || next === TAB_NOTES) p.set("tab", next);
     else p.delete("tab");
     // replace：切分頁不該在上一頁堆疊裡留一格
     setParams(p, { replace: true });
@@ -66,6 +78,7 @@ const StudentWriting = () => {
             <TabsList className="mb-6">
               <TabsTrigger value={TAB_ESSAYS}>作文列表</TabsTrigger>
               <TabsTrigger value={TAB_ERRORS}>我常犯的錯</TabsTrigger>
+              {coach.enabled ? <TabsTrigger value={TAB_NOTES}>我的寫作筆記</TabsTrigger> : null}
             </TabsList>
 
             <TabsContent value={TAB_ESSAYS}>
@@ -92,7 +105,11 @@ const StudentWriting = () => {
           ) : (
             <div className={GRID_CARDS}>
               {cards.map((card) => (
-                <EssayCard key={card.essay_id} card={card} />
+                <EssayCard
+                  key={card.essay_id}
+                  card={card}
+                  coachNew={isNewMaterial(card.essay_id, publishedAt.get(card.essay_id))}
+                />
               ))}
             </div>
           )}
@@ -101,6 +118,12 @@ const StudentWriting = () => {
             <TabsContent value={TAB_ERRORS}>
               <MyErrorsPanel />
             </TabsContent>
+
+            {coach.enabled ? (
+              <TabsContent value={TAB_NOTES}>
+                <WritingNotesPanel />
+              </TabsContent>
+            ) : null}
           </Tabs>
         </div>
       </div>

@@ -102,7 +102,10 @@ function ResultSlot({ card, state }: { card: EssayCardData; state: CardState }) 
   );
 }
 
-export function EssayCard({ card }: { card: EssayCardData }) {
+/**
+ * coachNew：老師發布了這篇的進階表達法、學生還沒打開過（只有被開放寫作教練的學生會是 true）。
+ */
+export function EssayCard({ card, coachNew = false }: { card: EssayCardData; coachNew?: boolean }) {
   const state = cardState(card);
   const action = state === "COMPLETED" ? "查看批改報告" : "查看這篇作文";
 
@@ -143,6 +146,11 @@ export function EssayCard({ card }: { card: EssayCardData }) {
               {card.submission_type === "text" ? "文字" : "照片"}
             </Badge>
             {card.word_count !== null ? <span>{card.word_count} 字</span> : null}
+            {coachNew ? (
+              <Badge variant="outline" className="text-xs font-normal border-primary/40 bg-primary/10 text-primary">
+                新的進階表達
+              </Badge>
+            ) : null}
           </div>
 
           {/* ④ 結果格 */}

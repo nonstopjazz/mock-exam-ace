@@ -40,7 +40,7 @@ export function buildLineDraft(input: LineDraftInput): string {
     lines.push("", "📌 這次值得收藏的表達：");
     input.learnables.slice(0, 8).forEach((l) => lines.push(`・${l.text_en}\u3000${l.meaning_zh}`));
   }
-  lines.push("", "完整說明與收藏功能請到網站的作文頁查看。");
+  lines.push("", "完整說明與收藏功能請到網站打開這篇作文，切換到「進階表達法」。");
 
   const text = lines.join("\n");
   if (text.length <= LINE_MESSAGE_LIMIT) return text;
