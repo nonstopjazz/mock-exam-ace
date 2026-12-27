@@ -57,15 +57,31 @@ export function ExpressionGenerateCard({ essayId, hasText, onOpenReview, inTab =
     }
   }, [essayId]);
   useEffect(() => { void load(); }, [load]);
+  const busyOnServer = status?.job?.status === "RUNNING" && !status.job.stale && !running;
+  useEffect(() => {
+    if (!busyOnServer) return;
+    const t = setInterval(() => void load(), 5000);
+    return () => clearInterval(t);
+  }, [busyOnServer, load]);
+  // 等到的那一次成功了：在頁籤裡就直接打開新草稿（下面的審核區跟著重新讀）
+  const wasBusy = useRef(false);
+  useEffect(() => {
+    const finishedSet = status?.job?.status === "SUCCEEDED" ? status.job.set_id : null;
+    if (wasBusy.current && !busyOnServer && finishedSet) {
+      toast.success("進階表達已產生，請審核後再發布");
+      if (inTab) onOpenReview(finishedSet);
+    }
+    wasBusy.current = busyOnServer;
+  }, [busyOnServer, status, inTab, onOpenReview]);
 
-  const run = async (regenerate: boolean) => {
+  const run = async (regenerate: boolean, resumeJobId?: string) => {
     setConfirmOpen(false);
     setResult(null);
     setElapsed(0);
     const startedAt = Date.now();
     const ticker = setInterval(() => setElapsed(Math.round((Date.now() - startedAt) / 1000)), 1000);
     try {
-      const r = await writingCoachApi.generateExpression(essayId, { regenerate, onPhase: (p) => mounted.current && setRunning(p) });
+      const r = await writingCoachApi.generateExpression(essayId, { regenerate, resumeJobId, onPhase: (p) => mounted.current && setRunning(p) });
       if (!mounted.current) return;
       setResult(r);
       if (r.status === "SUCCEEDED") {
@@ -83,7 +99,10 @@ export function ExpressionGenerateCard({ essayId, hasText, onOpenReview, inTab =
   const latest = sets[0] ?? null;
   const published = sets.find((s) => s.status === "PUBLISHED") ?? null;
   const job = status?.job ?? null;
-  const serverBusy = !running && job && (job.status === "RUNNING" || job.status === "NEEDS_RETRY") && !job.stale;
+  // 伺服器上真的還在跑（例如老師在進行中重新整理了頁面）：鎖住按鈕，每 5 秒自動更新
+  const serverBusy = !running && job?.status === "RUNNING" && !job.stale;
+  // 上一次沒有完成、停在等待再試（DeepSeek 太慢，而且當時離開了頁面）：讓老師直接接續
+  const pendingRetry = !running && job?.status === "NEEDS_RETRY" ? job : null;
   const usage = status?.usage_today;
   const left = usage ? Math.max(usage.limits.daily_calls - usage.calls, 0) : null;
 
@@ -128,7 +147,7 @@ export function ExpressionGenerateCard({ essayId, hasText, onOpenReview, inTab =
             </Button>
           ) : latest ? (
             <>
-              <Button variant="outline" onClick={() => setConfirmOpen(true)} disabled={!!running || !!serverBusy || !hasText}>
+              <Button variant="outline" onClick={() => setConfirmOpen(true)} disabled={!!running || !!serverBusy || !!pendingRetry || !hasText}>
                 <RefreshCw className="h-4 w-4" />
                 重新產生
               </Button>
@@ -140,7 +159,7 @@ export function ExpressionGenerateCard({ essayId, hasText, onOpenReview, inTab =
               ) : null}
             </>
           ) : (
-            <Button onClick={() => void run(false)} disabled={!!running || !!serverBusy || !hasText}>
+            <Button onClick={() => void run(false)} disabled={!!running || !!serverBusy || !!pendingRetry || !hasText}>
               {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               {running ? "產生中" : "產生進階表達"}
             </Button>
@@ -165,15 +184,26 @@ export function ExpressionGenerateCard({ essayId, hasText, onOpenReview, inTab =
             {running === "first" ? "DeepSeek 正在閱讀作文並產生進階表達…" : "第一次的結果沒有通過品質檢查，正在自動修正…"}
           </p>
           <p className="text-xs text-muted-foreground mt-1">
-            已經過 {elapsed} 秒，通常需要 20–30 秒{running === "repair" ? "（修正會再花差不多的時間）" : ""}。請留在這一頁。
+            已經過 {elapsed} 秒，通常需要 20–40 秒；DeepSeek 忙的時候可能要 2–3 分鐘{running === "repair" ? "（再試一次會再花差不多的時間）" : ""}。請留在這一頁。
           </p>
         </div>
       ) : serverBusy ? (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-muted/40 p-4">
-          <p className="text-sm text-foreground">這篇作文正在產生進階表達（可能在另一個分頁）。</p>
-          <Button variant="outline" size="sm" onClick={() => void load()}>
-            <RefreshCw className="h-4 w-4" />
-            重新整理狀態
+          <div className="min-w-0">
+            <p className="text-sm text-foreground">這篇作文的進階表達還在產生中（可能是剛才按的那一次）。</p>
+            <p className="text-xs text-muted-foreground mt-1">完成後這裡會自動更新；最多 3 分鐘，沒有完成就可以重新產生。</p>
+          </div>
+          <Loader2 className="h-5 w-5 shrink-0 animate-spin text-muted-foreground" />
+        </div>
+      ) : pendingRetry ? (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-warning/20 bg-warning/10 p-4">
+          <div className="min-w-0">
+            <p className="text-sm text-foreground">上一次沒有完成：{pendingRetry.error ?? "第一次的結果沒有通過檢查"}。</p>
+            <p className="text-xs text-muted-foreground mt-1">按「繼續產生」再試一次（使用 1 次 DeepSeek 呼叫）。</p>
+          </div>
+          <Button size="sm" onClick={() => void run(pendingRetry.kind === "REGENERATE", pendingRetry.job_id)}>
+            <Sparkles className="h-4 w-4" />
+            繼續產生
           </Button>
         </div>
       ) : null}

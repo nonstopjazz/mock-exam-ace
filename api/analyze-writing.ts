@@ -93,11 +93,18 @@ import {
 import { WRITING_TAXONOMY_VERSION } from "./_lib/taxonomy.js";
 
 export const config = {
-  maxDuration: 60,
+  // 批改仍用下面 50 秒的 DEADLINE_MS（行為不變）。拉長的上限只給寫作教練用：
+  // DeepSeek 忙的時候，一篇進階表達的單次呼叫會超過 50 秒（2026-12-27 正式站實際發生三次）。
+  maxDuration: 180,
 };
 
 /** 留 10 秒給收尾的資料庫寫入，不要讓平台在寫回狀態之前就砍掉這次執行。 */
 const DEADLINE_MS = 50_000;
+/**
+ * 寫作教練（mode "expression"）的期限。一次只呼叫一次 DeepSeek，留 15 秒給驗證與資料庫寫入。
+ * 資料庫把超過 3 分鐘還在 RUNNING 的工作視為死掉（writing_expression_gen_reserve），與 maxDuration 一致。
+ */
+const EXPRESSION_DEADLINE_MS = 165_000;
 
 type PassLabel =
   | "competency"
@@ -227,7 +234,7 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
   // 寫作教練：獨立的流程，自己管期限與額度。下面的批改邏輯一行都不經過。
   if (mode === "expression") {
     const exprController = new AbortController();
-    const exprTimer = setTimeout(() => exprController.abort(), DEADLINE_MS);
+    const exprTimer = setTimeout(() => exprController.abort(), EXPRESSION_DEADLINE_MS);
     try {
       return await handleExpressionMode({
         admin, caller, essayId, userId: access.user.id, apiKey, signal: exprController.signal,

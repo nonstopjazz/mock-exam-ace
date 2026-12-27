@@ -105,7 +105,15 @@ export const writingCoachApi = {
    * 產生（或重新產生）。第一次沒通過品質檢查時伺服器回 NEEDS_RETRY，這裡自動接續第二次，
    * 老師只按一次。onPhase 讓畫面顯示「正在修正」。
    */
-  generateExpression: async (essayId: string, opts: { regenerate?: boolean; onPhase?: (p: "first" | "repair") => void } = {}): Promise<GenerateResult> => {
+  generateExpression: async (
+    essayId: string,
+    opts: { regenerate?: boolean; resumeJobId?: string; onPhase?: (p: "first" | "repair") => void } = {},
+  ): Promise<GenerateResult> => {
+    // 接續一個停在「等待再試」的工作（例如上一次 DeepSeek 太慢、而且老師離開了頁面）
+    if (opts.resumeJobId) {
+      opts.onPhase?.("repair");
+      return generateOnce(essayId, { regenerate: opts.regenerate, jobId: opts.resumeJobId });
+    }
     opts.onPhase?.("first");
     const first = await generateOnce(essayId, { regenerate: opts.regenerate });
     if (first.status !== "NEEDS_RETRY") return first;

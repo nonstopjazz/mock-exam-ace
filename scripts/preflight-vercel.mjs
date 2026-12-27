@@ -135,7 +135,10 @@ if (!writing) {
   console.log("\n授權關卡（離線）");
 
   const handler = writing.default;
-  check("config.maxDuration = 60", writing.config?.maxDuration === 60, String(writing.config?.maxDuration));
+  // 寫作教練的單次 DeepSeek 呼叫需要 165 秒期限 + 收尾；平台（Fluid compute）上限 300 秒。
+  // 批改本身仍用 50 秒的 DEADLINE_MS，不受這個值影響。
+  const md = writing.config?.maxDuration;
+  check("config.maxDuration 介於 180 與 300 秒", typeof md === "number" && md >= 180 && md <= 300, String(md));
 
   const ESSAY_ID = "11111111-1111-1111-1111-111111111111";
   let res;
