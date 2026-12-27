@@ -49,13 +49,14 @@ const EssayDetail = () => {
   const deleter = useDeleteEssayDraft();
 
   /**
-   * 進階表達法頁籤。只有：網站開了寫作教練、這個學生被開放、作文已送出，三者都成立才出現。
-   * 未開放的學生看到的頁面與原本完全相同（沒有頁籤、不打任何寫作教練的 RPC 以外的東西）。
+   * 進階表達法頁籤。網站開了寫作教練、這個學生被開放，而且作文已送出【或】已經有老師發布的教材，才出現。
+   * （教材只能從已送出的作文產生；「或已發布」是讓之前匯入的示範作文也看得到。）
+   * 未開放的學生看到的頁面與原本完全相同：沒有頁籤，也不呼叫任何寫作教練 RPC。
    * 頁籤狀態放在網址（?tab=expression）：老師的 LINE 訊息、筆記、舊網址都能直接連到這一格。
    */
   const access = useWritingCoachAccess();
-  const showCoach = access.enabled && essay?.status === "SUBMITTED";
-  const coach = useEssayExpression(essayId, showCoach);
+  const coach = useEssayExpression(essayId, access.enabled);
+  const showCoach = access.enabled && !!essay && (essay.status === "SUBMITTED" || !!coach.view);
   const [params, setParams] = useSearchParams();
   const tab = showCoach && params.get("tab") === TAB_EXPRESSION ? TAB_EXPRESSION : TAB_REPORT;
   const changeTab = (next: string) => {
