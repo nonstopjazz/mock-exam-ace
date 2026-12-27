@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Layout } from "@/components/layout/Layout";
 import { Card } from "@/components/ui/card";
@@ -18,6 +18,14 @@ import { useDeleteEssayDraft } from "@/hooks/learn/useDeleteEssayDraft";
 import { WritingReportView } from "@/components/learn/writing/report/WritingReportView";
 import { useMyErrorOverview } from "@/hooks/learn/useMyErrors";
 import { TeacherFeedbackSection } from "@/components/learn/writing/report/TeacherFeedbackSection";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { EssayExpressionPanel } from "@/components/ai-teaching/expression/EssayExpressionPanel";
+import { useEssayExpression, useWritingCoachAccess } from "@/hooks/learn/useWritingCoachStudent";
+import { isNewMaterial } from "@/lib/ai-teaching/writingCoachSeen";
+
+const TAB_REPORT = "report";
+const TAB_EXPRESSION = "expression";
 
 /**
  * 作文詳情（寫作系統 Phase 1）
@@ -41,6 +49,23 @@ const EssayDetail = () => {
   const deleter = useDeleteEssayDraft();
 
   /**
+   * 進階表達法頁籤。只有：網站開了寫作教練、這個學生被開放、作文已送出，三者都成立才出現。
+   * 未開放的學生看到的頁面與原本完全相同（沒有頁籤、不打任何寫作教練的 RPC 以外的東西）。
+   * 頁籤狀態放在網址（?tab=expression）：老師的 LINE 訊息、筆記、舊網址都能直接連到這一格。
+   */
+  const access = useWritingCoachAccess();
+  const showCoach = access.enabled && essay?.status === "SUBMITTED";
+  const coach = useEssayExpression(essayId, showCoach);
+  const [params, setParams] = useSearchParams();
+  const tab = showCoach && params.get("tab") === TAB_EXPRESSION ? TAB_EXPRESSION : TAB_REPORT;
+  const changeTab = (next: string) => {
+    const p = new URLSearchParams(params);
+    if (next === TAB_EXPRESSION) p.set("tab", TAB_EXPRESSION);
+    else p.delete("tab");
+    setParams(p, { replace: true });
+  };
+
+  /**
    * 刪除只出現在草稿上。已送出的作文不可變，而且它底下掛著 AI 分析、
    * error findings、老師講評與檢閱紀錄，全部是 ON DELETE CASCADE ——
    * 那種刪除要逐筆確認，不該是一顆按鈕。伺服器也會再擋一次（409）。
@@ -59,60 +84,12 @@ const EssayDetail = () => {
     })();
   };
 
-  return (
-    <Layout>
-      <div className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-8">
-          <Button asChild variant="ghost" size="sm" className="mb-4 -ml-2">
-            <Link to="/learn/student/writing">
-              <ArrowLeft className="h-4 w-4" />
-              我的作文
-            </Link>
-          </Button>
-
-          {loading ? (
-            <WritingLoading label="正在載入作文" />
-          ) : error ? (
-            <Alert variant="destructive">
-              <AlertCircle className="h-4 w-4" />
-              <AlertDescription className="flex flex-wrap items-center gap-3">
-                <span>{error}</span>
-                <Button variant="outline" size="sm" onClick={() => void refetch()}>
-                  重新載入
-                </Button>
-              </AlertDescription>
-            </Alert>
-          ) : notFound || !essay ? (
-            <Card className="p-6">
-              <div className="text-center py-12 text-muted-foreground">
-                <FileQuestion className="h-12 w-12 mx-auto mb-4 opacity-40" />
-                <p>找不到這篇作文</p>
-                <p className="text-sm mt-2">它可能已被刪除，或不屬於你的帳號</p>
-                <Button asChild variant="outline" size="sm" className="mt-4">
-                  <Link to="/learn/student/writing">回到我的作文</Link>
-                </Button>
-              </div>
-            </Card>
-          ) : (
-            <>
-              <div className="mb-6">
-                <div className="flex items-start justify-between gap-3">
-                  <h1 className="text-2xl md:text-4xl font-bold text-foreground min-w-0">
-                    {essay.title}
-                  </h1>
-                  <EssayStatusBadge status={essay.status} />
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                  <span>{formatEssayDate(essay.essay_date)}</span>
-                  {text ? (
-                    <span>
-                      {text.word_count} 字
-                      <span className="text-muted-foreground/70"> · {text.char_count} 字元</span>
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-
+  /**
+   * 作文、照片、給老師的話、老師講評、AI 批改報告 —— 原本整頁的內容，一個字都沒改。
+   * 開放寫作教練的學生，這些放在「作文與批改」頁籤；其他學生照舊直接顯示（沒有頁籤）。
+   */
+  const reportBody = essay ? (
+    <>
               {essay.essay_topic ? (
                 <Card className="p-6 mb-6">
                   <h2 className="text-sm font-semibold text-muted-foreground mb-2">題目</h2>
@@ -223,6 +200,88 @@ const EssayDetail = () => {
                   myErrorEssayCounts={myErrorCounts}
                 />
               ) : null}
+    </>
+  ) : null;
+
+  return (
+    <Layout>
+      <div className="min-h-screen bg-background">
+        <div className="container mx-auto px-4 py-8">
+          <Button asChild variant="ghost" size="sm" className="mb-4 -ml-2">
+            <Link to="/learn/student/writing">
+              <ArrowLeft className="h-4 w-4" />
+              我的作文
+            </Link>
+          </Button>
+
+          {loading ? (
+            <WritingLoading label="正在載入作文" />
+          ) : error ? (
+            <Alert variant="destructive">
+              <AlertCircle className="h-4 w-4" />
+              <AlertDescription className="flex flex-wrap items-center gap-3">
+                <span>{error}</span>
+                <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                  重新載入
+                </Button>
+              </AlertDescription>
+            </Alert>
+          ) : notFound || !essay ? (
+            <Card className="p-6">
+              <div className="text-center py-12 text-muted-foreground">
+                <FileQuestion className="h-12 w-12 mx-auto mb-4 opacity-40" />
+                <p>找不到這篇作文</p>
+                <p className="text-sm mt-2">它可能已被刪除，或不屬於你的帳號</p>
+                <Button asChild variant="outline" size="sm" className="mt-4">
+                  <Link to="/learn/student/writing">回到我的作文</Link>
+                </Button>
+              </div>
+            </Card>
+          ) : (
+            <>
+              <div className="mb-6">
+                <div className="flex items-start justify-between gap-3">
+                  <h1 className="text-2xl md:text-4xl font-bold text-foreground min-w-0">
+                    {essay.title}
+                  </h1>
+                  <EssayStatusBadge status={essay.status} />
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                  <span>{formatEssayDate(essay.essay_date)}</span>
+                  {text ? (
+                    <span>
+                      {text.word_count} 字
+                      <span className="text-muted-foreground/70"> · {text.char_count} 字元</span>
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+
+              {showCoach ? (
+                <Tabs value={tab} onValueChange={changeTab}>
+                  <TabsList className="mb-6">
+                    <TabsTrigger value={TAB_REPORT}>作文與批改</TabsTrigger>
+                    <TabsTrigger value={TAB_EXPRESSION} className="gap-2">
+                      進階表達法
+                      {tab !== TAB_EXPRESSION && isNewMaterial(essay.id, coach.publishedAt) ? (
+                        <Badge className="h-5 px-1.5 text-xs">新教材</Badge>
+                      ) : null}
+                    </TabsTrigger>
+                  </TabsList>
+                  <TabsContent value={TAB_REPORT}>{reportBody}</TabsContent>
+                  <TabsContent value={TAB_EXPRESSION}>
+                    <EssayExpressionPanel
+                      essayId={essay.id}
+                      view={coach.view}
+                      publishedAt={coach.publishedAt}
+                      error={coach.error}
+                      onRetry={() => void coach.reload()}
+                    />
+                  </TabsContent>
+                </Tabs>
+              ) : (
+                reportBody
+              )}
 
               <DeleteDraftDialog
                 open={deleteOpen}

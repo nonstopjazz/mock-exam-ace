@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { AdminBreadcrumb, type AdminCrumb } from "@/components/admin/AdminPageHeader";
 import { Card } from "@/components/ui/card";
@@ -18,6 +18,8 @@ import { WritingReportView } from "@/components/learn/writing/report/WritingRepo
 import { ScoreMark } from "@/components/learn/writing/ScoreMark";
 import { TeacherFeedbackEditor } from "@/components/learn/writing/report/TeacherFeedbackEditor";
 import { ExpressionGenerateCard } from "@/components/ai-teaching/expression/ExpressionGenerateCard";
+import { TeacherCoachWorkspace } from "@/components/ai-teaching/expression/TeacherCoachWorkspace";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { isFeatureEnabled } from "@/config/features";
 import {
   GRADING_EXPECTED_SECONDS,
@@ -29,11 +31,14 @@ import {
  * 單篇作文的批改頁（僅限管理員）
  *
  * 老師在這裡做三件事：看學生寫了什麼、觸發 AI 批改、（選填）寫下講評。
+ * 開了寫作教練的網站多一個「進階表達法」頁籤：產生 → 審核 → 推薦 → 發布，都在同一篇作文裡。
  *
  * ⚠️ 批改完成後學生【立即】看得到 AI 報告。講評不是發布關卡——
  *    寫不寫、什麼時候寫，都不影響學生能不能看到分析。
  */
 const GRADING_TRAIL: AdminCrumb[] = [{ label: "作文收件匣", to: "/admin/writing" }];
+const TAB_GRADING = "grading";
+const TAB_EXPRESSION = "expression";
 
 const WritingGradingDetail = () => {
   const { essayId } = useParams<{ essayId: string }>();
@@ -44,6 +49,29 @@ const WritingGradingDetail = () => {
   const navigate = useNavigate();
   const [failure, setFailure] = useState<FriendlyError | null>(null);
   const [marking, setMarking] = useState(false);
+
+  /**
+   * 進階表達法（寫作教練）頁籤：產生、審核、推薦、發布都在這篇作文裡完成。
+   * 只在 VITE_FEATURE_WRITING_COACH=on 的網站出現。頁籤與版本放在網址（?tab=expression&set=…）。
+   */
+  const coachOn = isFeatureEnabled("writing_coach");
+  const [params, setParams] = useSearchParams();
+  const tab = coachOn && params.get("tab") === TAB_EXPRESSION ? TAB_EXPRESSION : TAB_GRADING;
+  const changeTab = (next: string) => {
+    const p = new URLSearchParams(params);
+    if (next === TAB_EXPRESSION) p.set("tab", TAB_EXPRESSION);
+    else { p.delete("tab"); p.delete("set"); }
+    setParams(p, { replace: true });
+  };
+  /** 切到進階表達法頁籤，並（可選）指定要看的版本 */
+  const openCoach = (setId: string | null) => {
+    const p = new URLSearchParams(params);
+    p.set("tab", TAB_EXPRESSION);
+    if (setId) p.set("set", setId);
+    else p.delete("set");
+    setParams(p, { replace: true });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const running = grading.runningEssayId === essayId;
   const elapsedSec = Math.round(grading.elapsedMs / 1000);
@@ -104,28 +132,12 @@ const WritingGradingDetail = () => {
     }
   };
 
-  return (
-    <Layout>
-      <div className="min-h-screen bg-background">
-        <div className="container mx-auto px-4 py-8">
-          <AdminBreadcrumb trail={GRADING_TRAIL} />
-
-          {essayLoading ? (
-            <WritingLoading label="正在載入作文" />
-          ) : !essay ? (
-            <Card className="p-6">
-              <div className="text-center py-12 text-muted-foreground">
-                <p>找不到這篇作文</p>
-              </div>
-            </Card>
-          ) : (
-            <>
-              <h1 className="text-2xl md:text-4xl font-bold text-foreground mb-2">{essay.title}</h1>
-              <p className="text-sm text-muted-foreground mb-6">
-                {text ? `${text.word_count} 字 · ${text.char_count} 字元` : "尚無內文"}
-                {essay.essay_topic ? ` · ${essay.essay_topic}` : ""}
-              </p>
-
+  /**
+   * 原本整頁的批改內容（原文、AI 批改、處理狀態、講評、學生會看到的報告），一個字都沒改。
+   * 開了寫作教練的網站（GSAT）放在「作文批改」頁籤；其他網站照舊直接顯示（沒有頁籤）。
+   */
+  const gradingBody = essay ? (
+    <>
               {/* 學生原文 */}
               <Card className="p-6 mb-6">
                 <h2 className="text-sm font-semibold text-muted-foreground mb-3">學生原文</h2>
@@ -176,8 +188,8 @@ const WritingGradingDetail = () => {
               </Card>
 
               {/* 寫作教練：獨立的流程，只在開了寫作教練的網站（GSAT）出現 */}
-              {essayId && isFeatureEnabled("writing_coach") ? (
-                <ExpressionGenerateCard essayId={essayId} hasText={!!text} />
+              {essayId && coachOn ? (
+                <ExpressionGenerateCard essayId={essayId} hasText={!!text} onOpenReview={openCoach} />
               ) : null}
 
               {/* 檢閱狀態：明確的人為動作，不從任何東西推導 */}
@@ -316,6 +328,50 @@ const WritingGradingDetail = () => {
                   )}
                   <WritingReportView report={analysis.report} />
                 </>
+              )}
+    </>
+  ) : null;
+
+  return (
+    <Layout>
+      <div className="min-h-screen bg-background">
+        <div className="container mx-auto px-4 py-8">
+          <AdminBreadcrumb trail={GRADING_TRAIL} />
+
+          {essayLoading ? (
+            <WritingLoading label="正在載入作文" />
+          ) : !essay ? (
+            <Card className="p-6">
+              <div className="text-center py-12 text-muted-foreground">
+                <p>找不到這篇作文</p>
+              </div>
+            </Card>
+          ) : (
+            <>
+              <h1 className="text-2xl md:text-4xl font-bold text-foreground mb-2">{essay.title}</h1>
+              <p className="text-sm text-muted-foreground mb-6">
+                {text ? `${text.word_count} 字 · ${text.char_count} 字元` : "尚無內文"}
+                {essay.essay_topic ? ` · ${essay.essay_topic}` : ""}
+              </p>
+
+              {coachOn && essayId ? (
+                <Tabs value={tab} onValueChange={changeTab}>
+                  <TabsList className="mb-6">
+                    <TabsTrigger value={TAB_GRADING}>作文批改</TabsTrigger>
+                    <TabsTrigger value={TAB_EXPRESSION}>進階表達法</TabsTrigger>
+                  </TabsList>
+                  <TabsContent value={TAB_GRADING}>{gradingBody}</TabsContent>
+                  <TabsContent value={TAB_EXPRESSION}>
+                    <ExpressionGenerateCard essayId={essayId} hasText={!!text} onOpenReview={openCoach} inTab />
+                    <TeacherCoachWorkspace
+                      essayId={essayId}
+                      setId={params.get("set")}
+                      onPickSet={(id) => openCoach(id)}
+                    />
+                  </TabsContent>
+                </Tabs>
+              ) : (
+                gradingBody
               )}
             </>
           )}
