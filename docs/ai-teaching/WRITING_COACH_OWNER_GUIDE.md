@@ -2,18 +2,9 @@
 
 > 帳號密碼**不在這份文件**，也不在 Git。見下方「測試帳號」。
 
-## 0. 還差一步：開啟 GSAT 的功能開關（只有你能做）
+## 0. 功能開關（已完成）
 
-這個環境沒有 Vercel 的權限，所以這一步要你本人操作，大約 2 分鐘：
-
-1. Vercel → 專案 **mock-exam-ace**（gsat.ilearn.blog）→ **Settings → Environment Variables**
-2. **Add New**：Key `VITE_FEATURE_WRITING_COACH`，Value `on`，Environment **只勾 Production**
-3. **Deployments** → 最新一筆 Production → 右側「⋯」→ **Redeploy**（不需要勾 build cache）
-4. **toeic-ilearn-blog、kids-ilearn-blog 兩個專案不要設定。**
-
-部署完成後告訴我，我會檢查三個網站的 bundle（GSAT 要是 `enabled`，TOEIC/KIDS 要維持 `hidden`），並在正式網站上重跑學生端的截圖。
-
-開關打開之前，下面的網址都會顯示「寫作教練還沒有開放」。這是正常的。
+GSAT 的 Vercel Production 已設定 `VITE_FEATURE_WRITING_COACH=on` 並重新部署（Vercel 對 `VITE_` 前綴的警告可以忽略：這個值本來就是公開的開關，真正的把關在資料庫授權）。TOEIC、KIDS 沒有設定，仍是隱藏。
 
 ## 1. 入口在哪裡
 
@@ -68,7 +59,7 @@
 7. 右上角「**我的寫作筆記**」：看所有收藏、學習狀態、自己的筆記。
 8. 換 `wc-canary-b@example.com` 登入同一個網址：應該看到「寫作教練還沒有對你開放，請聯絡老師。」
 
-截圖：`docs/ai-teaching/screenshots/m1.6/`（目前是 main 程式碼開啟開關、連正式資料庫的本機建置；開關上線後會換成正式網站的截圖）。
+截圖：`docs/ai-teaching/screenshots/m1.6/`（gsat.ilearn.blog 正式網站實拍，手機版與電腦版）。
 
 ## 5. 授權或撤銷指定學生
 
