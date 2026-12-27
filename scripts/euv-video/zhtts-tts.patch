@@ -1,0 +1,27 @@
+--- a/zhtts/tts.py	2020-12-18 11:53:32.000000000 +0000
++++ b/zhtts/tts.py	2026-12-27 14:56:37.827411367 +0000
+@@ -1,7 +1,7 @@
+ import os
+ import numpy as np
+ from pathlib import Path
+-import tensorflow as tf 
++import tensorflow as tf
+ #import tflite_runtime.interpreter as tflite
+ from scipy.io import wavfile
+ import re
+@@ -35,12 +35,12 @@
+             data_dir=None, loaded_mapper_path=ASSET_DIR / "baker_mapper.json")
+         self.text2mel_name = text2mel_name
+         if text2mel_name == "FASTSPEECH2":
+-            self.acoustic = tf.lite.Interpreter(model_path=str(ASSET_DIR / 'fastspeech2_quan.tflite'))
++            self.acoustic = tf.lite.Interpreter(model_path=str(ASSET_DIR / 'fastspeech2_quan.tflite'), experimental_op_resolver_type=tf.lite.experimental.OpResolverType.BUILTIN_WITHOUT_DEFAULT_DELEGATES)
+         elif text2mel_name == "TACOTRON":
+-            self.acoustic = tf.lite.Interpreter(model_path=str(ASSET_DIR / 'tacotron2_quan.tflite'))
++            self.acoustic = tf.lite.Interpreter(model_path=str(ASSET_DIR / 'tacotron2_quan.tflite'), experimental_op_resolver_type=tf.lite.experimental.OpResolverType.BUILTIN_WITHOUT_DEFAULT_DELEGATES)
+         else:
+             raise ValueError(f"unsported text2mel_name: {text2mel_name}")
+-        self.vocoder = tf.lite.Interpreter(model_path=str(ASSET_DIR / 'mb_melgan.tflite'))
++        self.vocoder = tf.lite.Interpreter(model_path=str(ASSET_DIR / 'mb_melgan.tflite'), experimental_op_resolver_type=tf.lite.experimental.OpResolverType.BUILTIN_WITHOUT_DEFAULT_DELEGATES)
+ 
+     def prepare_input(self, input_ids):
+         input_ids = np.expand_dims(np.array(input_ids, np.int32), 0)

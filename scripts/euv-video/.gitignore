@@ -1,0 +1,10 @@
+node_modules/
+v2/
+z/
+fr/
+t[0-9]*/
+*.npy
+*.wav
+*.mp4
+*.jpg
+*.png
