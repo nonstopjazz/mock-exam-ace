@@ -7,6 +7,11 @@
  *   { "essayId": "<uuid>", "mode": "stage1" | "synthesis" }
  *   mode 預設 "stage1"。兩個 Stage 是兩次請求，不是一次。
  *
+ *   { "essayId": "<uuid>", "mode": "expression", "regenerate"?: true, "jobId"?: "<uuid>" }
+ *   寫作教練：替這篇作文產生進階表達（另一套獨立的流程，見 _lib/expressionGeneration.ts）。
+ *   放在這一支是因為函式數量已經用滿（12/12），而授權模型完全相同（管理員、一篇作文）。
+ *   它不讀寫 writing_analyses，也不佔用批改的每日額度。
+ *
  * 授權（決策 L13，順序不可調換）：
  *   1. 驗證呼叫端 JWT
  *   2. 解析呼叫者身分
@@ -73,6 +78,7 @@ import {
   WRITING_PROMPT_VERSION,
   type EssayInput,
 } from "./_lib/writingPrompts.js";
+import { handleExpressionMode } from "./_lib/expressionGeneration.js";
 import {
   collectCitableRefs,
   validateCompetencyAnalysis,
@@ -190,7 +196,7 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
     return fail(res, 405, "只接受 POST");
   }
 
-  const body = (req.body ?? {}) as { essayId?: string; mode?: string };
+  const body = (req.body ?? {}) as { essayId?: string; mode?: string; regenerate?: unknown; jobId?: unknown };
   const essayId = typeof body.essayId === "string" ? body.essayId : "";
 
   const rawMode = body.mode ?? "stage1";
@@ -207,8 +213,8 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
   // 嚴格比對，不做別名對應。以前的 "full" 代表「一次請求跑完兩個 Stage」，
   // 那個語意已經不存在了；靜靜地把它當成 stage1 只會讓過期的前端看起來正常，
   // 實際上少跑了綜合層。明確擋下來，錯誤訊息一眼看得出要改什麼。
-  if (rawMode !== "stage1" && rawMode !== "synthesis") {
-    return fail(res, 400, `mode 必須是 "stage1" 或 "synthesis"，收到 "${rawMode}"`);
+  if (rawMode !== "stage1" && rawMode !== "synthesis" && rawMode !== "expression") {
+    return fail(res, 400, `mode 必須是 "stage1"、"synthesis" 或 "expression"，收到 "${rawMode}"`);
   }
   const mode = rawMode;
 
@@ -216,6 +222,20 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
   if (!apiKey) {
     console.error("[analyze-writing] 缺少 DEEPSEEK_API_KEY");
     return fail(res, 500, "伺服器設定不完整");
+  }
+
+  // 寫作教練：獨立的流程，自己管期限與額度。下面的批改邏輯一行都不經過。
+  if (mode === "expression") {
+    const exprController = new AbortController();
+    const exprTimer = setTimeout(() => exprController.abort(), DEADLINE_MS);
+    try {
+      return await handleExpressionMode({
+        admin, caller, essayId, userId: access.user.id, apiKey, signal: exprController.signal,
+        body: { regenerate: body.regenerate, jobId: body.jobId },
+      }, res);
+    } finally {
+      clearTimeout(exprTimer);
+    }
   }
 
   // 用具名的中斷理由，不是無參數的 abort()。abort(reason) 的 reason 會原封不動

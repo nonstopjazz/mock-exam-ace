@@ -17,6 +17,8 @@ import { WritingLoading } from "@/components/learn/writing/writingShared";
 import { WritingReportView } from "@/components/learn/writing/report/WritingReportView";
 import { ScoreMark } from "@/components/learn/writing/ScoreMark";
 import { TeacherFeedbackEditor } from "@/components/learn/writing/report/TeacherFeedbackEditor";
+import { ExpressionGenerateCard } from "@/components/ai-teaching/expression/ExpressionGenerateCard";
+import { isFeatureEnabled } from "@/config/features";
 import {
   GRADING_EXPECTED_SECONDS,
   GRADING_PHASE_TEXT,
@@ -172,6 +174,11 @@ const WritingGradingDetail = () => {
                   </Alert>
                 ) : null}
               </Card>
+
+              {/* 寫作教練：獨立的流程，只在開了寫作教練的網站（GSAT）出現 */}
+              {essayId && isFeatureEnabled("writing_coach") ? (
+                <ExpressionGenerateCard essayId={essayId} hasText={!!text} />
+              ) : null}
 
               {/* 檢閱狀態：明確的人為動作，不從任何東西推導 */}
               <Card className="p-6 mb-6">
