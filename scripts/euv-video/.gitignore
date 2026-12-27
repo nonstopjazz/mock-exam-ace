@@ -1,10 +1,47 @@
+# 套件與虛擬環境
 node_modules/
+v/
 v2/
+.venv/
+__pycache__/
+*.pyc
+
+# 語音模型與套件（Baker 授權尚未確認，不得提交）
 z/
-fr/
-t[0-9]*/
+*.tflite
+*.whl
+*.onnx
+*.pt
+
+# 生成音檔（含 Baker 語音，不得提交）
 *.npy
 *.wav
+*.mp3
+*.m4a
+*.aac
+
+# 渲染輸出
+fr*/
+t[0-9]*/
 *.mp4
+*.mov
+*.webm
 *.jpg
 *.png
+
+# 執行期檔案
+*.log
+*.pid
+*.tmp
+
+# 金鑰與憑證
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+.npmrc
+.netrc
